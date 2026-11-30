@@ -76,7 +76,7 @@ export async function build({ outputDir = dist } = {}) {
     const renderers = { home: homePage, writing: writingPage, publications: publicationsPage, about: aboutPage };
     for (const [page, render] of Object.entries(renderers)) {
       const pageData = data[page];
-      const title = page === 'home' ? t.nav.home : page === 'writing' ? t.writing : pageData.title;
+      const title = page === 'home' ? t.homeTitle : page === 'writing' ? t.writing : pageData.title;
       await write(route(lang, page), layout({ lang, page, site, title, description: pageData?.intro || t.writingIntro, content: render({ lang, data: pageData, posts: data.posts, site }) }));
     }
     // Preserve bookmarks to the former Research section.
@@ -99,7 +99,7 @@ export async function build({ outputDir = dist } = {}) {
   await fs.cp(path.join(root, 'public'), output, { recursive: true, filter: file => !file.endsWith('README.md') });
   await fs.mkdir(path.join(output, 'assets', 'styles'), { recursive: true });
   await fs.cp(path.join(root, 'src', 'styles'), path.join(output, 'assets', 'styles'), { recursive: true });
-  await fs.writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/${site.defaultLanguage}/"><title>${escape(messages[site.defaultLanguage].nav.home)}</title></head><body><p><a href="/zh/">中文</a> / <a href="/en/">English</a></p></body></html>`);
+  await fs.writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/${site.defaultLanguage}/"><title>${escape(messages[site.defaultLanguage].homeTitle)}</title></head><body><p><a href="/zh/">中文</a> / <a href="/en/">English</a></p></body></html>`);
   await fs.writeFile(path.join(output, '404.html'), layout({ lang: site.defaultLanguage, page: null, site, title: '404', description: 'Page not found', content: '<section class="not-found"><h1>404</h1><p>这一页还不存在。<br>This page does not exist.</p><a href="/zh/">返回首页</a> / <a href="/en/">Home</a></section>' }));
   console.log(`Built ${site.languages.length} languages and ${keys.length} articles into ${path.relative(root, output)}/.`);
 }

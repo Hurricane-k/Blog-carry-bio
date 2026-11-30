@@ -66,7 +66,7 @@ export async function importLegacyBlog() {
       await fs.writeFile(path.join(destination, `${metadata.slug}.json`), JSON.stringify({
         slug: metadata.slug, translationKey: metadata.slug, title, originalTitle: article.title,
         summary: metadata.summary[lang], date: article.date, author: 'Carry HE',
-        topic: lang === 'zh' ? '研究与实践' : 'Research & practice', series: 'legacy-english',
+        topic: metadata.topic?.[lang] || (lang === 'zh' ? '研究与实践' : 'Research & practice'), series: 'legacy-english',
         originalLanguage: 'en', isExample: false, bodyFile: `${metadata.slug}.html`,
         hasMath: formulas(article.body).length > 0, hasDiagrams: body.includes('class="mermaid"'), hideSummary: true, sections: []
       }, null, 2) + '\n');

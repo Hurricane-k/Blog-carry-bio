@@ -6,6 +6,7 @@ import { footerLinks } from './footer-links.mjs';
 export function layout({ lang, page, title, description, content, site, postSlugs, article }) {
   const t = messages[lang];
   const langHref = target => postSlugs ? route(target, `writing/${postSlugs[target]}`) : route(target, page || 'home');
+  const pageUrl = page ? new URL(langHref(lang), site.url).href : null;
   const nav = Object.entries(t.nav).map(([key, label]) => `<a href="${route(lang, key)}"${page === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const fontFamilies = lang === 'zh'
     ? `family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600${page === 'publications' ? '&family=Rethink+Sans:wght@400;500;600' : ''}`
@@ -36,7 +37,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
     ${languageSwitcher({ lang, langHref })}
   </div></header>
   <main id="main" tabindex="-1" class="page-shell">${content}</main>
-  <footer class="site-footer"><span>© ${new Date().getUTCFullYear()} ${escape(site.footerName || site.name)}</span><span>${t.footer}</span><div class="inline-links">${footerLinks(site.socialLinks)}</div></footer>
+  <footer class="site-footer"><span>© ${new Date().getUTCFullYear()} ${escape(site.footerName || site.name)}</span><span>${t.footer}</span><div class="inline-links">${footerLinks(site.socialLinks, { pageUrl, lang })}</div></footer>
 </body>
 </html>`;
 }

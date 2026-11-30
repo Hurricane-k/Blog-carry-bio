@@ -31,8 +31,22 @@ test('generated pages, local assets and same-article language links resolve', as
     }
   }
   const { site, content } = await loadContent();
+  for (const [lang, titles] of Object.entries({
+    zh: { '': '首页', writing: '文字与记录', publications: 'Publications', about: '关于我' },
+    en: { '': 'Home', writing: 'Writing & notes', publications: 'Publications', about: 'About me' }
+  })) for (const [page, title] of Object.entries(titles)) {
+    const html = await fs.readFile(path.join(dist, lang, page, 'index.html'), 'utf8');
+    assert.ok(html.includes(`<title>${escape(title)}</title>`), `Incorrect tab title: ${lang}/${page}`);
+  }
   for (const lang of site.languages) for (const post of content[lang].posts) {
     const html = await fs.readFile(path.join(dist, lang, 'writing', post.slug, 'index.html'), 'utf8');
+    assert.ok(html.includes(`<title>${escape(post.title)}</title>`), `Incorrect article tab title: ${lang}/${post.slug}`);
+    const shareHref = html.match(/class="footer-icon-link linkedin-share" href="([^"]+)"/)?.[1];
+    assert.ok(shareHref, `Missing LinkedIn share link: ${lang}/${post.slug}`);
+    const share = new URL(shareHref);
+    assert.equal(share.origin, 'https://www.linkedin.com');
+    assert.equal(share.pathname, '/sharing/share-offsite/');
+    assert.equal(share.searchParams.get('url'), `${site.url}/${lang}/writing/${post.slug}/`);
     for (const targetLang of site.languages) {
       const other = content[targetLang].posts.find(item => item.translationKey === post.translationKey) || post;
       assert.ok(html.includes(`href="/${targetLang}/writing/${other.slug}/"`));
@@ -44,7 +58,9 @@ test('generated pages, local assets and same-article language links resolve', as
       ['heat-transfer-1', null, 'heat-transfer-2'],
       ['heat-transfer-4', 'heat-transfer-3', 'heat-transfer-5'],
       ['heat-transfer-8', 'heat-transfer-7', 'smoke-control-auto-zoning'],
-      ['hvac-data-preprocessing-framework', 'inspection-robot-fault-detection', null]
+      ['hvac-data-preprocessing-framework', 'inspection-robot-fault-detection', 'multi-camera-white-point-alignment'],
+      ['multi-camera-white-point-alignment', 'hvac-data-preprocessing-framework', 'rgb-spectral-reconstruction'],
+      ['rgb-spectral-reconstruction', 'multi-camera-white-point-alignment', null]
     ]) {
       const html = await fs.readFile(path.join(dist, lang, 'writing', slug, 'index.html'), 'utf8');
       const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0];

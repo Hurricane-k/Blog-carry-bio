@@ -1,5 +1,6 @@
 export const messages = {
   zh: {
+    homeTitle: '首页',
     nav: { home: 'Home', writing: 'Writing', publications: 'Publications', about: 'About' },
     skip: '跳到正文', footer: '留一点空间，给还没想好的事情。',
     latest: '最近的文字', allWriting: '全部文章', writing: '文字与记录', writingIntro: '研究里的发现，学习中的记录，还有一些尚未成形的想法。',
@@ -11,6 +12,7 @@ export const messages = {
     words: '个人网站', researchLink: '查看研究', aboutLink: '更多关于我'
   },
   en: {
+    homeTitle: 'Home',
     nav: { home: 'Home', writing: 'Writing', publications: 'Publications', about: 'About' },
     skip: 'Skip to content', footer: 'A little room for things still taking shape.',
     latest: 'Recent writing', allWriting: 'All writing', writing: 'Writing & notes', writingIntro: 'Observations from research, things learned along the way, and ideas still taking shape.',

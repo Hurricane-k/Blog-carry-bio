@@ -1,0 +1,27 @@
+{
+  "url": "https://mp.weixin.qq.com/s/KVtnYOiPbbyMiZPaMHuB0g",
+  "title": "论文回顾 | 如何从 RGB 图像中还原 SPD 和 SRD",
+  "author": "Carry",
+  "account": "迁移函数",
+  "date": "2026-11-22",
+  "chineseTextCheck": {
+    "nonemptyParagraphsAndHeadings": 65,
+    "fnv1a32": "cfdd0bea",
+    "normalization": "Read textContent of original direct-child p/h2 elements, remove whitespace, omit empty blocks, join with newline. The equation image is excluded; all prose, captions, headings and reference text are included.",
+    "matchedInBrowser": true
+  },
+  "images": [
+    {"file": "relighting.png", "alt": "原论文的换光重渲染实验：不同照明下的计算结果与真实拍摄对比", "url": "https://mmbiz.qpic.cn/mmbiz_png/UyzpfIjewfVktOCLvL9Xicu5J4aw8wPfJvB4lxJZgktmQ4ZFta1AP3Plu5T3UqlKEMlibyhQps04JZDicpSVu996OjxV54l7a5BKK0dDxy9jQ4/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=1"},
+    {"file": "camera-response-red.png", "alt": "六台相机的红通道光谱响应曲线", "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/UyzpfIjewfUc5UgX74pyMG4LKutg8dKqvLErNB5S3cFsFVSnoLOklRGYcodmHxDziaCEmrQ1LTs50eEuZ11IeMeaNsib5ndJoyUVZ69H5sDHk/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=2"},
+    {"file": "camera-response-green.png", "alt": "六台相机的绿通道光谱响应曲线", "url": "https://mmbiz.qpic.cn/mmbiz_png/UyzpfIjewfXdiaXt2bQ2xshzMmgd6ndCJesic8FeF7eGDwu5OJibOibK8a0xicXku7okKDuz2IiaWOscf6Pv6d5o2elxicYxlnjKzfs3ZVBnwuF80E/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=3"},
+    {"file": "camera-response-blue.png", "alt": "六台相机的蓝通道光谱响应曲线", "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/UyzpfIjewfVicdGtM4icIMp307LVRjTKOfJdkStJ5nFS2P0ZxZbyXZuSPrrH6T0gakIByYJHibefxue2AFkIMm5LtOyJkxfCtRRP6CXGjXDWdc/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=4"},
+    {"file": "camera-count-error.png", "alt": "原论文中相机数量与照明及反射率重建误差的关系", "url": "https://mmbiz.qpic.cn/mmbiz_png/UyzpfIjewfW3mG0UibV8yx98nSVsEFlH36DnicDgvxvQmKQ3XxsiblF7sxlINgGhvtU8RxUUnQ8rJeP5eIqTgw2NNYzDmN4yJdk8R2A5z10Bj8/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=5"},
+    {"file": "alternating-least-squares.png", "alt": "两组 RGB 观测通过交替最小二乘估计照明和反射率的流程示意", "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/UyzpfIjewfVFonkzt0k6V61mjAlrr1crevEbIZ00A5sA9bSME49aIxm5facjia9MyujQR6GfMwtPFUVANicH68cAbEU4w4iaWEazU5rW972ibPc/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=6"}
+  ],
+  "conversionNotes": [
+    "Chinese prose, section headings, emphasis, captions, and references are preserved from the visible article. Empty spacer paragraphs and WeChat presentation styles are omitted.",
+    "The equation image is transcribed to LaTeX without changing its mathematical content.",
+    "The owner authorized watermark removal and then explicitly approved deterministic pixel processing. The platform's watermark=0 request still returned watermarked images. Five figures are therefore extracted from the cited original paper PDF, preserving experimental photographs, curves, labels and source credits. The workflow schematic is unchanged outside its white bottom-right margin (x=740..1079, y=477..539), where the watermark is cleared. No AI-edited figure is used.",
+    "English is translated paragraph by paragraph, preserving technical qualifications and the author's personal voice."
+  ]
+}

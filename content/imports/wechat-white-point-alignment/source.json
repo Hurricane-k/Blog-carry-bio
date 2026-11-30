@@ -1,0 +1,28 @@
+{
+  "url": "https://mp.weixin.qq.com/s/IOE0Pmjaxih0USlPKOWhzA",
+  "title": "论文速读 | 一切换镜头，照片颜色就变了？是白平衡的锅吗？",
+  "author": "Carry",
+  "account": "迁移函数",
+  "date": "2026-11-21",
+  "paperUrl": "https://doi.org/10.1364/JOSAA.550307",
+  "codeUrl": "https://github.com/Hurricane-k/Demo-AlignWhitePoints",
+  "images": [
+    {
+      "file": "camera-comparison.jpg",
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/UyzpfIjewfVDciczXA5vCWUwgpbMliawuWFMNtw8v7QpaiaGRMhCJOnxbuJXgIq8R04iaDicKa8o2Ipzdcq7Os0ABoTVKibYfQfDVztrfbsgq4HtU/640?wx_fmt=jpeg&from=appmsg&watermark=1#imgIndex=0"
+    },
+    {
+      "file": "representative-illuminants.png",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/UyzpfIjewfWticcyT4iaQsXMAfrvibIg3cvBPdzkUucQaRzgroiaics4993tor4h07mfFhVhN0uvUvBicv1p8bdvJwHIK3HibSzAT3IeK5Rwb2fsoA/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=1"
+    },
+    {
+      "file": "white-point-alignment-results.jpg",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/UyzpfIjewfWSDHX2bky6vzWQOysFzib8ux1Via17fE7iaHibrvkY2GyL4m1byUfXHgce2qKTLCRXuHSibCyqAFvw1JkUOr8jvKmyjvNCpObw5H5U/640?wx_fmt=jpeg&from=appmsg&watermark=1#imgIndex=2"
+    }
+  ],
+  "conversionNotes": [
+    "The opening Chinese sentence contains an unfinished clause. The owner explicitly requested retaining it and translating it literally, without completing the missing content.",
+    "Original row-vector mapping is retained: target row vector = main-camera row vector multiplied on the right by a 3-by-3 matrix.",
+    "Markdown copies use the same LaTeX expressions as the website HTML; no derivations or new formulas have been added."
+  ]
+}

@@ -9,11 +9,20 @@ const emailIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" s
   <path d="m3 7 9 6 9-6"/>
 </svg>`;
 
-export function footerLinks(links) {
-  return links.map(link => {
+const linkedinIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+  <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/>
+  <path d="M6.5 10.5h2V18h-2zm4 0h2v1c.6-.8 1.3-1.2 2.3-1.2 2.1 0 2.7 1.3 2.7 3.3V18h-2v-4c0-1.2-.3-1.9-1.4-1.9-1.1 0-1.6.8-1.6 2V18h-2Z"/>
+</svg>`;
+
+export function footerLinks(links, { pageUrl, lang }) {
+  const socialLinks = links.map(link => {
     const icon = link.icon === 'github' ? githubIcon : link.icon === 'email' ? emailIcon : null;
     return icon
       ? `<a class="footer-icon-link" href="${safeUrl(link.url)}" aria-label="${escape(link.label)}" title="${escape(link.label)}">${icon}</a>`
       : `<a href="${safeUrl(link.url)}">${escape(link.label)}</a>`;
   }).join('');
+  const label = lang === 'zh' ? '分享到 LinkedIn' : 'Share on LinkedIn';
+  const share = pageUrl ? `<a class="footer-icon-link linkedin-share" href="${safeUrl(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${linkedinIcon}</a>` : '';
+  return socialLinks + share;
 }
