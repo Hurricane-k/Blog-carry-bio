@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { build, dist, loadContent } from '../scripts/build.mjs';
+import { escape, safeUrl } from '../src/lib/html.mjs';
+import { postPage } from '../src/pages/post.mjs';
+
+test('content stays text and unsafe link protocols are rejected', () => {
+  assert.equal(escape('<script>"&'), '&lt;script&gt;&quot;&amp;');
+  assert.throws(() => safeUrl('javascript:alert(1)'));
+  assert.equal(safeUrl('https://example.com/'), 'https://example.com/');
+  assert.equal(safeUrl('mailto:hurricane9737@gmail.com'), 'mailto:hurricane9737@gmail.com');
+  assert.throws(() => safeUrl('mailto:hurricane9737@gmail.com\nInjected'));
+});
+
+test('generated pages, local assets and same-article language links resolve', async () => {
+  await build();
+  const walk = async dir => (await Promise.all((await fs.readdir(dir, { withFileTypes: true })).map(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : path.join(dir, entry.name)))).flat();
+  const files = (await walk(dist)).filter(file => file.endsWith('.html'));
+  assert.ok(files.length >= 10);
+  for (const file of files) {
+    const html = await fs.readFile(file, 'utf8');
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
+      const target = path.join(dist, url, url.endsWith('/') ? 'index.html' : '');
+      await assert.doesNotReject(fs.access(target), `${file}: missing ${url}`);
+    }
+    if (!file.endsWith(`${path.sep}dist${path.sep}index.html`)) {
+      assert.match(html, /<main id="main"/);
+      assert.match(html, /Skip to content|跳到正文/);
+    }
+  }
+  const { site, content } = await loadContent();
+  for (const lang of site.languages) for (const post of content[lang].posts) {
+    const html = await fs.readFile(path.join(dist, lang, 'writing', post.slug, 'index.html'), 'utf8');
+    for (const targetLang of site.languages) {
+      const other = content[targetLang].posts.find(item => item.translationKey === post.translationKey) || post;
+      assert.ok(html.includes(`href="/${targetLang}/writing/${other.slug}/"`));
+    }
+  }
+  // Check chronological direction, same-date series ordering, and both endpoints.
+  for (const lang of site.languages) {
+    for (const [slug, previous, next] of [
+      ['heat-transfer-1', null, 'heat-transfer-2'],
+      ['heat-transfer-4', 'heat-transfer-3', 'heat-transfer-5'],
+      ['heat-transfer-8', 'heat-transfer-7', 'smoke-control-auto-zoning'],
+      ['hvac-data-preprocessing-framework', 'inspection-robot-fault-detection', null]
+    ]) {
+      const html = await fs.readFile(path.join(dist, lang, 'writing', slug, 'index.html'), 'utf8');
+      const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(navigation, `Missing article navigation: ${lang}/${slug}`);
+      for (const [relation, neighbor] of [['prev', previous], ['next', next]]) {
+        if (neighbor) assert.ok(navigation.includes(`rel="${relation}" href="/${lang}/writing/${neighbor}/"`));
+        else assert.ok(!navigation.includes(`rel="${relation}"`));
+      }
+      assert.match(navigation, lang === 'zh' ? /上一篇|下一篇/ : /Previous post|Next post/);
+    }
+  }
+});
+
+test('untranslated articles visibly identify their original language', () => {
+  const html = postPage({ lang: 'en', post: { title: '测试', summary: '测试', sections: [] }, originalLanguage: 'zh-CN' });
+  assert.match(html, /Chinese translation|Chinese original|中文原文/);
+  assert.match(html, /lang="zh-CN"/);
+});

@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-4",
+  "translationKey": "heat-transfer-4",
+  "title": "传热学笔记（4）",
+  "originalTitle": "handouts(4) - heat transfer",
+  "summary": "对流传热理论、边界层与相似原理。",
+  "date": "2023-02-11",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 4,
+  "isExample": false,
+  "bodyFile": "heat-transfer-4.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

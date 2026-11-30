@@ -1,0 +1,321 @@
+<h1 id="单相流体对流传热">Convection heat transfer in single-phase fluids</h1>
+<ol>
+<li>
+<p>Forced convection inside tubes: distinguish two pairs of concepts (<strong>entrance region and fully developed region</strong>) and (<strong>laminar and turbulent flow</strong>). The transition from the entrance region to the fully developed region and the transition from laminar to turbulent flow may occur at different locations along the tube. These are different concepts.</p>
+<ol>
+<li>
+<p>Entrance region: after entering the tube inlet, the fluid must travel some distance before the cross-sectional velocity distribution and flow regime become stable. <strong>The entire region before this stable condition is reached is the entrance region.</strong></p>
+</li>
+<li>
+<p>Hydrodynamically fully developed region: the boundary layer occupies the entire tube cross-section. Characteristics: zero radial velocity and no change in axial velocity.</p>
+</li>
+<li>
+<p>Thermally fully developed region: whether the boundary condition is constant heat flux or constant wall temperature, the dimensionless temperature formed from the mean cross-sectional fluid temperature and the temperature at any point remains unchanged along the tube: $\frac{\partial \frac{t_w -t}{t_w - t_f}}{\partial x}=0$. An important consequence is that, for a constant-property fluid, the surface convection heat-transfer coefficient eventually becomes constant in the thermally fully developed region; that is, the local surface convection heat-transfer coefficient $h_x$ does not vary with tube length.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Effect of nonuniform thermophysical properties on the temperature field (the effects of natural convection in mixed convection will be discussed later):</p>
+<ol>
+<li>
+<p><strong>First assume a fluid in a vertical tube</strong>, flowing upward.</p>
+</li>
+<li>
+<p>Different temperatures at the tube center and wall lead to differences in thermophysical properties and viscosity. The velocity field with a temperature difference differs from that of isothermal flow.</p>
+</li>
+<li>
+<p>For a liquid inside a tube, <strong>viscosity decreases as temperature increases</strong>. When the wall temperature <strong>rises above</strong> the center temperature, the wall velocity <strong>gradient increases</strong>, so the surface convection heat-transfer coefficient <strong>increases</strong>. (Pay attention to the logical sequence.)</p>
+</li>
+<li>
+<p>For a liquid inside a tube, <strong>viscosity decreases as temperature increases</strong>. When the wall temperature <strong>falls below</strong> the center temperature, the wall velocity <strong>gradient decreases</strong>, so the surface convection heat-transfer coefficient <strong>decreases</strong>. (Pay attention to the logical sequence.)</p>
+</li>
+<li>
+<p>This nonuniformity of thermophysical properties is particularly pronounced at low flow velocities. Natural convection resulting from density differences caused by temperature nonuniformity cannot be neglected.</p>
+</li>
+<li>
+<p>In a <strong>horizontal tube</strong>, both <strong>heating and cooling</strong> <strong>produce circulation perpendicular to the main flow</strong>, increasing disturbance and promoting heat transfer.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Effects of natural convection on forced convection — four cases (connect this to point 2; this is important, so consider them together):</p>
+<ol>
+<li>
+<p>Vertical tube, <strong>liquid</strong>, <strong>upward</strong> flow, wall temperature <strong>above</strong> the mainstream temperature: fluid density near the wall is <strong>lower</strong> than at the center, creating natural convection <strong>upward along the wall</strong> and <strong>downward at the center</strong>. <strong>The center of the circulation opposes the main flow</strong>, which can <strong>enhance</strong> heat transfer.</p>
+</li>
+<li>
+<p>Vertical tube, <strong>liquid</strong>, <strong>upward</strong> flow, wall temperature <strong>below</strong> the mainstream temperature: fluid density near the wall is <strong>higher</strong> than at the center, creating natural convection <strong>downward along the wall</strong> and <strong>upward at the center</strong>. <strong>The center of the circulation follows the main flow</strong>, which can <strong>weaken</strong> heat transfer.</p>
+</li>
+<li>
+<p>Vertical tube, <strong>liquid</strong>, <strong>downward</strong> flow, wall temperature <strong>above</strong> the mainstream temperature: fluid density near the wall is <strong>lower</strong> than at the center, creating natural convection <strong>upward along the wall</strong> and <strong>downward at the center</strong>. <strong>The center of the circulation follows the main flow</strong>, which can <strong>weaken</strong> heat transfer.</p>
+</li>
+<li>
+<p>Vertical tube, <strong>liquid</strong>, <strong>downward</strong> flow, wall temperature <strong>below</strong> the mainstream temperature: fluid density near the wall is <strong>higher</strong> than at the center, creating natural convection <strong>downward along the wall</strong> and <strong>upward at the center</strong>. <strong>The center of the circulation opposes the main flow</strong>, which can <strong>enhance</strong> heat transfer.</p>
+</li>
+<li>
+<p>The same reasoning applies to gases. (Points 2 and 3 can be combined in a short-answer question.)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>How should the nonuniform properties above be corrected when temperature differences are large? (The treatment differs for liquids and gases; this may appear in short-answer questions.)</p>
+<ol>
+<li>
+<p>Liquids: use $(\mu_f/\mu_w)^{0.14}$ as a correction for nonuniformity. When the liquid temperature rises, $(\mu_f/\mu_w)^{0.14}&gt;1$; when it falls, $(\mu_f/\mu_w)^{0.14}&lt;1$. For liquids, temperature changes have a relatively large effect on $\mu$ and small effects on other physical properties, so this correction can be used.</p>
+</li>
+<li>
+<p>Gases: temperature changes affect many physical properties, all of which are functions of temperature T, so temperature T is used for the correction.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Correction for noncircular ducts: equivalent diameter $d_e=\frac{4A_c}{P}$.</p>
+</li>
+<li>
+<p>In helical tubes or curved passages, centrifugal force produces secondary circulation perpendicular to the main flow, increasing boundary-layer disturbance and promoting convection heat transfer. The larger the radius of curvature, the greater the effect of secondary circulation.</p>
+</li>
+<li>
+<p>Effect of relative roughness on convection heat transfer:</p>
+<ol>
+<li>
+<p>Laminar flow: boundary-layer thickness &gt; relative roughness $K_s$, so flow in the recesses is poor and provides little substantial heat-transfer enhancement.</p>
+</li>
+<li>
+<p>Turbulent flow: boundary-layer thickness &lt; relative roughness $K_S$, so flow in the recesses improves substantially. Eddies and vortices provide meaningful heat-transfer enhancement.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Convection heat transfer in crossflow over a circular tube:</p>
+<ol>
+<li>
+<p>Concept (<strong>key point</strong>, short-answer question): the flow has two stages. In the front portion, $\frac{dp}{dx}&lt;0$, the fluid consumes its kinetic energy to move forward, so its kinetic energy continually decreases. At a certain wall location, $(\frac{\partial u}{\partial y})|_w=0$, the fluid at the wall stops moving forward. In the rear portion, $\frac{dp}{dx}&gt;0$, it begins to flow backward. This location is the separation point, where reverse flow and vortices begin and the normal boundary layer is disrupted.</p>
+</li>
+<li>
+<p>The separation point depends on the Reynolds number: $Re&lt;10$, creeping flow with no separation; $Re \leq 1.5 \times 10^5$, separation occurs, $80\leq\theta \leq85$; $Re\geq 1.5 \times 10^5$, laminar flow becomes turbulent and separation occurs, $\theta \approx 140$.</p>
+</li>
+<li>
+<p>(Diagram omitted.) Whether there is one minimum or two depends on whether the laminar-to-turbulent transition occurs before or after separation. If transition occurs first and separation follows, there are two minima; otherwise, there is only one.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Crossflow over tube banks:</p>
+<ol>
+<li>
+<p>In-line arrangement: the fluid passages are relatively smooth.</p>
+</li>
+<li>
+<p>Staggered arrangement: the passages alternately contract and expand, producing greater disturbance than an in-line arrangement and thus a relatively high heat-transfer coefficient.</p>
+</li>
+<li>
+<p>Crossflow over tube banks is more complex: a correction factor is needed if the number of tube rows is insufficient. The reason is the complex flow. Only the first row behaves as crossflow over a single circular tube. Subsequent rows are affected by the upstream tubes, with laminar conditions in the front portion and turbulent conditions in the rear. A development length is needed before the flow stabilizes, so the calculated surface convection heat-transfer coefficient must be corrected.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Natural convection (two concepts: unconfined and confined natural convection):</p>
+<ol>
+<li>
+<p>Unconfined natural convection: the fluid occupies a large space, and boundary-layer development is not disturbed by physical boundaries.</p>
+</li>
+<li>
+<p>Confined natural convection: the fluid flows in an enclosed space, and surrounding boundaries interfere with and restrict boundary-layer development.</p>
+</li>
+<li>
+<p><strong>Difference from forced convection</strong>: use $Gr \cdot Pr $ to determine the flow regime; distinguish this from the criterion for forced convection. A less familiar point: the maximum boundary-layer velocity occurs at $\frac{1}{3}\delta$, unlike in forced convection.</p>
+</li>
+<li>
+<p>(Connect this to points 1–3.) Under constant wall temperature or constant heat flux, in fully turbulent flow, $h_x$ remains constant and is independent of wall height.</p>
+</li>
+<li>
+<p>Thus, <strong>self-similar behavior</strong>: expanding both sides of the correlation eliminates the characteristic dimensions, indicating that the natural-convection surface heat-transfer coefficient is independent of the characteristic dimension.</p>
+</li>
+<li>
+<p><strong>Curvature affects boundary-layer formation and development</strong> and <strong>enhances convection heat transfer</strong>. Compared with a plane wall, an annular boundary layer facilitates outward growth, so the boundary layer on a cylindrical wall is relatively thin.</p>
+</li>
+<li>
+<p>Confined natural convection (<strong>consider three cases</strong>): heat is transferred by natural-convection circulation between hot and cold walls in an enclosure. The most obvious considerations are the relationship between the temperature difference and the spatial arrangement of the walls, as well as fluid properties, shape, dimensions, and proportions.</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>First case: $\frac{\delta}{H}&gt;0.3$, with thickness in the numerator and height in the denominator (<strong>vertical parallel plates</strong>). The natural-convection boundary layers do not interfere with each other and can be calculated separately as unconfined cases.</p>
+</li>
+<li>
+<p>Second case: the boundary layers of the hot and cold streams in the gap merge, forming shorter circulation loops. The flow characteristics depend on $Gr_s=\frac{g \triangle t \alpha l^3}{\nu^2}$ or $Gr_s \cdot Pr$, which distinguish laminar from turbulent flow.</p>
+</li>
+<li>
+<p>Third case: a vertical-wall enclosure with $Gr_s \leq 2000$ can be regarded as having no flow, with heat transferred between the walls by conduction. The enclosure Nusselt number is $Nu_{\delta}=1$; <strong>the minimum possible value of this dimensionless number is 1</strong>.</p>
+</li>
+<li>
+<p>Natural convection between plane plates: with the hot surface above, there is no fluid motion between the hot and cold surfaces; calculate undisturbed conduction.</p>
+</li>
+<li>
+<p>Natural convection between plane plates: hot surface below, $Gr_{\delta} \leq 1700$, pure conduction.</p>
+</li>
+<li>
+<p>Natural convection between plane plates: hot surface below, $Gr_{\delta}\geq1700$, ordered honeycomb-like cells.</p>
+</li>
+<li>
+<p>Natural convection between plane plates: hot surface below, $Gr_{\delta} \geq 5000$, turbulent flow.</p>
+</li>
+<li>
+<p>Practical uses of enclosed layers: double glazing for thermal insulation in buildings, and enclosed air gaps in the outer walls of high-temperature furnaces. (Past examination question: discuss practical measures to enhance or reduce heat transfer from the perspectives of conduction, convection, and thermal radiation.)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Mixed convection (connect this to point 3): both forced and natural convection must be considered. Use $\frac{Gr}{Re^2}$ to assess their importance. For $\frac{Gr}{Re^2}\geq 0.1$, natural convection cannot be neglected; for $\frac{Gr}{Re^2} \geq 10$, forced convection can be neglected relative to natural convection, so the process can be treated as pure natural convection.</p>
+</li>
+</ol>
+<h1 id="凝结与沸腾传热">Condensation and boiling heat transfer</h1>
+<ol>
+<li>
+<p>Condensation heat transfer (<strong>filmwise and dropwise condensation</strong>, short-answer question):</p>
+<ol>
+<li>
+<p>Filmwise condensation: the liquid wets the wall well and forms a continuous liquid film that flows downward.</p>
+</li>
+<li>
+<p>Dropwise condensation: the condensate does not wet the wall well and cannot form a continuous film, so condensation occurs as droplets.</p>
+</li>
+<li>
+<p><strong>Difference</strong>: the difference between the two results from the relative strengths of adhesion and surface tension:</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>If adhesion exceeds surface tension, filmwise condensation forms.</p>
+</li>
+<li>
+<p>If surface tension exceeds adhesion, dropwise condensation forms.</p>
+</li>
+</ul>
+<ol start="4">
+<li>
+<p>The surface heat-transfer coefficient $h$ for laminar filmwise condensation decreases as film thickness increases.</p>
+</li>
+<li>
+<p><strong>Why is the surface heat-transfer coefficient higher for dropwise condensation?</strong> (Important short-answer question.) Much of the wall has no droplets and is directly exposed to vapor, greatly reducing thermal resistance. The surface area of a droplet is also much larger than its footprint on the wall, which further promotes condensation heat transfer.</p>
+</li>
+<li>
+<p>(Less common topic.) Comparing condensation coefficients for horizontal and vertical tubes (from the Sanyi series): for the same tube placed horizontally or vertically, provided it is not very short, the horizontal tube has the higher condensation coefficient. Horizontal arrangements are therefore more common; $\frac{h_v}{h_H}=\frac{0.943d^{0.25}}{0.725l^{0.25}}$.</p>
+</li>
+<li>
+<p>Dimensionless numbers required for analyzing laminar filmwise condensation heat transfer (short-answer question):</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Condensate-film Reynolds number: $Re_c = \frac{d_e u_m}{\nu}=\frac{4 \delta u \rho}{\mu} = \frac{4hl(t_s - t_w)}{\mu r}$.</p>
+</li>
+<li>
+<p>Galileo number.</p>
+</li>
+<li>
+<p>Nusselt number.</p>
+</li>
+<li>
+<p>Condensation number $Co=Nu \cdot Ga^{-1/3}$.</p>
+</li>
+</ul>
+<ol start="8">
+<li>
+<p>Why is turbulent condensation heat transfer not introduced? In ordinary horizontal tubes, condensation does not develop into a turbulent state. For horizontal tubes, $Re_c = 3600$ would require a diameter of 2 m, which is impractical.</p>
+</li>
+<li>
+<p>Condensation coefficient of horizontal tube banks: upper rows generally have higher coefficients because gravity drainage keeps their condensate films thinner. An exception occurs when droplets falling onto lower tubes increase the condensation coefficient there.</p>
+</li>
+<li>
+<p>(Key point $\star$.) <strong>How to enhance condensation heat transfer:</strong></p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Noncondensable gases in vapor: remove them, because they accumulate at the liquid-film surface and form a thermal resistance that impedes heat transfer. They also reduce the vapor partial pressure and thus its saturation temperature, reducing the driving force for heat transfer.</p>
+</li>
+<li>
+<p>Vapor velocity: downward flow accelerates the film and makes it thinner, enhancing heat transfer. However, very high vapor velocity may strip the film away, in which case direction is no longer the main consideration.</p>
+</li>
+<li>
+<p>Roughness: at low Reynolds numbers, it tends to cause condensate accumulation; at high Reynolds numbers, it enhances the condensation coefficient.</p>
+</li>
+<li>
+<p>Oil in the vapor: it forms a thermal resistance and must be removed.</p>
+</li>
+<li>
+<p>Superheated vapor: the sensible heat increases the total condensation heat transfer.</p>
+</li>
+<li>
+<p>Change the surface geometry: add grooves or wires to interrupt condensate development and accelerate drainage, thereby increasing convection heat transfer.</p>
+</li>
+<li>
+<p>Change the surface-coating material to turn filmwise condensation into dropwise condensation.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Boiling heat transfer: pool boiling (with a free liquid surface; the main topic below), confined-space boiling, subcooled boiling, and adiabatic boiling.</p>
+</li>
+<li>
+<p>Four pool-boiling regimes, related to wall superheat:</p>
+<ol>
+<li>
+<p>Natural-convection boiling: the bulk temperature is below the saturation temperature $t_s$, and heat is carried into the bulk fluid by natural convection.</p>
+</li>
+<li>
+<p>Nucleate boiling: as superheat increases, bubbles form on the wall, grow, and detach, disturbing the fluid. The heat flux then rises rapidly with superheat.</p>
+</li>
+<li>
+<p>Transition region: increasing bubble formation produces a vapor film that is initially unstable and obstructs heat transfer. Heat transfer deteriorates: superheat increases while heat flux decreases.</p>
+</li>
+<li>
+<p>Film boiling: with further superheat, the vapor film becomes stable. As the wall temperature rises, radiation can no longer be neglected, so heat transfer begins increasing again with wall temperature.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Critical heat-flux point</strong> (key point, <strong>two perspectives</strong>): <strong>economics</strong> — for heating controlled by wall temperature, heat flux reaches a maximum at a superheat of $\triangle t_c$. Further superheat reduces heat flux, so more energy is consumed without increasing heat flux. Safety — for heat-flux-controlled heating, increasing heat flux even slightly beyond the critical point causes a <strong>jump</strong> in wall temperature. This creates a safety issue if the equipment material cannot withstand the temperature.</p>
+</li>
+<li>
+<p>Mechanism of nucleate boiling: superheat is necessary for bubbles to form. If the force due to pressure difference exceeds surface tension, a bubble continues growing: $(p_v-p_l) &gt; \frac{2\delta}{R},(p_v-p_l)\pi R^2 &gt; \delta 2 \pi R$. Liquid immediately adjacent to the wall has the highest temperature and superheat, allowing the smallest bubble radius, so wall crevices are the best nucleation sites.</p>
+</li>
+<li>
+<p>Principles and techniques for enhancing boiling heat transfer:</p>
+<ol>
+<li>
+<p>Basic principle: increase the number of nucleation sites on the wall.</p>
+</li>
+<li>
+<p>Method 1: enhance the surface structure for pool boiling by creating a porous structure using physical and chemical methods.</p>
+</li>
+<li>
+<p>Method 2: create a porous structure by mechanical machining.</p>
+</li>
+<li>
+<p>Characteristics of porous structures: they provide many nucleation sites and stabilize many bubble nuclei; reduce resistance to heat transfer into bubbles; provide capillary action, with the porous layer acting as a pump; and help prevent localized scaling.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Boiling inside tubes has five stages (for awareness):</p>
+<ol>
+<li>
+<p>Single-phase liquid flow: liquid temperature below saturation.</p>
+</li>
+<li>
+<p>Bubbly flow: the tube-center temperature has not reached saturation; subcooled boiling.</p>
+</li>
+<li>
+<p>Slug flow: the entire cross-section reaches saturation temperature, forming small, dispersed bubbles.</p>
+</li>
+<li>
+<p>Annular flow: increasing numbers of bubbles form large bubbles.</p>
+</li>
+<li>
+<p>Single-phase vapor flow: convection heat transfer in single-phase vapor.</p>
+</li>
+</ol>
+</li>
+</ol>

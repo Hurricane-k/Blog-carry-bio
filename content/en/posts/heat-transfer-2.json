@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-2",
+  "translationKey": "heat-transfer-2",
+  "title": "handouts(2) - heat transfer",
+  "originalTitle": "handouts(2) - heat transfer",
+  "summary": "Transient conduction, the lumped-capacitance method, and multidimensional conduction.",
+  "date": "2023-02-11",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 2,
+  "isExample": false,
+  "bodyFile": "heat-transfer-2.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

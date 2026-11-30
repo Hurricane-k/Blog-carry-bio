@@ -1,0 +1,18 @@
+{
+  "slug": "automated-hvac-hydraulic-calculation",
+  "translationKey": "automated-hvac-hydraulic-calculation",
+  "title": "A General Outline of the Automated Hydraulic Calculation for Centralized Air Distribution Systems",
+  "originalTitle": "A General Outline of the Automated Hydraulic Calculation for Centralized Air Distribution Systems",
+  "summary": "Abstract duct routing, NetworkX, component sizing, and hydraulic balance checks.",
+  "date": "2023-03-04",
+  "author": "Carry HE",
+  "topic": "Research & practice",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "automated-hvac-hydraulic-calculation.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-6",
+  "translationKey": "heat-transfer-6",
+  "title": "handouts(6) - heat transfer",
+  "originalTitle": "handouts(6) - heat transfer",
+  "summary": "Fundamental concepts and laws of thermal radiation.",
+  "date": "2023-02-18",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 6,
+  "isExample": false,
+  "bodyFile": "heat-transfer-6.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

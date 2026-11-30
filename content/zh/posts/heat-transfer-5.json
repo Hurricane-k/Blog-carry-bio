@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-5",
+  "translationKey": "heat-transfer-5",
+  "title": "传热学笔记（5）",
+  "originalTitle": "handouts(5) - heat transfer",
+  "summary": "单相流体对流、凝结与沸腾传热。",
+  "date": "2023-02-18",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 5,
+  "isExample": false,
+  "bodyFile": "heat-transfer-5.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

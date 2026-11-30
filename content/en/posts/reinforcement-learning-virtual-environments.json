@@ -1,0 +1,18 @@
+{
+  "slug": "reinforcement-learning-virtual-environments",
+  "translationKey": "reinforcement-learning-virtual-environments",
+  "title": "How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement",
+  "originalTitle": "How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement",
+  "summary": "Physical systems, control modules, and their connections for training reinforcement-learning agents.",
+  "date": "2023-03-19",
+  "author": "Carry HE",
+  "topic": "Research & practice",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "reinforcement-learning-virtual-environments.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

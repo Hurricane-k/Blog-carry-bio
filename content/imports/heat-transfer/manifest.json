@@ -1,0 +1,90 @@
+[
+  {
+    "number": 1,
+    "title": "handouts(1) - heat transfer",
+    "date": "2023-02-07",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog1/",
+    "sourceFile": "source/blog1.html",
+    "originalBodySha256": "7c582b572fe057a4eda724b10681494c7a5af0e4d9095ba36728b82d7963912e",
+    "formulaCount": 34,
+    "translatedBlockCount": 57,
+    "diagramCount": 1
+  },
+  {
+    "number": 2,
+    "title": "handouts(2) - heat transfer",
+    "date": "2023-02-11",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog2/",
+    "sourceFile": "source/blog2.html",
+    "originalBodySha256": "46b3da845a22096e8ad29cab373d0378417345548328bef18aa31aad0362550f",
+    "formulaCount": 26,
+    "translatedBlockCount": 40,
+    "diagramCount": 0
+  },
+  {
+    "number": 3,
+    "title": "handouts(3) - heat transfer",
+    "date": "2023-02-11",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog3/",
+    "sourceFile": "source/blog3.html",
+    "originalBodySha256": "45920ce188046826defcf19ff024542fbd75924b5ada95cc9d27d7b7c2fa4cf2",
+    "formulaCount": 11,
+    "translatedBlockCount": 31,
+    "diagramCount": 1
+  },
+  {
+    "number": 4,
+    "title": "handouts(4) - heat transfer",
+    "date": "2023-02-11",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog4/",
+    "sourceFile": "source/blog4.html",
+    "originalBodySha256": "832554f2703b5770df83a97cbb9bd77b655cbd3c18040174016ecc78140d35dc",
+    "formulaCount": 20,
+    "translatedBlockCount": 51,
+    "diagramCount": 1
+  },
+  {
+    "number": 5,
+    "title": "handouts(5) - heat transfer",
+    "date": "2023-02-18",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog5/",
+    "sourceFile": "source/blog5.html",
+    "originalBodySha256": "899c32c13341b2c96d678645430628e184045c9fbcdddebfac6ce46761a92acd",
+    "formulaCount": 40,
+    "translatedBlockCount": 95,
+    "diagramCount": 0
+  },
+  {
+    "number": 6,
+    "title": "handouts(6) - heat transfer",
+    "date": "2023-02-18",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog6/",
+    "sourceFile": "source/blog6.html",
+    "originalBodySha256": "e574b5649353bb7be8f3d92b545a5e5b42a86625f2c6fbb0d5ae19d1309d2fb7",
+    "formulaCount": 27,
+    "translatedBlockCount": 39,
+    "diagramCount": 0
+  },
+  {
+    "number": 7,
+    "title": "handouts(7) - heat transfer",
+    "date": "2023-02-19",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog7/",
+    "sourceFile": "source/blog7.html",
+    "originalBodySha256": "e293eb453b2b9c41a067cf898a386a5a9339863884c4670028eb9e5b3472089f",
+    "formulaCount": 40,
+    "translatedBlockCount": 46,
+    "diagramCount": 0
+  },
+  {
+    "number": 8,
+    "title": "handouts(8) - heat transfer",
+    "date": "2023-02-19",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog8/",
+    "sourceFile": "source/blog8.html",
+    "originalBodySha256": "0f704da9831874851fa000c17c3ca1ab5001291e938ff8401a585c4f89d06d83",
+    "formulaCount": 30,
+    "translatedBlockCount": 76,
+    "diagramCount": 2
+  }
+]

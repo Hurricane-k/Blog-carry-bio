@@ -1,0 +1,93 @@
+<div align="center"><img src="/images/legacy-blog/blog12/blog12-cover.jpg" alt="How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement — image 1" loading="lazy"></div>
+<h1 id="background">Background</h1>
+<p>Researchers have proven the potential of (Deep) Reinforcement Learning in improving building energy efficiency. The maturity of digital infrastructure motivates more and more companies to embark on deploying RL / DRL in reality because we are stuck in PID control for so long! During my internship, I summarized how to train RL in a virtual environment that is created by the actual building, which sounds like a hot concept &lsquo;<a href="https://www.sciencedirect.com/science/article/pii/S1367578820300584">MPC (Model Predictive Control)</a>&rsquo;, but they are essentially different.</p>
+<p>RL only needs one environment, regardless of the virtual or actual environment. Here, the emphasis is put on a virtual environment just for pre-training agents. In another word, if we train RL in the actual environment, the whole building operation would be so unstable to get complaints that are what we don&rsquo;t want. But in MPC, a virtual environment (or we can say, model) is a bridge connecting the control algorithms (can be RL or other methods) and the actual environment. The former Sequence diagram illustrates the workflow of RL/DRL, and the latter shows the simplified workflow of MPC.</p>
+<p><div class="mermaid">
+  
+sequenceDiagram
+    Control Method->> Environment: command N based on the feedback from N-1
+    Environment-->>Control Method: feedback N based on the commnand from N
+
+    Control Method->> Environment: command N+1 based on the feedback from N
+    Environment-->>Control Method: feedback N+1 based on the commnand from N+1
+
+    Control Method->> Environment: command N+2 based on the feedback from N+1
+    Environment-->>Control Method: feedback N+2 based on the commnand from N+2
+
+</div>
+ </p>
+<p><div class="mermaid">
+  
+sequenceDiagram 
+    Environment ->> Model: Information N+1 based on information iteration N——update Model
+    Model ->> Control Method: Output N+1 based on information N+1&information iteration N
+    Control Method-->> Environment: Command N+1 based on Output N+1
+
+    Environment ->> Model: Information N+2 effected by Output N+1&Command N+1——update Model
+    Model ->> Control Method: Output N+2 based on information N+2
+    Control Method-->> Environment: command N+2 based on Output N+2
+
+    Environment ->> Model: Information N+3 effected by Output N+2&Command N+2——update Model
+    Model ->> Control Method: Output N+3 based on information N+3
+    Control Method-->> Environment: command N+3 based on Output N+3
+
+</div>
+ </p>
+<h1 id="framework">Framework</h1>
+<p>Generally, if we want to train RL in a virtual environment, <em><strong>two parts</strong></em> and <em><strong>one connection</strong></em> needs to be considered.</p>
+<ol>
+<li><strong>two parts</strong> are physical system module and control module respectively
+<ol>
+<li><strong>physcial system module</strong>: descibe certain physcial system <u>mathematically</u>. For example, in the mathematical description of a building HVAC system, we need chiller mathematical models or other core equipment models in accordance with your personal needs.</li>
+<li><strong>control module</strong>: the module encompasses the <u>control logic</u>, you can design whatever you like as control logic, including RL or other fancy algorithms.</li>
+</ol>
+</li>
+<li><strong>one connection</strong> is how to connect these two modules
+<ol>
+<li><strong>situation 1</strong>: <u>it depends on how to deploy the foregoing modules</u>. If the foregoing modules are deployed in the same place, (e.g. two modules are written in Python), the connection can be ignored.</li>
+<li><strong>situation 2</strong>: Alternatively, the physical system module is built in certain simulation software, like TRNSYS, and then the control module is Python file. Under this circumstance, you need some external tool to communicate.</li>
+</ol>
+</li>
+</ol>
+<div align="center"><img src="/images/legacy-blog/blog12/blog12-framework.jpg" width="800" alt="How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement — image 2" loading="lazy"></div>
+<h1 id="tools-useful-for-modules-and-connection">Tools Useful for Modules and Connection</h1>
+<h2 id="module-physical-system">Module: Physical system</h2>
+<p>There are two ways to build a physical system mathematically. Firstly, you write the key components from scratch. Here is a really versatile tutorial you cannot miss. <a href="https://energyplus.net/assets/nrel_custom/pdfs/pdfs_v22.2.0/EngineeringReference.pdf">Energy Reference</a> can tell you the prototypes of the key components. For example, in ENERGYPLUS<sup>TM</sup> VERSION 22.2.0 DOCUMENTATION, on Page 795, it explains the EIR Chiller model that is really popular in various research. EIR is a kind of regression model. In the same way, you can find mathematical models of cooling towers and water pumps. You can use <a href="https://scikit-learn.org/stable/">scikit-learn</a> or other toolkits to achieve your goals.</p>
+<p>Alternatively, current simulation software can help you build a physical system, including <a href="https://www.trnsys.com/">TRNSYS</a>, <a href="https://www.3ds.com/products-services/catia/products/dymola/">Dymola</a>, <a href="https://openmodelica.org/">Open Modelica</a>, <a href="https://energyplus.net/">EnergyPlus</a>. I recommend the last two out there due to their property of open source. EnergyPlus has an in-built Python API. Open Modelica and EnergyPlus represent micro (system) and marco (building) respectively.</p>
+<h2 id="module-logic-control">Module: Logic control</h2>
+<p>The discussion range will be limited in some state-of-art algorithms. <a href="https://scikit-learn.org/stable/">scikit-learn</a> is one of the most popular python packages I guess. Maybe you can find something useful for you. Here I want make a cursory introduction on some (D)RL third party package, like <a href="https://stable-baselines.readthedocs.io/en/master/">Stable-Baselines</a>, <a href="https://github.com/keras-rl/keras-rl">keras-rl</a>, <a href="https://mushroomrl.readthedocs.io/en/latest/">MushroomRL</a>, etc. If these foregoing packages cannot meet your requirements, you change it.</p>
+<h2 id="connection">Connection</h2>
+<p>This part is not my strong suit because my preference is option #1 in the above graph. I have a little knowledge in this aspect: <a href="https://github.com/CATIA-Systems/FMPy">FMPy</a> and <a href="https://fmi-standard.org/">FMI</a>. Long story short. Functional Mock-up Units are something you need.</p>
+<p>But option #1 also have something really annoying to handle: decouple the parameters. To simplify this concept, one parameter can be effected by more than one chillers. It can be an input of equipment #1 and output of equipment #2. I&rsquo;ll give you a control task to appreciate that:</p>
+<p>You wanna control the frequency of all cooling tower fans for the sake of energy efficiency:</p>
+<ol>
+<li>
+<p>action: the (uniform) frequency of cooling tower fans $f$</p>
+</li>
+<li>
+<p>objective: $\underset{f} { \operatorname {arg\min}} \ {EnergyConsumption_{Chillers+CoolingTowerFans}}$</p>
+</li>
+<li>
+<p>subject: make sure the thermal comfort $s.t. \ T_{chs}=7 \ Celsius$</p>
+</li>
+</ol>
+<p>There two kinds of equipment in <em>objecive</em>, so two kinds of modules are involved in this virtual environment. two parameters <code>T_cwr</code> and <code>T_cws</code> (temperature of return/supply cooling water) will effect these two modules, they can be regarded as inputs in cooling tower fan model and outputs in chillers. Other thing you need to consider is the laws of energy conversion. the amount of heat transfer should be the same in both cooling and chilled water loop. I plan to illustrate the issue about decoupling. The blod red boxes are something you need to consider how to determine because they are connected each other.</p>
+<div align="center"><img src="/images/legacy-blog/blog12/blog12-decoupleillustrative.jpg" width="1000" alt="How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement — image 3" loading="lazy"></div>
+<h2 id="example">Example</h2>
+<p>To be more understandable, I made a <a href="https://github.com/Hurricane-k/BuildingEfficiencyAgent_in_VirtualEnv">GitHub repository</a> to examplify the above, you can <a href="https://github.com/Hurricane-k/BuildingEfficiencyAgent_in_VirtualEnv">click here</a> to know more details. You can download and clone if you are interested in it.</p>
+<p>In the GitHub example, I use to two methods, model-based (traditional) and model-free (mentioned in this blog), simultaneously. You can see their differences straightforwardly. Model-based method needs to build models of equipment inner mechanism for optimal control set (optimization methods or ergodic).</p>
+<p>Model-free based method is used to allocate load between chillers of different make and models. Model-based method is applied to cooling tower (the number of cooling towers under operation and the frequency of fans in cooling tower). Other details have been disclosed in <a href="https://github.com/Hurricane-k/BuildingEfficiencyAgent_in_VirtualEnv">README.md</a>.</p>
+<h1 id="literature-a-collection-of-case-study">Literature (A Collection of Case Study)</h1>
+<p>I plan to end up with a collection of case study. Many previous papers have verified the deployment of RL in real or virtual environments. I pick up some case study to share with you all. I summarize them following these criteria: environment, method, building type, system type, and control (goal).</p>
+<div align="center"><img src="/images/legacy-blog/blog12/blog12-literature1.jpg" width="1000" alt="How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement — image 4" loading="lazy"></div>
+<div align="center"><img src="/images/legacy-blog/blog12/blog12-literature2.jpg" width="1000" alt="How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement — image 5" loading="lazy"></div>
+<h1 id="acknowledge">Acknowledge</h1>
+<ol>
+<li>Its content is finish during my internship. Thank you for the inspiration from the team where I stayed.</li>
+<li>The first picture cited at the beginning is from <a href="https://unsplash.com/">Unsplash.com</a> and Photographer <a href="https://unsplash.com/@peterlaster"><em>Pedro Lastra</em></a></li>
+</ol>
+<h1 id="references">References</h1>
+<ol>
+<li>Drgoňa, J. et al. (2020) All you need to know about model predictive control for buildings. <em>Annual reviews in control.</em> [Online] 50190–232</li>
+<li><a href="https://energyplus.net/assets/nrel_custom/pdfs/pdfs_v22.2.0/EngineeringReference.pdf">Energy Reference - PDF Documentation from EnergyPlus</a></li>
+</ol>

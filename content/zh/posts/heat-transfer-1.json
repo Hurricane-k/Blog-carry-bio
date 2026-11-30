@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-1",
+  "translationKey": "heat-transfer-1",
+  "title": "传热学笔记（1）",
+  "originalTitle": "handouts(1) - heat transfer",
+  "summary": "导热理论基础、稳态导热与参考书目。",
+  "date": "2023-02-07",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 1,
+  "isExample": false,
+  "bodyFile": "heat-transfer-1.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "automated-hvac-hydraulic-calculation",
+  "translationKey": "automated-hvac-hydraulic-calculation",
+  "title": "集中式空气分配系统自动水力计算概述",
+  "originalTitle": "A General Outline of the Automated Hydraulic Calculation for Centralized Air Distribution Systems",
+  "summary": "利用抽象风管路由与 NetworkX 开展尺寸设计和水力平衡校核。",
+  "date": "2023-03-04",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "automated-hvac-hydraulic-calculation.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

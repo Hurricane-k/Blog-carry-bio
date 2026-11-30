@@ -1,0 +1,18 @@
+{
+  "slug": "first-hvac-data-preprocessing",
+  "translationKey": "first-hvac-data-preprocessing",
+  "title": "What did I Learn from the first time of Engineering Data Preprocessing",
+  "originalTitle": "What did I Learn from the first time of Engineering Data Preprocessing",
+  "summary": "Missing values, anomalies, label mismatches, and exploratory tools for real HVAC data.",
+  "date": "2023-03-10",
+  "author": "Carry HE",
+  "topic": "Research & practice",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "first-hvac-data-preprocessing.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

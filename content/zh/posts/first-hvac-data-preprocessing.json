@@ -1,0 +1,18 @@
+{
+  "slug": "first-hvac-data-preprocessing",
+  "translationKey": "first-hvac-data-preprocessing",
+  "title": "第一次处理工程数据，我学到了什么",
+  "originalTitle": "What did I Learn from the first time of Engineering Data Preprocessing",
+  "summary": "真实 HVAC 数据中的缺失、异常、标签错配，以及探索性分析工具。",
+  "date": "2023-03-10",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "first-hvac-data-preprocessing.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

@@ -1,0 +1,158 @@
+<h1 id="辐射传热计算">Radiative heat-transfer calculations</h1>
+<ol>
+<li>
+<p>Radiative heat-transfer calculations (assumptions: two nonconcave surfaces in arbitrary positions; <strong>this derivation has appeared in examinations</strong>; the <strong>derivation</strong> is from the China Architecture &amp; Building Press textbook):</p>
+<ol>
+<li>
+<p>First define the view factor from an infinitesimal surface $dA_1$ to another surface $dA_2$ as $X_{dA_1,dA_2}=\frac{落到dA_2上由dA_1发出的辐射能}{dA_1发出的辐射能}$.</p>
+</li>
+<li>
+<p>We can then calculate $X_{dA_1,dA_2}=\frac{I_{b1}cos\theta dA_1 d\Omega}{E_{b1}dA_1}=\frac{dA_2 cos\theta_1 \theta_2}{\pi r^2}$.</p>
+</li>
+<li>
+<p>Similarly, we can calculate $X_{dA_2,dA_1}=\frac{dA_1 cos\theta_1 \theta_2}{\pi r^2}$, giving $dA_1 X_{1,2}=dA_2 X_{2,1} = \frac{dA_1dA_2 cos\theta_1 \theta_2}{\pi r^2}$.</p>
+</li>
+<li>
+<p>Integration then produces a corresponding result: $X_{1,2}A_1=X_{2,1}A_2$.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Definition of view factor (key point): the fraction of radiation leaving one surface that falls directly on another surface.</p>
+<ol>
+<li>
+<p><strong>Remember this property</strong>: the view factor describes only the fraction of radiation leaving a surface that reaches another surface directly; <strong>it is independent of the receiving surface's absorptive capability</strong>.</p>
+</li>
+<li>
+<p><strong>Under what conditions is it a purely geometrical quantity?</strong> (Key point.) a) The surface temperature is uniform; b) the surface is diffuse or black; c) the surface radiative properties are uniform.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Radiative space resistance (connect this to point 1): $Q=(E_{b1}X_{1,2}A_1-E_{b2}X_{2,1}A_2)=(E_{b1}-E_{b2})X_{1,2}A_1=(E_{b1}-E_{b2})X_{2,1}A_2$.</p>
+<ol>
+<li>
+<p>The formula above gives the <strong>radiative space resistance</strong>: $\frac{1}{X_{1,2}A_1}$.</p>
+</li>
+<li>
+<p><strong>Physical meaning of radiative space resistance</strong> (key point; frequently examined in short-answer questions): because of the relative positions of two surfaces, not all radiation leaving one reaches the other. This is represented by a radiative space resistance.</p>
+</li>
+<li>
+<p>Relate this to <strong>radiative surface resistance</strong> (these concepts are often examined together): $\frac{1-\varepsilon}{A\varepsilon}$.</p>
+</li>
+<li>
+<p><strong>Physical meaning of radiative surface resistance</strong> (key point; frequently examined in short-answer questions): because the surface emissivity is not 1, or the surface is not a blackbody, it cannot absorb all incident radiation. This is represented by a radiative surface resistance.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>(Short-answer question.) <strong>Why should all radiation problems be considered within a closed enclosure?</strong> When calculating radiation exchange between a surface and its surroundings, radiation incident from every direction and radiation leaving in every direction must all be included. A closed enclosure accounts for all this radiation, which is why the problem is considered in that form.</p>
+</li>
+<li>
+<p><strong>Definition of a reradiating surface</strong>: its temperature is determined by other surfaces; it sends out all the radiation incident on it, and its net radiative heat transfer is zero.</p>
+<ol>
+<li>Characteristics of a reradiating surface: it reflects all incident radiation, exchanges no heat with objects outside the enclosure, and has a temperature determined by the other surfaces within it. It therefore affects radiative heat transfer.</li>
+</ol>
+</li>
+<li>
+<p><strong>Radiative heat transfer between gray surfaces</strong> (this leads to <strong>radiative surface resistance</strong>; connect it to point 3-2; the concept is also frequently examined in short-answer questions):</p>
+<ol>
+<li>
+<p><strong>Radiosity</strong>: the total radiation energy <strong>leaving unit surface area</strong> per <strong>unit time</strong>, denoted by $J$. Radiosity $J$ includes both the surface's own emission and the portion of <strong>incident radiation</strong> $G$ reflected by the surface.</p>
+</li>
+<li>
+<p><strong>Irradiation</strong>: <strong>incident radiation</strong> is denoted by $G$ and is the total radiation energy <strong>arriving at unit surface area</strong> per <strong>unit time</strong>.</p>
+</li>
+<li>
+<p>Deriving radiative surface resistance gives $\frac{Q}{A}=J-G=\frac{\varepsilon}{1-\varepsilon}(E_b-J),Q=\frac{E_b-J}{\frac{1-\varepsilon}{\varepsilon A}}$; the denominator is the radiative surface resistance.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Common radiative heat-transfer problems (several special cases):</p>
+<ol>
+<li>
+<p>Radiative heat transfer between two infinite gray plane walls: defined by $A=A_1=A_2,X_{1,2}=X_{2,1}=1$, with system emissivity $\varepsilon=\frac{1}{\frac{1}{\varepsilon_1}+\frac{1}{\varepsilon_2}-1}$.</p>
+</li>
+<li>
+<p>One surface enclosing another: define the enclosed surface as $A_1$ and the surface enclosing $A_1$ as $A_2$, giving $X_{1,2}=1,Q_{1,2}=\frac{A_1(E_{b1}-E_{b2})}{\frac{1}{\varepsilon_1}+\frac{A_1}{A_2}(\frac{1}{\varepsilon_2}-1)}$. When $A_2\gg A_1$, we obtain $Q_{1,2}=\varepsilon_1 A_1 (E_{b1}-E_{b2})$.</p>
+</li>
+<li>
+<p>Radiation shields (a frequent short-answer question): <strong>principle of a radiation shield</strong>. A thin plate inserted between two radiating surfaces reduces radiative heat transfer. Adding one shield adds one space resistance and two surface resistances, increasing total radiative resistance and reducing total radiative heat transfer.</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>A conclusion in the China Architecture &amp; Building Press textbook: adding $n$ shields with <strong>the same surface emissivity</strong> reduces heat transfer to $\frac{1}{n+1}$ of its original value. More layers improve the shielding effect; <strong>high-reflectivity shields</strong> make the effect <strong>even more pronounced</strong>.</p>
+</li>
+<li>
+<p>Other ways to control radiative heat transfer: a) control surface resistance; b) control radiative space resistance; c) use the radiation-shield principle.</p>
+</li>
+<li>
+<p><strong>Applications of radiation shields</strong>: in some situations, materials that transmit visible light but block longwave radiation, such as plastic films or glass, can be used. A water curtain can also act as a shield: it absorbs thermal radiation efficiently, and its flow promptly carries heat away, providing effective insulation.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Key point: how can a thermocouple's temperature difference be reduced, and why does its temperature differ from that of the measured fluid?</strong></p>
+<ol>
+<li>
+<p>First, radiation exchange occurs between the thermocouple and the wall, so a temperature difference necessarily exists between the wall and the junction. To reach thermal equilibrium, the junction temperature lies between the fluid and wall temperatures.</p>
+</li>
+<li>
+<p>In addition to reducing the measurement temperature difference through conduction-related measures, measurement error can be reduced by limiting radiative heat transfer.</p>
+</li>
+<li>
+<p>For example, use a lower-emissivity material, increase fluid velocity to raise the surface convection coefficient, or apply the radiation-shield principle using an aspirated radiation shield.</p>
+</li>
+<li>
+<p>To improve accuracy from the conduction perspective, analyze the thermocouple as a fin: increase the length of the thermocouple junction, increase the surface convection heat-transfer coefficient, or reduce thermal conductivity by using a low-conductivity junction material.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Methods for determining view factors: integration (an example appears in the China Architecture &amp; Building Press textbook and was examined long ago); and algebraic methods (using view-factor properties; this is a key topic, so memorize the formulas).</p>
+<ol>
+<li>
+<p>First case: an enclosure formed by three nonconcave surfaces (diagram omitted). From the view-factor properties, $X_{1,2}+X_{1,3}=1,A_1X_{1,2}=A_2X_{2,1}$, $X_{2,1}+X_{2,3}=1,A_1X_{1,3}=A_3X_{3,1}$, and $X_{3,1}+X_{3,2}=1,A_3X_{3,2}=A_2X_{2,3}$, we obtain $X_{1,2}=\frac{A_1+A_2-A_3}{2A_1}$.</p>
+</li>
+<li>
+<p>Second case: view factor between two disconnected nonconcave surfaces (also illustrated in the China Architecture &amp; Building Press textbook). Use the result from point 9-1 to find the view factor between surfaces $ab$ and $cd$: $X_{ab,ac}=\frac{ab+ac-bc}{2ab}$, $X_{ab,bd}=\frac{ab+bd-ad}{2ab}$, $X_{ab,cd}=\frac{ad+bc-ac-bd}{2ab}$.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Gas radiation (rarely examined): this concerns polyatomic gases, especially carbon dioxide, water, or sulfur dioxide in high-temperature flue gas, which have significant emissive and absorptive capabilities.</p>
+<ol>
+<li>
+<p>Characteristic 1: gas radiation is highly wavelength-selective and has a discontinuous spectrum. It absorbs or emits energy only within certain wavelength bands.</p>
+</li>
+<li>
+<p>Characteristic 2: gas radiation and absorption occur throughout the volume. As thermal rays pass through a gas layer, molecules absorb radiation and its energy continually decreases. The extent depends on the number of molecules encountered, path length through the gas, gas temperature, and the relevant gas pressure.</p>
+</li>
+<li>
+<p>Connect this to point 10-1: <strong>can a gas exhibit blackbody radiation characteristics?</strong> It may do so over a particular wavelength band, but <strong>it cannot be said to behave as a blackbody across the entire spectrum</strong>.</p>
+</li>
+<li>
+<p><strong>Factors affecting gas emissivity</strong> (a past short-answer question): a) gas temperature; b) the product of mean beam length and gas partial pressure P; c) gas partial pressure P and the total pressure of the surroundings.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Radiative exchange between a gas and its enclosure (not previously examined): two cases — a) the wall can be treated entirely as a blackbody; b) the wall can only be treated as a graybody. (Subscript g denotes gas and b denotes wall.)</p>
+<ol>
+<li>
+<p>First case, a blackbody enclosure: enclosure radiation <strong>absorbed by the gas</strong> per unit area, $\alpha_g \sigma_b T_w^4$; gas radiation <strong>absorbed by the enclosure</strong> per unit area, $\alpha_g \sigma_b T_g^4$; heat transfer per unit area, $q=\alpha_g \sigma_b T_g^4 - \alpha_g \sigma_b T_w^4$.</p>
+</li>
+<li>
+<p>Second case, a graybody enclosure: <strong>to simplify matters, later repeated absorption and reflection terms converge very rapidly in the mathematical expression</strong> and <strong>can be neglected</strong>, <strong>retaining only the first term</strong>. The portion of <strong>enclosure emission first absorbed by the gas</strong> is $\sigma_b \alpha_g \varepsilon_w T_w^4$; the portion of <strong>gas emission first absorbed by the enclosure</strong> is $\sigma_b \alpha_w \varepsilon_g T_g^4$. The later repeated absorption and reflection processes follow the same pattern. Considering only the first absorption and emission gives heat transfer $q=\sigma_b \alpha_w \varepsilon_g T_g^4 - \sigma_b \alpha_g \varepsilon_w T_w^4$.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Flame radiation: although it is not in the Tongji graduate entrance examination syllabus, a past question involved flame radiation: <strong>how can radiative heat transfer be enhanced to reduce measurement error?</strong> Attentive students may notice that answering this may require a flame-radiation perspective.</p>
+<ol>
+<li>Types of flame radiation: a) nonluminous flame: a blue flame without solid particles; gas radiation; b) semiluminous flame: gas radiation + solid radiation; c) luminous flame: dominated by soot-particle radiation.</li>
+</ol>
+</li>
+</ol>

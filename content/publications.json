@@ -1,0 +1,391 @@
+{
+  "title": "Publications",
+  "intro": "Journal articles and conference papers, from newest to oldest.",
+  "scholarUrl": "https://scholar.google.com/citations?user=YSQtIuQAAAAJ&hl=en",
+  "source": {
+    "bibliography": "https://hurricane-k.github.io/",
+    "metadata": "Crossref",
+    "citationStyle": "APA (without DOI)",
+    "checkedOn": "2026-11-30",
+    "scholarAccess": "Automated access blocked; completeness against Google Scholar is not verified."
+  },
+  "publications": [
+    {
+      "year": 2026,
+      "date": "2026-05",
+      "title": "Beyond angular error: Rethinking metric for white balance and its effect on image color appearance",
+      "authors": [
+        {
+          "given": "Minchen",
+          "family": "Wei"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Jinzhao",
+          "family": "Yue"
+        }
+      ],
+      "journal": "Color Research & Application",
+      "volume": "51",
+      "issue": "3",
+      "pages": "",
+      "articleNumber": "e70084"
+    },
+    {
+      "year": 2025,
+      "date": "2025-10-27",
+      "title": "Integration of RGB image and ALS for color constancy",
+      "authors": [
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Minchen",
+          "family": "Wei"
+        }
+      ],
+      "journal": "Color and Imaging Conference",
+      "volume": "33",
+      "issue": "1",
+      "pages": "80-85",
+      "articleNumber": ""
+    },
+    {
+      "year": 2025,
+      "date": "2025-05-01",
+      "title": "Color correction for multi-camera systems: Aligning white points",
+      "authors": [
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Minchen",
+          "family": "Wei"
+        },
+        {
+          "given": "Xinchao",
+          "family": "Qu"
+        },
+        {
+          "given": "Tao",
+          "family": "Hu"
+        }
+      ],
+      "journal": "Journal of the Optical Society of America A",
+      "volume": "42",
+      "issue": "5",
+      "pages": "690-698",
+      "articleNumber": "",
+      "correctionSource": "https://opg.optica.org/josaa/abstract.cfm?uri=josaa-42-5-690"
+    },
+    {
+      "year": 2022,
+      "date": "2022-10-21",
+      "title": "User-friendly fault detection method for building chilled water flowmeters: Field data validation",
+      "authors": [
+        {
+          "given": "Shunian",
+          "family": "Qiu"
+        },
+        {
+          "given": "Zhenhai",
+          "family": "Li"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Zhengwei",
+          "family": "Li"
+        }
+      ],
+      "journal": "Science and Technology for the Built Environment",
+      "volume": "28",
+      "issue": "9",
+      "pages": "1116-1137",
+      "articleNumber": ""
+    },
+    {
+      "year": 2022,
+      "date": "2022-10",
+      "title": "A rule-based data preprocessing framework for chiller rooms inspired by the analysis of engineering big data",
+      "authors": [
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Tong",
+          "family": "Xiao"
+        },
+        {
+          "given": "Shunian",
+          "family": "Qiu"
+        },
+        {
+          "given": "Jiefan",
+          "family": "Gu"
+        },
+        {
+          "given": "Minchen",
+          "family": "Wei"
+        },
+        {
+          "given": "Peng",
+          "family": "Xu"
+        }
+      ],
+      "journal": "Energy and Buildings",
+      "volume": "273",
+      "issue": "",
+      "pages": "112372",
+      "articleNumber": "112372"
+    },
+    {
+      "year": 2022,
+      "date": "2022-06",
+      "title": "Automatic fault diagnosis algorithm for hot water pipes based on infrared thermal images",
+      "authors": [
+        {
+          "given": "Hang",
+          "family": "Guan"
+        },
+        {
+          "given": "Tong",
+          "family": "Xiao"
+        },
+        {
+          "given": "Wei",
+          "family": "Luo"
+        },
+        {
+          "given": "Jiefan",
+          "family": "Gu"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Peng",
+          "family": "Xu"
+        }
+      ],
+      "journal": "Building and Environment",
+      "volume": "218",
+      "issue": "",
+      "pages": "109111",
+      "articleNumber": "109111"
+    },
+    {
+      "year": 2022,
+      "date": "2022-01",
+      "title": "Chilled water temperature resetting using model-free reinforcement learning: Engineering application",
+      "authors": [
+        {
+          "given": "Shunian",
+          "family": "Qiu"
+        },
+        {
+          "given": "Zhenhai",
+          "family": "Li"
+        },
+        {
+          "given": "Dalian",
+          "family": "Fan"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Xinghui",
+          "family": "Dai"
+        },
+        {
+          "given": "Zhengwei",
+          "family": "Li"
+        }
+      ],
+      "journal": "Energy and Buildings",
+      "volume": "255",
+      "issue": "",
+      "pages": "111694",
+      "articleNumber": "111694"
+    },
+    {
+      "year": 2022,
+      "date": "2022-01",
+      "title": "Multi-objective residential load scheduling approach for demand response in smart grid",
+      "authors": [
+        {
+          "given": "Zhe",
+          "family": "Chen"
+        },
+        {
+          "given": "Yongbao",
+          "family": "Chen"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Jingnan",
+          "family": "Liu"
+        },
+        {
+          "given": "Ming",
+          "family": "Gao"
+        },
+        {
+          "given": "Lixin",
+          "family": "Zhang"
+        }
+      ],
+      "journal": "Sustainable Cities and Society",
+      "volume": "76",
+      "issue": "",
+      "pages": "103530",
+      "articleNumber": "103530"
+    },
+    {
+      "year": 2022,
+      "date": "2022-01",
+      "title": "Status quo and opportunities for building energy prediction in limited data context—Overview from a competition",
+      "authors": [
+        {
+          "given": "Tong",
+          "family": "Xiao"
+        },
+        {
+          "given": "Peng",
+          "family": "Xu"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Huajing",
+          "family": "Sha"
+        }
+      ],
+      "journal": "Applied Energy",
+      "volume": "305",
+      "issue": "",
+      "pages": "117829",
+      "articleNumber": "117829"
+    },
+    {
+      "year": 2021,
+      "date": "2021-08-01",
+      "title": "How does the control logic influence the establishment of a data-driven chiller model?",
+      "authors": [
+        {
+          "given": "Shunian",
+          "family": "Qiu"
+        },
+        {
+          "given": "Zhenhai",
+          "family": "Li"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Jiajie",
+          "family": "Li"
+        },
+        {
+          "given": "Zhengwei",
+          "family": "Li"
+        }
+      ],
+      "journal": "Journal of Physics: Conference Series",
+      "volume": "2006",
+      "issue": "1",
+      "pages": "",
+      "articleNumber": "012002"
+    },
+    {
+      "year": 2021,
+      "date": "2021-07",
+      "title": "A non-intrusive approach for fault detection and diagnosis of water distribution systems based on image sensors, audio sensors and an inspection robot",
+      "authors": [
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Peng",
+          "family": "Xu"
+        },
+        {
+          "given": "Zhibo",
+          "family": "Chen"
+        },
+        {
+          "given": "Wei",
+          "family": "Luo"
+        },
+        {
+          "given": "Zhineng",
+          "family": "Su"
+        },
+        {
+          "given": "Jiong",
+          "family": "Mao"
+        }
+      ],
+      "journal": "Energy and Buildings",
+      "volume": "243",
+      "issue": "",
+      "pages": "110967",
+      "articleNumber": "110967"
+    },
+    {
+      "year": 2021,
+      "date": "2021-01",
+      "title": "Review and comparison of HVAC operation guidelines in different countries during the COVID-19 pandemic",
+      "authors": [
+        {
+          "given": "Mingyue",
+          "family": "Guo"
+        },
+        {
+          "given": "Peng",
+          "family": "Xu"
+        },
+        {
+          "given": "Tong",
+          "family": "Xiao"
+        },
+        {
+          "given": "Ruikai",
+          "family": "He"
+        },
+        {
+          "given": "Mingkun",
+          "family": "Dai"
+        },
+        {
+          "given": "Shelly L.",
+          "family": "Miller"
+        }
+      ],
+      "journal": "Building and Environment",
+      "volume": "187",
+      "issue": "",
+      "pages": "107368",
+      "articleNumber": "107368"
+    }
+  ]
+}

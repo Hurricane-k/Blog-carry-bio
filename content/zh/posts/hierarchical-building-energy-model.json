@@ -1,0 +1,18 @@
+{
+  "slug": "hierarchical-building-energy-model",
+  "translationKey": "hierarchical-building-energy-model",
+  "title": "面向工程数据差异的建筑节能层次模型",
+  "originalTitle": "Build a Hierarchy Model for Building Energy Saving Facing Engineering Data Differentiation",
+  "summary": "结合关键参数、拉丁超立方抽样与仿真数据，分析不同尺度建筑能耗。",
+  "date": "2023-03-24",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "hierarchical-building-energy-model.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

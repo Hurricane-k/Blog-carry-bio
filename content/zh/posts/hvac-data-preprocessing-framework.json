@@ -1,0 +1,18 @@
+{
+  "slug": "hvac-data-preprocessing-framework",
+  "translationKey": "hvac-data-preprocessing-framework",
+  "title": "尝试构建基于规则、相对便捷的 HVAC 工程数据预处理框架",
+  "originalTitle": "My Attempts to Build a Rule-Based, Relatively Convenient Data-Preprocessing Framework for HVAC Engineering Data",
+  "summary": "从数据质量分析与聚类出发，利用物理规律逐层修正 HVAC 工程数据。",
+  "date": "2023-04-13",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "hvac-data-preprocessing-framework.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

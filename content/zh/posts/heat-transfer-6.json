@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-6",
+  "translationKey": "heat-transfer-6",
+  "title": "传热学笔记（6）",
+  "originalTitle": "handouts(6) - heat transfer",
+  "summary": "辐射的基本概念与基本定律。",
+  "date": "2023-02-18",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 6,
+  "isExample": false,
+  "bodyFile": "heat-transfer-6.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

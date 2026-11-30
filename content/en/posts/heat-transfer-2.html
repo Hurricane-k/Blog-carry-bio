@@ -1,0 +1,132 @@
+<h1 id="非稳态导热">Transient conduction</h1>
+<ol>
+<li>
+<p>Two categories of transient conduction: instantaneous conduction and periodic conduction.</p>
+</li>
+<li>
+<p>Three stages of transient conduction:</p>
+<ol>
+<li>
+<p>Irregular stage: the initial temperature of the object strongly affects the temperature field.</p>
+</li>
+<li>
+<p>Regular stage: the internal temperature field is no longer affected by the initial conditions.</p>
+</li>
+<li>
+<p>Establishment of a new steady state.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Characteristics of periodic transient conduction: the amplitude decreases from layer to layer, known as attenuation of the temperature wave; the time at which the maximum temperature occurs is progressively delayed in successive layers within the wall, known as the delay of the temperature wave. (<strong>The Higher Education Press heat-transfer textbook does not cover periodic transient conduction.</strong> Students preparing for the graduate entrance examination who used this textbook as their main undergraduate text need to study this material separately.)</p>
+</li>
+<li>
+<p>(Discussion question) <strong>Do all transient conduction processes have these three stages?</strong> No. For example, conduction in an infinite plane wall has only the irregular stage, and the initial temperature affects the entire process.</p>
+</li>
+<li>
+<p>Material heat-storage coefficient $S$: physically, the maximum heat flux entering (or leaving) an object when the amplitude of the temperature wave on its surface is $1K$.</p>
+<ol>
+<li>This can <strong>explain an everyday phenomenon</strong>: <strong>standing barefoot on pine wood feels warmer than standing on concrete in winter</strong>, because pine has a smaller heat-storage coefficient and extracts less heat from the skin.</li>
+</ol>
+</li>
+<li>
+<p>Transient conduction through an infinite plane wall: <strong>think of it as steady conduction through an infinite plane wall + time conditions</strong>, since steady conduction does not include time-dependent conditions for a unique solution.</p>
+<ol>
+<li><strong>The boundary conditions must also be modified</strong>: $x=0, \frac{dt}{dx}=0,\lambda, x=\pm\lambda, \frac{dt}{dx}=h(t_{x=\pm \delta -t_f})$.</li>
+</ol>
+</li>
+<li>
+<p>For transient conduction through an infinite plane wall, <strong>when does the regular stage begin?</strong> $Fo\geq 0.2$. (Key point: $Fo=\frac{a\tau}{\delta^2}$ is the Fourier number; distinguish it from Fourier's law discussed earlier. <strong>It is the dimensionless time for transient conditions.</strong>)</p>
+</li>
+<li>
+<p>For transient conduction through an infinite plane wall, $m$ is the cooling rate, $ln\theta = -m\tau + K(Bi,\frac{x}{\delta})$. This mainly indicates that, after the regular stage begins, the logarithm of excess temperature varies linearly with time. <strong>The cooling rate depends on physical properties, dimensions, and boundary conditions, but not on time or position.</strong></p>
+</li>
+<li>
+<p><strong>Lumped-capacitance method</strong> (strictly speaking, most heat-transfer calculations are unsuitable as examination calculation problems, but the lumped-capacitance method is an exception). No diagram is included here; find the relevant diagram in the textbook. <strong>One property is that the tangent to the temperature field at the boundary passes through fixed points.</strong> (This is in the textbook but is often overlooked.) There are two such points: $(\frac{\lambda}{h}\pm\delta,t_f)$.</p>
+</li>
+<li>
+<p>Effect of $Bi$ on the internal temperature distribution:</p>
+<ol>
+<li>
+<p>$Bi \rightarrow \infty$ can be interpreted as the surface convection heat-transfer coefficient $h$ being very large relative to thermal conductivity $\lambda$. Think of this as a first-kind boundary condition, with the boundary temperature equal to the surrounding fluid temperature.</p>
+</li>
+<li>
+<p>$0&lt;Bi&lt;\infty$ is the most common case.</p>
+</li>
+<li>
+<p>$Bi \rightarrow 0$ is the situation in which the lumped-capacitance method applies. The internal thermal conductivity $\lambda$ can be regarded as very large, and the internal temperature distribution is uniform at all times.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Definition of the lumped-capacitance method</strong>: when the temperature difference between the center and boundary is within 5%, with Biot number $Bi&lt;0.1$ (<strong>the first step in a calculation is to check whether</strong> $Bi$ <strong>satisfies the requirement for the lumped-capacitance method</strong>), the internal temperature can be treated as uniform and the internal thermal resistance as zero. This approach of neglecting internal thermal resistance is called the lumped-capacitance method.</p>
+</li>
+<li>
+<p><strong>Mathematical expression</strong>: $\frac{\theta}{\theta_0}=exp(-BiFo)$; <strong>time constant</strong>: $\tau_c: BiFo=1 \rightarrow \tau_c=\frac{\rho V c}{hA}$. (Memorize both the expression and the time constant.)</p>
+</li>
+<li>
+<p>The time constant is very important for a thermocouple junction. A smaller time constant means the junction responds more sensitively to the surrounding fluid. However, the time constant is not a physical property, because it is also affected by the surface convection heat-transfer coefficient $h$.</p>
+</li>
+<li>
+<p>How to reduce the time constant:</p>
+<ol>
+<li>
+<p>Reduce the heat capacity of the conducting body.</p>
+</li>
+<li>
+<p>Increase disturbance in the surrounding fluid, for example by increasing flow velocity, to increase the surface convection heat-transfer coefficient.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Physical meanings of two dimensionless numbers: $Bi$ is the ratio of internal conduction resistance to surface convection resistance; $Fo$ is the ratio of the heat-transfer time to the time required for a thermal disturbance at the boundary to diffuse over an area $l^2$. (The China Architecture &amp; Building Press heat-transfer textbook does not include this explanation.)</p>
+</li>
+<li>
+<p>Characteristic length $l-\frac{V}{A}$ in the lumped-capacitance method: the ratio of volume to surface area. Distinguish it from <strong>the characteristic dimensions used in the empirical convection correlations discussed later</strong>.</p>
+</li>
+<li>
+<p>Transient conduction in a semi-infinite solid: bounded by an infinite y–z plane and extending indefinitely in the positive x direction. Two boundary conditions are considered: constant wall temperature and constant heat flux.</p>
+</li>
+<li>
+<p>Analytical solutions for multidimensional transient conduction in objects with simple geometries (for awareness):</p>
+<ol>
+<li>
+<p>Two-dimensional case: $\Theta(x,y,\tau)=\Theta(x,\tau)\Theta(y,\tau)$.</p>
+</li>
+<li>
+<p>Three-dimensional case: $\Theta(x,y,z,\tau)=\Theta(x,\tau)\Theta(y,\tau)\Theta(z,\tau) $.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Specific physical examples of the above cases:</p>
+<ol>
+<li>
+<p>Two-dimensional rectangular prism: formed by two orthogonal infinite plane slabs.</p>
+</li>
+<li>
+<p>Cube: formed by three mutually orthogonal plane slabs.</p>
+</li>
+<li>
+<p>Short cylinder: formed by an infinite plane slab and an infinite cylinder intersecting orthogonally.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Conditions for applying the product solutions</strong> above:</p>
+<ol>
+<li>
+<p>The initial temperature must be uniform.</p>
+</li>
+<li>
+<p>There must be no internal heat generation.</p>
+</li>
+<li>
+<p>The boundary conditions must be the same.</p>
+</li>
+<li>
+<p>The physical properties must be uniformly distributed.</p>
+</li>
+</ol>
+</li>
+</ol>

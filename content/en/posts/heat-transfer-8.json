@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-8",
+  "translationKey": "heat-transfer-8",
+  "title": "handouts(8) - heat transfer",
+  "originalTitle": "handouts(8) - heat transfer",
+  "summary": "Finned walls, heat exchangers, and the effectiveness–NTU method.",
+  "date": "2023-02-19",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 8,
+  "isExample": false,
+  "bodyFile": "heat-transfer-8.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

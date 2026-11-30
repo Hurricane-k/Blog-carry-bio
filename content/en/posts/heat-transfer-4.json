@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-4",
+  "translationKey": "heat-transfer-4",
+  "title": "handouts(4) - heat transfer",
+  "originalTitle": "handouts(4) - heat transfer",
+  "summary": "Convection theory, boundary layers, and similarity principles.",
+  "date": "2023-02-11",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 4,
+  "isExample": false,
+  "bodyFile": "heat-transfer-4.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

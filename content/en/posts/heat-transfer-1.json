@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-1",
+  "translationKey": "heat-transfer-1",
+  "title": "handouts(1) - heat transfer",
+  "originalTitle": "handouts(1) - heat transfer",
+  "summary": "Conduction fundamentals, steady-state conduction, and references.",
+  "date": "2023-02-07",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 1,
+  "isExample": false,
+  "bodyFile": "heat-transfer-1.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

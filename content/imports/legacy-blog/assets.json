@@ -1,0 +1,290 @@
+[
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-cover.jpg",
+    "bytes": 570971,
+    "sha256": "67c887ae87311870c5255d665e5d99af894f67402034e97a3d110d94f1c9afb0"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-bg1Eng.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-bg1Eng.png",
+    "localUrl": "/images/legacy-blog/blog15/blog15-bg1Eng.png",
+    "bytes": 76404,
+    "sha256": "694601176415ff7e86716275d4b0a0faee3eadf489d95eb3327b083d5c319fa4"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-bg2Eng.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-bg2Eng.png",
+    "localUrl": "/images/legacy-blog/blog15/blog15-bg2Eng.png",
+    "bytes": 96614,
+    "sha256": "46117d22a9d91dfb81823755a0c7cf4107857e38c9a288aaccbd89ec7653aef6"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-system.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-system.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-system.jpg",
+    "bytes": 219975,
+    "sha256": "012d921deaa0c5a125ec0cc4ffd6c9bb395c916bf1267e53cf466d778fbd79c9"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-missingno.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-missingno.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-missingno.jpg",
+    "bytes": 291401,
+    "sha256": "1a7c934e7904ec30e0edbe823fee294fba43b2a3630b52466f1574b3f2da16f0"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-clusteringresult.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-clusteringresult.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-clusteringresult.jpg",
+    "bytes": 195052,
+    "sha256": "d5fa3da94280bb54b36946a2d601e62770f3c5f7c93375b780a6751bbdc42c8b"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-casestudyallequipment.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-casestudyallequipment.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-casestudyallequipment.jpg",
+    "bytes": 247904,
+    "sha256": "83ade5181ceccea4ad322aca296fc12e19a4cab08c1f782a6be02ef280bd8e33"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-casestudyeachchiller.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-casestudyeachchiller.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-casestudyeachchiller.jpg",
+    "bytes": 197581,
+    "sha256": "5ca64696c80992bd535a07428698b5785fb7d01a0405c7d6a5ff544a75094169"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-casestudychwpfreq-a.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-casestudychwpfreq-a.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-casestudychwpfreq-a.jpg",
+    "bytes": 728262,
+    "sha256": "5a7f670d562183cfa9dea58e54dabeb036b7087939ed5ecb4c74947cc85d703e"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-casestudychwpfreq-b.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-casestudychwpfreq-b.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-casestudychwpfreq-b.jpg",
+    "bytes": 732084,
+    "sha256": "ac46557f5b076f618377bcb121b98ed2a30f5fe61a9dcbd8a1e1cb461781d4ce"
+  },
+  {
+    "post": "blog15",
+    "originalSrc": "blog15-casestudyresult.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/blog15-casestudyresult.jpg",
+    "localUrl": "/images/legacy-blog/blog15/blog15-casestudyresult.jpg",
+    "bytes": 104402,
+    "sha256": "6d0a8f1777e2b21e21728bd77b16386c285db6a54f793b3bbd80b9f3325bd783"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog14/blog14-cover.jpg",
+    "bytes": 434633,
+    "sha256": "b58a87d33388cc9e0a51f519151ea629fbd598ae4d519ba50010ae8d0fc00188"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-bg1Eng.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-bg1Eng.png",
+    "localUrl": "/images/legacy-blog/blog14/blog14-bg1Eng.png",
+    "bytes": 3312957,
+    "sha256": "9d718b3d0ae335aa6aa10be3df0a2cfff53cfa5dcee7c8940081c82d65058a6f"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-bg2Eng.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-bg2Eng.png",
+    "localUrl": "/images/legacy-blog/blog14/blog14-bg2Eng.png",
+    "bytes": 3021621,
+    "sha256": "db91f7606da9e44dcde330a1adfe8de8fb4413f99231e2004182b0205d81cb85"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-bg3Eng.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-bg3Eng.png",
+    "localUrl": "/images/legacy-blog/blog14/blog14-bg3Eng.png",
+    "bytes": 2525973,
+    "sha256": "525cb2da72e1e662bd388c60d4e0dce5c04764952d2a54651a8bcd9161705e18"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-GeneralWorkflow.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-GeneralWorkflow.jpg",
+    "localUrl": "/images/legacy-blog/blog14/blog14-GeneralWorkflow.jpg",
+    "bytes": 217186,
+    "sha256": "2b89ac18327aa8fe990df14d8bfff4716afece42a0eb540923408c95a69a94f3"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-Classification.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-Classification.jpg",
+    "localUrl": "/images/legacy-blog/blog14/blog14-Classification.jpg",
+    "bytes": 304199,
+    "sha256": "9d979a2eb492859b54130a41eae36704268b62d0028b5dd38c417a06a8fa0510"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-IllustrativeDialRead.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-IllustrativeDialRead.jpg",
+    "localUrl": "/images/legacy-blog/blog14/blog14-IllustrativeDialRead.jpg",
+    "bytes": 353223,
+    "sha256": "06589679d235040dabdb645b252e015f9deae744b15608a4f2297201d58b9430"
+  },
+  {
+    "post": "blog14",
+    "originalSrc": "blog14-IllustrativeInfraredRead.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/blog14-IllustrativeInfraredRead.jpg",
+    "localUrl": "/images/legacy-blog/blog14/blog14-IllustrativeInfraredRead.jpg",
+    "bytes": 322315,
+    "sha256": "48c614f956e3eb6b7307e7713cdc0bc8feaa304debb2d14416135d85d4596bdc"
+  },
+  {
+    "post": "blog13",
+    "originalSrc": "blog13-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog13/blog13-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog13/blog13-cover.jpg",
+    "bytes": 214858,
+    "sha256": "44a4eb020f0107b67fa74f97ac8e13bca84dd7c6b7cdcad8cfbd9289c623406e"
+  },
+  {
+    "post": "blog12",
+    "originalSrc": "blog12-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/blog12-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog12/blog12-cover.jpg",
+    "bytes": 757217,
+    "sha256": "fbe24c7b445d233f4f9561305db33b8f1103d54e77b50b112f3bddd1dbcbf019"
+  },
+  {
+    "post": "blog12",
+    "originalSrc": "blog12-framework.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/blog12-framework.jpg",
+    "localUrl": "/images/legacy-blog/blog12/blog12-framework.jpg",
+    "bytes": 82594,
+    "sha256": "766959ac73a929ebc3348bbb94aa3380cc6cbaba9f1527d40f7ffe4cb4d2dddb"
+  },
+  {
+    "post": "blog12",
+    "originalSrc": "blog12-decoupleillustrative.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/blog12-decoupleillustrative.jpg",
+    "localUrl": "/images/legacy-blog/blog12/blog12-decoupleillustrative.jpg",
+    "bytes": 97162,
+    "sha256": "71616da0b20c59fc2e7c704ba866ee9163df788d6944293ebe682b0320ea6eba"
+  },
+  {
+    "post": "blog12",
+    "originalSrc": "blog12-literature1.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/blog12-literature1.jpg",
+    "localUrl": "/images/legacy-blog/blog12/blog12-literature1.jpg",
+    "bytes": 216019,
+    "sha256": "589682d85020dc52a7cfe4c0ed8cc0023f548c663e2dd481135e0f9508282464"
+  },
+  {
+    "post": "blog12",
+    "originalSrc": "blog12-literature2.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/blog12-literature2.jpg",
+    "localUrl": "/images/legacy-blog/blog12/blog12-literature2.jpg",
+    "bytes": 201775,
+    "sha256": "950322a5292a59a474e8e27bbcda127ad9554cacfe8fe49419565cab5e57647b"
+  },
+  {
+    "post": "blog11",
+    "originalSrc": "blog11-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog11/blog11-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog11/blog11-cover.jpg",
+    "bytes": 281031,
+    "sha256": "f42797874bed4f90313b2ddc282e47fcbfee41df9836a91e24d0709cc69cb38e"
+  },
+  {
+    "post": "blog11",
+    "originalSrc": "blog11-ydataprofiling1.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog11/blog11-ydataprofiling1.png",
+    "localUrl": "/images/legacy-blog/blog11/blog11-ydataprofiling1.png",
+    "bytes": 118644,
+    "sha256": "1511d9fcd82e19ea6c5abf638f6a77c3cffcf1c9a653351363bdc7c24ff0ed2b"
+  },
+  {
+    "post": "blog11",
+    "originalSrc": "blog11-ydataprofiling2.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog11/blog11-ydataprofiling2.png",
+    "localUrl": "/images/legacy-blog/blog11/blog11-ydataprofiling2.png",
+    "bytes": 69946,
+    "sha256": "ab317f815e2237475ba85718e53b7db3e19d12d5f9b7e1da9862c2acad33e63c"
+  },
+  {
+    "post": "blog11",
+    "originalSrc": "blog11-ydataprofiling3.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog11/blog11-ydataprofiling3.png",
+    "localUrl": "/images/legacy-blog/blog11/blog11-ydataprofiling3.png",
+    "bytes": 71462,
+    "sha256": "acfef5e2848fa2bb1cee950d1c13906439a5612907e74af4392168279053c1b3"
+  },
+  {
+    "post": "blog10",
+    "originalSrc": "blog10-cover.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog10/blog10-cover.jpg",
+    "localUrl": "/images/legacy-blog/blog10/blog10-cover.jpg",
+    "bytes": 587763,
+    "sha256": "b7454e72f83baa4ff663cb11e5c1f10ce10ad1c4017d91fbbb89e182bbe3de07"
+  },
+  {
+    "post": "blog10",
+    "originalSrc": "blog10-ducting.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog10/blog10-ducting.jpg",
+    "localUrl": "/images/legacy-blog/blog10/blog10-ducting.jpg",
+    "bytes": 56970,
+    "sha256": "edb660d8f39696be963061d48331ebf5f2aa9ff9a56cf36f2fb163876ea6d00a"
+  },
+  {
+    "post": "blog10",
+    "originalSrc": "blog10-cutoff.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog10/blog10-cutoff.jpg",
+    "localUrl": "/images/legacy-blog/blog10/blog10-cutoff.jpg",
+    "bytes": 59637,
+    "sha256": "8a263193c2554d47f2990b48f3405512280122e9f4c15a22501a9c085c046c0a"
+  },
+  {
+    "post": "blog9",
+    "originalSrc": "blog9-index.jpg",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog9/blog9-index.jpg",
+    "localUrl": "/images/legacy-blog/blog9/blog9-index.jpg",
+    "bytes": 585268,
+    "sha256": "a92a6345de9a74a91fbe85991f42885cc0f610ff04c1022955cda3c53588ad3a"
+  },
+  {
+    "post": "blog9",
+    "originalSrc": "blog9-fig1.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog9/blog9-fig1.png",
+    "localUrl": "/images/legacy-blog/blog9/blog9-fig1.png",
+    "bytes": 132842,
+    "sha256": "4c1fa5d836437a508c02164bfe073c10b5318b00c8622b4584444b7710148e50"
+  },
+  {
+    "post": "blog9",
+    "originalSrc": "blog9-fig2.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog9/blog9-fig2.png",
+    "localUrl": "/images/legacy-blog/blog9/blog9-fig2.png",
+    "bytes": 9400,
+    "sha256": "546e892b40fd11c0df0d567ed068ecf174a0225349fca4d1bd202aac1c1726e2"
+  },
+  {
+    "post": "blog9",
+    "originalSrc": "blog9-fig3.png",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog9/blog9-fig3.png",
+    "localUrl": "/images/legacy-blog/blog9/blog9-fig3.png",
+    "bytes": 2774,
+    "sha256": "b9437ab5b14db04bdf53ea7ff17978a507ce9bb551895433ca9a30f27271bb5a"
+  }
+]

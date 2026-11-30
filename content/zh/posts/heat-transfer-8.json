@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-8",
+  "translationKey": "heat-transfer-8",
+  "title": "传热学笔记（8）",
+  "originalTitle": "handouts(8) - heat transfer",
+  "summary": "肋壁传热、换热器与效能–传热单元数法。",
+  "date": "2023-02-19",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 8,
+  "isExample": false,
+  "bodyFile": "heat-transfer-8.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

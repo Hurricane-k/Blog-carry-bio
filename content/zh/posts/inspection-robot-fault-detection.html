@@ -1,0 +1,96 @@
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-cover.jpg" alt="初次探索冷站巡检机器人辅助故障检测 — 图 1" loading="lazy"></div>
+<h1 id="background">背景</h1>
+<p>工业故障检测与诊断（I-FDD）正在逐步落地，令人振奋。例如，刚结束的第四届百度 OpenI/O 启智开发者大会上出现了最新巡检机器人。它主要面向变电站设计，考虑了台阶、坡道等复杂布局。这让我想起之前参与冷站巡检机器人故障检测与诊断算法开发、测试的经历。近期这些动向表明，巡检工作数字化是不可避免的趋势。毕竟，冷站巡检的工作环境并不舒适，机器人在一定程度上能够减轻人的负担。</p>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-bg1Eng.png" alt="初次探索冷站巡检机器人辅助故障检测 — 图 2" loading="lazy"></div>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-bg2Eng.png" alt="初次探索冷站巡检机器人辅助故障检测 — 图 3" loading="lazy"></div>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-bg3Eng.png" alt="初次探索冷站巡检机器人辅助故障检测 — 图 4" loading="lazy"></div>
+<h1 id="goals">目标</h1>
+<p>我们此前的工作主要面向故障检测，而不是故障诊断。两者本质上不同：检测是诊断的基础，诊断是检测之后的进一步工作。说明一下，下面的描述要求巡检机器人配有多个摄像头、多个麦克风（或声音传感器）以及多个红外传感器。</p>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-GeneralWorkflow.jpg" alt="初次探索冷站巡检机器人辅助故障检测 — 图 5" loading="lazy"></div>
+<p>算法包含几个部分：基于 RGB 图像的识别、基于红外照片的故障检测、基于 RGB 图像的故障检测，以及基于音频的故障检测。巡检对象包括冷站中的关键部件：管道、冷水机组和水泵。</p>
+<p><div class="mermaid">
+flowchart LR
+A[故障检测方案] --> B[数据]
+B --> B1[RGB 图像]
+B --> B2[红外照片]
+B --> B3[音频]
+B1 --> B11[设备照片]
+B1 --> B12[仪表照片]
+B11 --> C1[设备分类]
+B12 --> C2[检查管道温度或压力]
+B2 --> C3[检查设备温度]
+B3 --> C4[检测设备是否存在问题]
+</div>
+ </p>
+<h1 id="rgb-image-based-equipment-classification">基于 RGB 图像的设备分类</h1>
+<p>机器人在冷机房巡检时，借助激光雷达（LIDAR）拍摄大量照片，包括<em><strong>冷水机组</strong></em>、<em><strong>水泵</strong></em>、<em><strong>温度表</strong></em>和<em><strong>压力表</strong></em>。激光雷达通过激光照射目标并由传感器测量反射信号来测距。只有先准确识别设备，进一步诊断才有意义。我们采用改进的 AlexNet 识别 RGB 图像：特征提取部分不变，根据问题需求重建分类部分，把全连接层输出改为 4，分别对应前述四类对象。训练时只更新分类部分参数，并通过旋转和镜像对现有图像进行增强。</p>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-Classification.jpg" alt="初次探索冷站巡检机器人辅助故障检测 — 图 6" loading="lazy"></div>
+<h1 id="dial-indicator-reading">指针式仪表读数</h1>
+<p>新建冷站中已很少见到指针仪表，但老旧冷站仍很常见，通常用于显示管道压力和温度。这部分工作通过读取仪表并识别数值，以较低成本实现老旧冷站数字化。</p>
+<div class="mermaid">
+flowchart LR
+A["原始仪表 RGB 图像"] --> B["缩放／旋转"]
+B --> B1["R 通道灰度化"]
+B --> B2["G 通道灰度化"]
+B --> B3["B 通道灰度化"]
+B1 & B2 & B3 --> C[逻辑与]
+C --> D[提取指针]
+D --> E[计算针尖与 Y 轴负方向的夹角]
+E --> F["把角度转换为温度／压力"]
+F --> G[故障检测]
+</div>
+<p>读取仪表前需要获得标准化照片，以提高准确性。仪表应在照片中竖直、居中。这部分算法可分为三个环节：</p>
+<ol>
+<li>识别指针位置。</li>
+<li>计算指针与 y 轴负方向的夹角，从而获得指针与零刻度之间的夹角。</li>
+<li>将指针与零刻度之间的夹角转换为相应压力或温度值。</li>
+<li>图像缩放／旋转主要是在不丢失必要信息的前提下调整分辨率和尺寸。输入图像高宽比小于 1 时，设计为逆时针旋转 90°。</li>
+</ol>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-IllustrativeDialRead.jpg" alt="初次探索冷站巡检机器人辅助故障检测 — 图 7" loading="lazy"></div>
+<h1 id="recognition-in-infrared-images">红外图像识别</h1>
+<p>运行中设备的温度也是判断状态是否良好的关键指标。对于 FLIR 红外相机拍摄的图像，读取右上角数字可以获知最高温度。</p>
+<div class="mermaid">
+flowchart LR
+A[原始红外图像] --> B[图像裁剪]
+B --> C[图像灰度化]
+C --> D[图像二值化]
+D --> E[图像放大]
+E --> F[OCR 读数]
+F --> G[温度]
+</div>
+<p>以水泵红外图像的温度读取为例，可以借助 Python 的 <a href="https://github.com/tesseract-ocr/tesseract">pytesseract</a> 和 <a href="https://github.com/scikit-image/scikit-image">skimage</a> 实现。所提出的算法能准确读取红外图像温度，识别到的水泵最高温度可辅助故障诊断。顺便说明，这种非侵入式方法无法测量电机内部的最高温度。</p>
+<div align="center"><img src="/images/legacy-blog/blog14/blog14-IllustrativeInfraredRead.jpg" alt="初次探索冷站巡检机器人辅助故障检测 — 图 8" loading="lazy"></div>
+<h1 id="audio-based-fault-detection">基于音频的故障检测</h1>
+<p>通常，设备状态良好时声音较平稳，出现问题时声音往往变得尖锐。我们的音频方法利用这一特性。如果能确定平稳与尖锐声音之间的阈值，就能及时检测出一些问题。</p>
+<p>这部分受到常见信号处理方法的启发。离散傅里叶变换（DFT）可以把音频从时域转换到频域。实际音频往往混合了目标设备和其他设备的声音，所以在分析频域前，分离目标与其他设备的声音十分重要。DFT 能帮助完成这项工作，结果也能直观展示频域。</p>
+<p>在音频检测中，我们使用常见于金融分析的 ARIMA 模型，拟合水泵的高、中、低频域信号。若音频非平稳，先进行 d 阶差分，使其成为平稳时间序列；平稳音频则直接使用 ARIMA 模型，从而区分平稳与其他音频。</p>
+<h1 id="acknowledge">致谢</h1>
+<ol>
+<li><em><strong><font color="blue">非常非常感谢研究组的几位师兄。他们为这项工作作出了绝大多数贡献，没有他们就不会有这项成果。他们友好而耐心，帮助我开始独立开展其他研究。</font></strong></em>如果你对我们的研究感兴趣，或者从中获得启发，欢迎点击<a href="https://www.sciencedirect.com/science/article/pii/S0378778821002516">这里</a>了解更多。</li>
+<li><strong>非常感谢信任并资助我们的企业，让我们能够开始并不断改进巡检机器人的想法。</strong></li>
+<li>开头第一张图片来自 <a href="https://unsplash.com/">Unsplash.com</a>，摄影师为 <a href="https://unsplash.com/@spacexuan"><em>Crystal Kwok</em></a>。</li>
+</ol>
+<h1 id="future-work">未来工作</h1>
+<ol>
+<li>对于音频故障检测，尖锐声音不能代表工程师可能遇到的全部问题。由于缺乏异常音频，很难仅凭正常设备声音分析更多相关特征，故意损坏设备也难以承担。如果声音数据更加多样，就有助于开展更细致的分析，发展更完善的音频故障检测方法。</li>
+<li>当前仪表读数方案不够灵活，要求在黑色背景下拍摄仪表，彩色背景会导致方法表现不佳。未来将改进这部分，以适应更复杂场景。</li>
+<li>大型 AI 模型发展迅速，AlexNet 已相对过时，应跟进新技术改进这一部分。此外，分类应更细，并涵盖更多设备。</li>
+</ol>
+<h1 id="reference">参考资料</h1>
+<ol>
+<li>
+<p>R He, P Xu, Z Chen, W Luo, Z Su, J Mao, A non-intrusive approach for fault detection and diagnosis of water distribution systems based on image sensors, audio sensors and an inspection robot, Energy and Buildings, Volume 243, 2021, 110967, ISSN 0378-7788.</p>
+</li>
+<li>
+<p><a href="https://nanonets.com/blog/ocr-with-tesseract/">通过 Pytesseract 和 OpenCV 在 Python 中使用 Tesseract OCR</a></p>
+</li>
+<li>
+<p><a href="https://github.com/tesseract-ocr/tesseract">GitHub — tesseract-ocr/tesseract：Tesseract 开源 OCR 引擎主仓库</a></p>
+</li>
+<li>
+<p><a href="https://github.com/scikit-image/scikit-image">GitHub — scikit-image/scikit-image：Python 图像处理</a></p>
+</li>
+<li>
+<p><a href="https://www.investopedia.com/terms/a/autoregressive-integrated-moving-average-arima.asp">自回归积分滑动平均（ARIMA）预测模型</a></p>
+</li>
+</ol>

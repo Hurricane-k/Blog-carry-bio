@@ -1,0 +1,18 @@
+{
+  "slug": "hierarchical-building-energy-model",
+  "translationKey": "hierarchical-building-energy-model",
+  "title": "Build a Hierarchy Model for Building Energy Saving Facing Engineering Data Differentiation",
+  "originalTitle": "Build a Hierarchy Model for Building Energy Saving Facing Engineering Data Differentiation",
+  "summary": "Key parameters, Latin hypercube sampling, and simulation data for energy analysis at different scales.",
+  "date": "2023-03-24",
+  "author": "Carry HE",
+  "topic": "Research & practice",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "hierarchical-building-energy-model.html",
+  "hasMath": true,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

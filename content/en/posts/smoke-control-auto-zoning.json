@@ -1,0 +1,18 @@
+{
+  "slug": "smoke-control-auto-zoning",
+  "translationKey": "smoke-control-auto-zoning",
+  "title": "How to Auto-Zone Construction for Smoke-Control",
+  "originalTitle": "How to Auto-Zone Construction for Smoke-Control",
+  "summary": "A BIM-based workflow, tools, and examples for automatically zoning buildings for smoke control.",
+  "date": "2023-02-25",
+  "author": "Carry HE",
+  "topic": "Research & practice",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "smoke-control-auto-zoning.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-7",
+  "translationKey": "heat-transfer-7",
+  "title": "handouts(7) - heat transfer",
+  "originalTitle": "handouts(7) - heat transfer",
+  "summary": "Radiative calculations, radiation shields, and gas radiation.",
+  "date": "2023-02-19",
+  "author": "Carry HE",
+  "topic": "Heat transfer",
+  "series": "heat-transfer",
+  "seriesNumber": 7,
+  "isExample": false,
+  "bodyFile": "heat-transfer-7.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

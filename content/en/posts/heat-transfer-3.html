@@ -1,0 +1,129 @@
+<h1 id="导热数值解法基础">Fundamentals of numerical methods for conduction</h1>
+<ol>
+<li>
+<p>The idea behind numerical conduction solutions (a frequent short-answer question):</p>
+<ol>
+<li>
+<p>Replace physical quantities that are continuous in time and space with a collection of discrete points.</p>
+</li>
+<li>
+<p>Replace differentials and derivatives with finite differences and difference quotients.</p>
+</li>
+<li>
+<p>Use a method such as Taylor expansion or the control-volume method to establish nodal equations (discretized equations).</p>
+</li>
+<li>
+<p>Solve the nodal equations using an appropriate method.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Advantages of numerical conduction solutions (why use numerical rather than analytical solutions?):</p>
+<ol>
+<li>
+<p>The object's geometry is complex (an analytical solution cannot be obtained).</p>
+</li>
+<li>
+<p>The heat-transfer process is complex, for example involving phase change (an analytical solution may not be obtainable).</p>
+</li>
+<li>
+<p>The physical properties are not constant, for example when they depend on temperature (an analytical solution may not be obtainable).</p>
+</li>
+<li>
+<p>The boundary conditions are complex, for example a combination of convection and radiation (an analytical solution may not be obtainable).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Two main methods of establishing discretized equations (equations omitted):</p>
+<ol>
+<li>
+<p>Taylor-series method (covered in advanced mathematics and graduate entrance examination mathematics; see Taylor expansion for details).</p>
+</li>
+<li>
+<p>Control-volume method (used here to establish equations because it has broader applicability and a clearer physical meaning).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>A numerical transient-conduction solution has an additional transient term compared with a steady-conduction solution; the diffusion term is discretized in the same way in both cases.</p>
+<ol>
+<li>
+<p>Forward difference for the time term (transient term): $\frac{\partial t}{\partial \tau}|_{i,k}=\frac{t^{k+1}-t^{k}}{\triangle \tau}$.</p>
+</li>
+<li>
+<p>Backward difference for the time term (transient term): $\frac{\partial t}{\partial \tau}|_{i,k}=\frac{t^k - t^{k-1}}{\triangle \tau}$.</p>
+</li>
+<li>
+<p>In plain language: a forward difference uses a future temperature to form the difference when finding the temperature at time $k$; a backward difference uses a past temperature.</p>
+</li>
+<li>
+<p>A central difference cannot be used for the time term (this is explained in detail using Taylor expansion; see the relevant section of the China Architecture &amp; Building Press textbook), because it produces unstable results.</p>
+</li>
+<li>
+<p><strong>(Short-answer question) A forward-difference scheme is also called an explicit scheme. Pros: simple calculations; the temperature at time $k+1$ at the target node can be found without knowing the temperatures of all nodes at the current time $k$. Cons: the step size is restricted (explained further below).</strong></p>
+</li>
+<li>
+<p><strong>(Short-answer question) A backward-difference scheme is also called an implicit scheme. Pros: no restrictions on step size. However, the calculations are more complex: temperatures at all nodes at time $k$ are needed to find the target node's temperature at time $k+1$.</strong></p>
+</li>
+<li>
+<p>Step sizes include spatial and temporal steps. A time step appears only in transient numerical calculations.</p>
+</li>
+<li>
+<p>Step-size restriction for forward differences (one-dimensional interior node): $Fo\leqslant \frac{1}{2}$.</p>
+</li>
+<li>
+<p>Step-size restriction for forward differences (two-dimensional interior node): $Fo\leqslant \frac{1}{4}$.</p>
+</li>
+<li>
+<p>You can derive the step-size restriction for a three-dimensional interior node from the above results.</p>
+</li>
+<li>
+<p>Step-size restriction for forward differences (one-dimensional boundary node): $Fo\leqslant \frac{1}{2Bi+2}$.</p>
+</li>
+<li>
+<p>Step-size restriction for forward differences (two-dimensional boundary node): $Fo\leqslant \frac{1}{2Bi+4}$.</p>
+</li>
+<li>
+<p>You should be able to see the pattern and derive the step-size restriction for a three-dimensional boundary node.</p>
+</li>
+<li>
+<p>The <strong>main reason for restricting the step size</strong> is that, if the restriction is not satisfied in a numerical solution, the results may become unreasonable and violate the second law of thermodynamics.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h1 id="brief-summary---diagram">brief summary - diagram</h1>
+<div class="mermaid">
+graph LR
+A[Conduction] --> B[Basic theory]
+B --> C[Distinguishing conduction convection and radiation]
+B --> D[Conduction mechanisms in metals and gases]
+B --> E[Fourier's law and the conduction differential equation]
+B --> F[Conditions for a unique solution]
+A --> G[Steady-state conduction]
+G --> H[One-dimensional infinite plane wall]
+H --> I[Composite plane-wall conduction]
+H --> J[Temperature-dependent thermal conductivity]
+G --> K[Cylindrical conduction]
+K --> L[Critical insulation diameter]
+G --> M[Fin conduction]
+M --> N[Fin efficiency]
+A --> O[Unsteady conduction]
+O --> P[Periodic conduction]
+O --> Q[Transient conduction]
+Q --> R[Infinite plane-wall conduction]
+Q --> S[Semi-infinite solid conduction]
+Q --> T[Lumped-capacitance method]
+A --> U[Numerical methods]
+U --> V[Concept and advantages]
+U --> W[Establishing discrete nodal equations]
+W --> X[Taylor expansion]
+W --> Y[Control volume]
+U --> Z[Steady and transient equations]
+U --> AA[Time-term differences]
+AA --> AB[Explicit scheme]
+AB --> AC[Restrictions]
+AB --> AD[Reasons]
+AA --> AE[Implicit scheme]
+</div>

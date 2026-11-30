@@ -1,0 +1,23 @@
+# Preserve old blog article links after replacing the Hugo source.
+/posts/blog1/   /zh/writing/heat-transfer-1/   301
+/posts/blog2/   /zh/writing/heat-transfer-2/   301
+/posts/blog3/   /zh/writing/heat-transfer-3/   301
+/posts/blog4/   /zh/writing/heat-transfer-4/   301
+/posts/blog5/   /zh/writing/heat-transfer-5/   301
+/posts/blog6/   /zh/writing/heat-transfer-6/   301
+/posts/blog7/   /zh/writing/heat-transfer-7/   301
+/posts/blog8/   /zh/writing/heat-transfer-8/   301
+/posts/blog9/   /en/writing/smoke-control-auto-zoning/   301
+/posts/blog10/  /en/writing/automated-hvac-hydraulic-calculation/   301
+/posts/blog11/  /en/writing/first-hvac-data-preprocessing/   301
+/posts/blog12/  /en/writing/reinforcement-learning-virtual-environments/   301
+/posts/blog13/  /en/writing/hierarchical-building-energy-model/   301
+/posts/blog14/  /en/writing/inspection-robot-fault-detection/   301
+/posts/blog15/  /en/writing/hvac-data-preprocessing-framework/   301
+
+# Old navigation and paginated indexes now point to the new sections.
+/posts/         /zh/writing/        301
+/page/2/        /zh/writing/        301
+/page/3/        /zh/writing/        301
+/about/         /en/about/          301
+/publications/  /en/publications/   301

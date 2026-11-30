@@ -1,0 +1,18 @@
+{
+  "slug": "inspection-robot-fault-detection",
+  "translationKey": "inspection-robot-fault-detection",
+  "title": "初次探索冷站巡检机器人辅助故障检测",
+  "originalTitle": "My First Engagement in Fault Detection with the Help of the Inspection Robot in the Chiller Plant",
+  "summary": "利用 RGB 图像、红外图像与音频进行设备识别和故障检测。",
+  "date": "2023-04-08",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "inspection-robot-fault-detection.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

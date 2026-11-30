@@ -1,0 +1,18 @@
+{
+  "slug": "smoke-control-auto-zoning",
+  "translationKey": "smoke-control-auto-zoning",
+  "title": "如何自动划分建筑防烟分区",
+  "originalTitle": "How to Auto-Zone Construction for Smoke-Control",
+  "summary": "从 BIM 数据出发，自动划分防烟分区的流程、工具与示例。",
+  "date": "2023-02-25",
+  "author": "Carry HE",
+  "topic": "研究与实践",
+  "series": "legacy-english",
+  "originalLanguage": "en",
+  "isExample": false,
+  "bodyFile": "smoke-control-auto-zoning.html",
+  "hasMath": false,
+  "hasDiagrams": true,
+  "hideSummary": true,
+  "sections": []
+}

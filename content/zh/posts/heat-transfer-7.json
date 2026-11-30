@@ -1,0 +1,18 @@
+{
+  "slug": "heat-transfer-7",
+  "translationKey": "heat-transfer-7",
+  "title": "传热学笔记（7）",
+  "originalTitle": "handouts(7) - heat transfer",
+  "summary": "辐射传热计算、遮热板与气体辐射。",
+  "date": "2023-02-19",
+  "author": "Carry HE",
+  "topic": "传热学",
+  "series": "heat-transfer",
+  "seriesNumber": 7,
+  "isExample": false,
+  "bodyFile": "heat-transfer-7.html",
+  "hasMath": true,
+  "hasDiagrams": false,
+  "hideSummary": true,
+  "sections": []
+}

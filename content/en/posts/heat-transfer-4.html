@@ -1,0 +1,195 @@
+<h1 id="对流传热分析理论基础">Theoretical fundamentals of convection heat-transfer analysis</h1>
+<ol>
+<li>
+<p>Five main factors affecting convection heat transfer:</p>
+<ol>
+<li>
+<p>Cause of flow: natural convection caused by a temperature difference, or forced convection driven by an external force.</p>
+</li>
+<li>
+<p>Whether the fluid undergoes a phase change.</p>
+</li>
+<li>
+<p>Flow regime: viscous fluids have two flow regimes, turbulent and laminar.</p>
+</li>
+<li>
+<p>Geometrical factors: shape, size, smoothness or roughness, and the relative positions of the surface and fluid.</p>
+</li>
+<li>
+<p>Thermophysical properties: fluid properties vary with the type of fluid, temperature, and pressure; for example, density, thermal conductivity, and specific heat capacity are affected.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Effect of temperature on viscosity: as gas temperature $T \uparrow$, viscosity increases; as liquid temperature $T \uparrow$, viscosity decreases. Therefore, <strong>select parameters in empirical correlations according to the reference temperature</strong>.</p>
+</li>
+<li>
+<p>Typical types of convection heat transfer: see the <a href="#jump">Appendix</a>.</p>
+</li>
+<li>
+<p>Convection heat-transfer differential <strong>equation</strong> (diagram omitted): $h_x = - \frac{\lambda}{\triangle t_x}(\frac{\partial t}{\partial y})|_{w,x}$.</p>
+<ol>
+<li>
+<p>This discussion is limited to incompressible Newtonian fluids.</p>
+</li>
+<li>
+<p>Physical description: because of viscosity, the fluid velocity falls to zero near the wall, where the motion is smooth; heat can cross the very thin boundary layer only by conduction.</p>
+</li>
+<li>
+<p><strong>Distinguish the convection heat-transfer differential equation from the third-kind boundary condition</strong> (short-answer question): in the former, the surface convection heat-transfer coefficient $h$ is unknown, whereas in the latter it is known; thermal conductivity refers to the fluid in the former and to the solid in the latter; the temperature gradient belongs to the fluid in the former and to the solid in the latter.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Differential <strong>equations governing convection heat transfer</strong>:</p>
+<ol>
+<li>
+<p>Continuity equation: for two-dimensional, steady flow of an incompressible fluid with constant properties, $\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0$.</p>
+</li>
+<li>
+<p>Differential momentum equations: these describe the fluid velocity field and are obtained by applying momentum conservation to an infinitesimal element. They are also known as the Navier–Stokes equations, the famous N–S equations: $\rho(\frac{\partial u}{\partial \tau}+u \frac{\partial u}{\partial x}+v \frac{\partial u}{\partial y})=X-\frac{\partial p}{\partial x}+\mu (\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2u}{\partial y^2})$ and $\rho(\frac{\partial v}{\partial \tau}+u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y})=Y-\frac{\partial p}{\partial y}+\mu(\frac{\partial^2 v}{\partial x^2}+\frac{\partial^2 v}{\partial y^2})$.</p>
+</li>
+<li>
+<p>Differential energy equation: this describes the fluid temperature field and is established by applying energy conservation to the energy entering and leaving an infinitesimal element: $\rho c_p (\frac{\partial t}{\partial \tau}+u \frac{\partial t}{\partial x}+v \frac{\partial t}{\partial y})=\lambda(\frac{\partial^2 t}{\partial x^2}+\frac{\partial^2 t}{\partial y^2})$.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Order-of-magnitude analysis (a short-answer question in the 2019 examination; material from the China Architecture &amp; Building Press textbook):</p>
+<ol>
+<li>
+<p>Purpose: apply basic heat-transfer principles to estimate the physical quantity under investigation and determine its numerical range.</p>
+</li>
+<li>
+<p>Rules: define the spatial region for the analysis. Any equation has at least two dominant terms in its order-of-magnitude balance. If one term in a sum is much larger than the other, the dominant term determines the order of magnitude; if both terms have the same order of magnitude, their sum has that same order of magnitude.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Definition of boundary layers: boundary layers are divided into <strong>velocity boundary layers and thermal boundary layers</strong>.</p>
+<ol>
+<li>
+<p>Velocity boundary layer: a large velocity gradient occurs in the fluid near the wall because viscosity produces a boundary layer. The velocity outside the boundary layer is nearly zero; $\frac{u}{u_\infty}=0.99$.</p>
+</li>
+<li>
+<p>Thermal boundary layer: temperature gradients are large and vary greatly within the thermal boundary layer, while the temperature in the mainstream region outside it is nearly uniform. Its thickness is denoted by $\delta_t$ and is usually defined by $T_s - T=0.99(T_s - T_0)$. <strong>The thermal boundary layer continually grows along a flat plate, through the laminar, transition, and turbulent regions.</strong></p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Physical meanings of dimensionless numbers</strong> (essential for short-answer questions and also needed in calculation problems):</p>
+<ol>
+<li>
+<p>The Prandtl number $Pr=\frac{\nu}{a}$ represents the ratio of momentum-transfer capability to heat-transfer capability. As it increases, the velocity boundary layer becomes <strong>relatively</strong> thicker and the thermal boundary layer <strong>relatively</strong> thinner (connect this to item 7, mainly to determine the relative thicknesses of the velocity and thermal boundary layers).</p>
+</li>
+<li>
+<p>The Nusselt number $Nu=\frac{hl}{\lambda}$ expresses the magnitude of the normal variation of the dimensionless excess-temperature gradient and characterizes heat-transfer intensity. A larger Nusselt number means stronger heat transfer.</p>
+</li>
+<li>
+<p>The Reynolds number $Re=\frac{ul}{\nu}$ is used to distinguish turbulent from laminar forced flow and represents the ratio of inertial to viscous forces.</p>
+</li>
+<li>
+<p>The Grashof number $Gr=\frac{g \triangle t \alpha l^3}{\nu^2}$ represents the ratio of buoyancy to viscous forces and can be used to distinguish laminar from turbulent natural-convection heat transfer.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>How to choose characteristic lengths and reference temperatures</strong> (for different types of convection heat transfer):</p>
+<ol>
+<li>
+<p>Flow over a flat plate: reference temperature $t_m = \frac{t_f + t_w}{2}$; characteristic length: <strong>the plate length</strong>.</p>
+</li>
+<li>
+<p>Forced flow inside a tube: reference temperature: mean fluid temperature; characteristic length: <strong>the tube's inside diameter</strong>.</p>
+</li>
+<li>
+<p>Crossflow over a single circular tube: reference temperature: mainstream fluid temperature; characteristic length: outside tube diameter; velocity: maximum flow velocity.</p>
+</li>
+<li>
+<p>Crossflow over a tube bank: reference temperature: mean fluid temperature; characteristic length: outside tube diameter; velocity: maximum velocity within the tube rows.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Additional point 1: regardless of the fluid's physical properties, as long as the local Reynolds number is the same, the variation of <strong>velocity boundary-layer</strong> thickness with $x$ is exactly the same.</p>
+</li>
+<li>
+<p>Additional point 2: the thermal boundary layer is affected by both the Reynolds and Prandtl numbers. When the Prandtl number equals 1, the two boundary layers develop identically (connect this to point 8-1).</p>
+</li>
+<li>
+<p>Additional point 3: <strong>the short-plate effect</strong>. A longer plate does not necessarily have a larger average heat-transfer coefficient. Near the leading edge, where the boundary layer is thin and developing, the surface convection heat-transfer coefficient may be very large.</p>
+</li>
+<li>
+<p>Analogy between momentum and heat transfer:</p>
+<ol>
+<li>
+<p>Definition (short-answer question): when experimental conditions for studying heat transfer are inadequate, flow relationships can be used to investigate heat-transfer phenomena. This applies to laminar, turbulent, and transitional flow regimes.</p>
+</li>
+<li>
+<p>Distinguish the Colburn analogy from the Reynolds analogy: <strong>when the Prandtl number equals 1, the momentum- and heat-transfer analogy equations for laminar and turbulent flow satisfy the same equation and the Reynolds single-layer turbulent structure; that is, the turbulent boundary layer can consist of only one layer</strong>. This is the Reynolds analogy. The Colburn analogy applies when the Prandtl number is not 1: <strong>the turbulent boundary layer is not a single layer, but can be divided into a turbulent core, a laminar sublayer, and a transition layer</strong>.</p>
+</li>
+<li>
+<p>Stanton number: $St=\frac{Nu}{RePr}=\frac{h}{\rho c_p u_\infty}$, indicating the quality of heat transfer.</p>
+</li>
+<li>
+<p>In the Reynolds analogy: $St = \frac{C_f}{2},St_x=\frac{C_{fx}}{2}$.</p>
+</li>
+<li>
+<p>In the Colburn analogy: $StPr^{2/3}=\frac{Nu}{RePr},St_xPr^{2/3}=\frac{C_{fx}}{2}$.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Similarity theory:</p>
+<ol>
+<li>
+<p>Prerequisites: geometrical similarity and physical similarity. (Similarity can be discussed only for physical phenomena of the same kind. The differential equations and conditions for a unique solution must be similar; thus heat transfer in internal tube flow and over a flat plate cannot be similar.)</p>
+</li>
+<li>
+<p>The differential equations describing the phenomenon impose specific constraints on the scaling ratios of corresponding physical quantities. These constraints form the core of similarity theory. Pay attention to the temporal and spatial nature of physical quantities.</p>
+</li>
+<li>
+<p>Property of similarity theory: for two similar physical phenomena, corresponding dimensionless numbers must be equal.</p>
+</li>
+<li>
+<p>Relationships between similarity parameters: the differential equations describing a phenomenon express functional relationships among these dimensionless numbers. Organizing data according to these correlations reveals the physical behavior of the phenomenon.</p>
+</li>
+<li>
+<p>Experimental procedure: identify the physical phenomenon, determine which physical quantities must be measured, analyze the resulting data, and expand the applicability of the dimensionless correlation as much as possible. (The range of applicability must always be stated for empirical correlations in this section.)</p>
+</li>
+<li>
+<p>Data processing and analysis: logarithmic–logarithmic or power-law relationships.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h1 id="appendix">Appendix</h1>
+<p><span id='jump'>Typical types of convection heat transfer</span>
+<div class="mermaid">
+graph LR
+A[Typical convection heat transfer] --> B[Without phase change]
+A --> C[With phase change]
+B --> D[Forced convection]
+D --> E[Internal flow]
+D --> F[External flow]
+E --> G[Forced flow in circular tubes]
+E --> H[Forced flow in noncircular ducts]
+F --> I[Flow over a flat plate]
+F --> J[Crossflow over a single tube]
+F --> K[Crossflow over tube banks]
+B --> L[Natural convection]
+L --> M[Unconfined convection]
+L --> N[Confined convection]
+M --> O[Vertical walls and vertical tubes]
+M --> P[Horizontal tubes]
+M --> Q[Horizontal surfaces]
+N --> R[Enclosed layers]
+B --> S[Mixed convection]
+C --> T[Condensation]
+C --> U[Boiling]
+T --> V[Vertical surfaces]
+T --> W[Horizontal single tubes or tube banks]
+T --> X[Inside tubes]
+U --> Y[Pool boiling]
+U --> Z[Flow boiling inside tubes]
+</div></p>

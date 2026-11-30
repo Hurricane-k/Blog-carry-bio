@@ -1,0 +1,265 @@
+<h1 id="传热和换热器">Heat transfer and heat exchangers</h1>
+<ol>
+<li>
+<p>Heat transfer through finned walls (this derivation has appeared in calculation problems; diagram omitted. Exercises in the Higher Education Press textbook have fins on both sides, while the China Architecture &amp; Building Press example has fins on one side):</p>
+<ol>
+<li>
+<p>Derivation a): heat-transfer equation for a smooth plane wall, $\Phi=h_iA_i(t_{fi}-t_{wi})$.</p>
+</li>
+<li>
+<p>Derivation b): plane-wall conduction equation, $\Phi=\frac{\lambda}{\delta}A_i(t_{wi}-t_{wo})$.</p>
+</li>
+<li>
+<p>Derivation c): fin-conduction equation, divided into heat transfer from the fin base and from the fins, $\Phi=h_oA_1(t_{wo}-t_{fo})+h_o\eta_fA_2(t_{wo}-t_{fo})=h_o\eta_oA_o(t_{wo}-t_{fo})$, where $\eta_o$ is the overall fin efficiency.</p>
+</li>
+<li>
+<p>Combining a) + b) + c): $\Phi=\frac{t_{fi}-t_{fo}}{\frac{1}{h_iA_i}+\frac{\delta}{\lambda A_i}+\frac{1}{h_o\eta_oA_o}} $, where $\eta_o=\frac{A_1+\eta_fA_2}{A_o}$.</p>
+</li>
+<li>
+<p>Finning ratio: $\beta=\frac{A_o}{A_i}$, understood as the ratio of the combined fin-base and fin areas to the smooth plane-wall area.</p>
+</li>
+<li>
+<p>Overall heat-transfer coefficient: $k=\frac{1}{\frac{1}{h_i}+\frac{\delta}{\lambda}+\frac{1}{h_o\eta_o\beta}}$. Different reference areas (the finned side or the plane-wall side) produce different overall coefficients.</p>
+</li>
+<li>
+<p>Heat transfer is enhanced only when $\eta_o\beta&gt;1$ (a past short-answer question); <strong>simply adding fins does not necessarily enhance heat transfer</strong>. Reducing fin spacing increases the effective heat-transfer area but also increases fluid-flow resistance. The spacing must exceed $2\delta_t$ to prevent the two developing boundary layers from merging. If they merge, this would presumably hinder heat-transfer enhancement. This is why sawtooth fins are used in practice: they increase effective area while preventing the boundary layers from merging. (<strong>In one sentence: do not allow the boundary layers developing on the fins to join together.</strong>)</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Functions of fins</strong> (a past short-answer question): <strong>consider several cases</strong>.</p>
+<ol>
+<li>
+<p>First case: adding fins on the side with the smaller surface heat-transfer coefficient addresses the main resistance and can greatly increase convection heat transfer.</p>
+</li>
+<li>
+<p>Second case: adding fins on the side with the larger coefficient serves a different purpose — reducing that side's wall temperature to prevent excessive equipment temperatures and burnout.</p>
+</li>
+<li>
+<p>Third case: when both sides have small heat-transfer coefficients, fins are needed on both sides.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Combined heat transfer — examples from the China Architecture &amp; Building Press textbook: a) a steam pipe loses heat through both convection and radiation; b) heat dissipation from the human body is also a combined heat-transfer process.</p>
+</li>
+<li>
+<p><strong>Enhancing and reducing heat transfer</strong> (connect this to point 2): principle of convection enhancement, $k=\frac{1}{\frac{1}{h_1}+\frac{1}{h_2}}$.</p>
+</li>
+<li>
+<p><strong>Enhancing and reducing heat transfer</strong> (connect this to point 2): methods for enhancing convection heat transfer:</p>
+<ol>
+<li>
+<p>Increase extended surfaces: corrugated tubes, finned tubes, and added fins all expand the effective heat-transfer area.</p>
+</li>
+<li>
+<p>Change the flow: acceleration, stirring, swirling flow, or jets.</p>
+</li>
+<li>
+<p>Change fluid properties: additives can alter properties; for example, solid particles may be added to increase properties such as specific heat capacity.</p>
+</li>
+<li>
+<p>Change surface conditions: alter roughness; modify surface structure for boiling; apply surface coatings for filmwise condensation.</p>
+</li>
+<li>
+<p>Change the shape and dimensions of the heat-transfer surface: replace a tubular radiator with a plate radiator.</p>
+</li>
+<li>
+<p>Change the mode of energy transfer, for example by adding a convection–radiation plate (illustrated in the China Architecture &amp; Building Press textbook).</p>
+</li>
+<li>
+<p>Apply external forces: induce vibration, use acoustic waves to increase pulsation, or add an electrostatic field.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Enhancing and reducing heat transfer</strong> (connect this to point 2): purposes of reducing convection heat transfer — reduce heat loss from thermal equipment and pipes, save energy, and protect equipment.</p>
+</li>
+<li>
+<p><strong>Enhancing and reducing heat transfer</strong> (connect this to point 2): methods for reducing convection heat transfer:</p>
+<ol>
+<li>
+<p>Add an insulating layer.</p>
+</li>
+<li>
+<p>Change surface conditions and material structure.</p>
+</li>
+<li>
+<p>Change radiative properties and increase suppression of convection heat transfer.</p>
+</li>
+<li>
+<p>Protect material surfaces and add thickening agents internally.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Heat-exchanger classifications and structural characteristics: see the <a href="#jump">Appendix</a>.</p>
+</li>
+<li>
+<p><strong>Derivation of the mean temperature difference</strong> (a past calculation question; the China Architecture &amp; Building Press textbook derives only the parallel-flow case. The difficulty is distinguishing flow direction from heat-transfer direction, <strong>as reflected in the signs</strong>. If your result differs from the textbook, check the signs carefully). <strong>When condensation and latent heat are involved, calculate the final result piecewise.</strong></p>
+<ol>
+<li>
+<p>Assumptions: neither fluid loses mass or heat during flow; physical properties are constant; conduction in the flow direction within the exchanger is negligible.</p>
+</li>
+<li>
+<p>Derivation — temperature difference: $\triangle t =\triangle t_1 - \triangle t_2$.</p>
+</li>
+<li>
+<p>Derivation — differential temperature difference: $d(\triangle t) =-d(\triangle t_1) - d(\triangle t_2)$.</p>
+</li>
+<li>
+<p>Derivation — differential heat transfer: $d\Phi=k \triangle t dA$.</p>
+</li>
+<li>
+<p>Derivation — for fluid 1: $d\Phi=-M_1c_1dt_1 \rightarrow dt_1=-\frac{d\Phi}{M_1C_1}$.</p>
+</li>
+<li>
+<p>Derivation — for fluid 2: $d\Phi=-M_2c_2dt_2 \rightarrow dt_1=-\frac{d\Phi}{M_2C_2}$.</p>
+</li>
+<li>
+<p>Derivation — combining fluids 1 and 2: $d(\triangle t)=-dt_1-dt_2=-(\frac{1}{M_1C_1}+\frac{1}{M_2C_2})d\Phi$.</p>
+</li>
+<li>
+<p>Derivation — combining steps 7 and 4: $\frac{d\triangle t}{\triangle t}=-(\frac{1}{M_1C_1}+\frac{1}{M_2C_2})hdA$.</p>
+</li>
+<li>
+<p>Derivation — integrating step 8: $ln\frac{\triangle t&rsquo;&rsquo;}{\triangle t&rsquo;}=-(\frac{1}{M_1C_1}+\frac{1}{M_2C_2})kA$.</p>
+</li>
+<li>
+<p>Derivation — rewriting step 9: $\Phi=kA\frac{\triangle t&rsquo;&rsquo; -\triangle t&rsquo;}{ln\frac{\triangle t&rsquo;&rsquo;}{\triangle t&rsquo;}}$.</p>
+</li>
+<li>
+<p>Final result — mean temperature difference: $\triangle t_m=\frac{\triangle t&rsquo;&rsquo; -\triangle t&rsquo;}{ln\frac{\triangle t&rsquo;&rsquo;}{\triangle t&rsquo;}}$.</p>
+</li>
+<li>
+<p>Use a consistent convention: $\triangle t&rsquo;&rsquo;$ is the larger temperature difference, and $\triangle t&rsquo;$ the smaller.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>(Discussion question.) <strong>When can the arithmetic mean temperature difference replace the logarithmic mean temperature difference?</strong> (Why use the logarithmic rather than the arithmetic mean?) a) When the hot–cold temperature differences at the inlet and outlet are close — that is, the difference between the maximum and minimum temperature differences is small — the arithmetic mean can replace the logarithmic mean. b) When these differences vary substantially between the inlet and outlet, the arithmetic mean cannot replace the logarithmic mean without causing a significant discrepancy between the calculation and reality.</p>
+</li>
+<li>
+<p>Heat-exchanger calculations fall into two categories: design and rating calculations.</p>
+<ol>
+<li>
+<p>Design calculations: given $M_1c_1,M_2c_2$ and three of the four inlet and outlet temperatures of the hot and cold fluids, calculate the overall heat-transfer coefficient and heat-transfer area.</p>
+</li>
+<li>
+<p>Rating calculations: given $M_1c_1,M_2c_2,k,A,t_1&rsquo;,t_2&rsquo;$, determine the heat-transfer rate or whether the outlet temperature meets the requirements.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Design calculation procedure (a past short-answer question):</p>
+<ol>
+<li>
+<p>First arrange the heat-transfer surfaces and calculate the corresponding heat-transfer coefficient.</p>
+</li>
+<li>
+<p>Use the given conditions to determine the unknown temperature.</p>
+</li>
+<li>
+<p>Then calculate the logarithmic mean temperature difference.</p>
+</li>
+<li>
+<p>Determine whether a temperature-difference correction is needed for the selected exchanger arrangement.</p>
+</li>
+<li>
+<p>Calculate the required heat-transfer area.</p>
+</li>
+<li>
+<p>Finally, check that flow resistance is within the allowable range. If it is too large, redesign and repeat the calculations.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Rating calculation procedure (a past short-answer question, generally combined with point 12):</p>
+<ol>
+<li>
+<p>Assume one outlet temperature, then calculate the other outlet temperature.</p>
+</li>
+<li>
+<p>Calculate the logarithmic mean temperature difference.</p>
+</li>
+<li>
+<p>Calculate the total heat-transfer rate.</p>
+</li>
+<li>
+<p>Compare it with the previously calculated heat-transfer rate.</p>
+</li>
+<li>
+<p>If the difference is outside the desired range, assume a new temperature and repeat until the two heat-transfer rates agree as they should ideally.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Effectiveness–number of transfer units method, $\varepsilon-NTU$ method:</p>
+<ol>
+<li>
+<p>Definition: the denominator is the maximum possible temperature difference in the exchanger, while the numerator is the maximum temperature change actually experienced by either fluid in the exchanger.</p>
+</li>
+<li>
+<p>Heat-transfer effectiveness is the ratio of actual heat transfer to the maximum theoretically possible heat transfer: $\varepsilon=\frac{Q}{Q_{max}}$.</p>
+</li>
+<li>
+<p>Effectiveness is defined using the fluid with the smaller heat-capacity rate.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>The complicated effectiveness formula in the textbook can be obtained by extending the derivation in point 9.</p>
+<ol>
+<li>
+<p>Derivation — from point 9-9, write both sides in exponential form: $\frac{\triangle t&rsquo;&rsquo;}{\triangle t&rsquo;}=exp(-(\frac{1}{M_1c_1}+\frac{1}{M_2c_2})kA)$.</p>
+</li>
+<li>
+<p>Derivation — define heat-transfer effectiveness: $\varepsilon=\frac{t_1&rsquo;-t_1&rsquo;&rsquo;}{t_1&rsquo;=t_2&rsquo;}$.</p>
+</li>
+<li>
+<p>Derivation — combine the previous two formulas: $\varepsilon=\frac{1-exp(-\frac{kA}{M_1c_1}(1+\frac{M_1c_1}{M_2c_2}))}{1+\frac{M_1c_1}{M_2c_2}}$.</p>
+</li>
+<li>
+<p>The counterflow case can be derived in the same way. There should be four cases in total.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>What are the advantages and disadvantages of the effectiveness–NTU method compared with the logarithmic mean temperature difference method for rating calculations?</strong> (A past short-answer question.) With effectiveness–NTU, the assumed temperature has a relatively small influence on the final result, because the assumed fluid temperature enters through the reference temperature. This is a major advantage visible in effectiveness–NTU charts. However, this method does not show how far the selected exchanger arrangement departs from counterflow, whereas the logarithmic mean temperature difference method does.</p>
+</li>
+<li>
+<p>Differences between parallel flow and counterflow in heat exchangers:</p>
+<ol>
+<li>
+<p>Parallel flow: the hot- and cold-fluid outlet temperatures constrain one another, so effectiveness cannot reach 1. At best, the two fluids reach the same outlet temperature.</p>
+</li>
+<li>
+<p>Counterflow: as the number of transfer units increases without limit, effectiveness can reach 1 regardless of the specific heat capacities of the hot and cold fluids.</p>
+</li>
+</ol>
+</li>
+</ol>
+<h1 id="appendix">Appendix</h1>
+<p><span id='jump'>Heat-exchanger classifications and structural characteristics</span>
+<div class="mermaid">
+graph LR
+A[Classification by operating principle] --> B[Recuperative heat exchangers]
+A --> C[Direct-contact heat exchangers]
+A --> D[Regenerative heat exchangers]
+B --> E[Hot and cold fluids are separated]
+C --> F[Hot and cold fluids contact directly]
+D --> G[Hot and cold fluids alternately pass through heat-storage material]
+</div></p>
+<div class="mermaid">
+graph LR
+A[Recuperative heat exchangers] --> B[Tubular heat exchangers]
+A --> C[Finned heat exchangers]
+A --> D[Plate heat exchangers]
+A --> E[Plate-fin heat exchangers]
+A --> F[Spiral heat exchangers]
+B --> BB["Wide applicability; robust construction; large footprint; high metal consumption; strong heat-transfer capability"]
+C --> CC["Compact construction; high flow resistance on the finned side"]
+D --> DD["High heat-transfer coefficient; low resistance; compact; low material consumption; easy disassembly and cleaning; poor pressure resistance"]
+E --> EE["Compact; lightweight; prone to blockage; difficult to repair"]
+F --> FF["Simple fabrication; compact construction; low flow resistance"]
+</div>

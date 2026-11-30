@@ -1,0 +1,50 @@
+/* English: measured from the Figma reference. All sizes use rem so browser
+   font preferences still work. Long-form text has a more generous line height. */
+:root {
+  --font: 'Rethink Sans', sans-serif;
+  --body-size: 1.125rem;
+  --body-weight: 600;
+  --heading-weight: 600;
+  --menu-weight: 600;
+  --publication-weight: 600;
+  --body-leading: 1.6;
+  --title-size: clamp(2.25rem, 5vw, 3.75rem);
+  --title-leading: 1.1;
+  --title-tracking: -.006em;
+  --section-size: 1.875rem;
+  --section-leading: 1.2;
+  --section-tracking: -.006em;
+  --subheading-size: 1.375rem;
+  --subheading-leading: 1.2;
+  --subheading-weight: 600;
+  --subheading-tracking: -.0022em;
+  --nav-size: .9375rem;
+  --nav-leading: 1.2;
+  --intro-size: 1.125rem;
+  --intro-leading: 1.2;
+}
+
+/* Chinese: 32/40 title, 28/35 section headings, 16/28 body.
+   IBM Plex handles Latin text; Noto Sans SC supplies Chinese glyphs. */
+html:lang(zh) {
+  --font: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --body-size: 1rem;
+  --body-weight: 400;
+  --heading-weight: 500;
+  --menu-weight: 400;
+  --publication-weight: 400;
+  --body-leading: 1.75;
+  --title-size: 2rem;
+  --title-leading: 1.25;
+  --title-tracking: 0;
+  --section-size: 1.75rem;
+  --section-leading: 1.25;
+  --section-tracking: 0;
+  --subheading-leading: 1.4;
+  --subheading-weight: 500;
+  --subheading-tracking: 0;
+  --nav-size: .88rem;
+  --nav-leading: 1.75;
+  --intro-size: 1rem;
+  --intro-leading: 1.75;
+}

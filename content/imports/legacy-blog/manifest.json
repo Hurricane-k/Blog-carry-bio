@@ -1,0 +1,163 @@
+[
+  {
+    "id": "blog9",
+    "slug": "smoke-control-auto-zoning",
+    "title": "如何自动划分建筑防烟分区",
+    "summary": {
+      "zh": "从 BIM 数据出发，自动划分防烟分区的流程、工具与示例。",
+      "en": "A BIM-based workflow, tools, and examples for automatically zoning buildings for smoke control."
+    },
+    "originalTitle": "How to Auto-Zone Construction for Smoke-Control",
+    "date": "2023-02-25",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog9/",
+    "sourceFile": "source/blog9.html",
+    "originalBodySha256": "e7450b906497375cb7d2268021bb27d3477bbbcc88a8d00dc39ee27cbf0b2bcc",
+    "bodyHashes": {
+      "en": "18f3ca227a97d517684d07b676ebd42ebaaf5053041f677af9e5be9fd98bca01",
+      "zh": "320a23e5a43d138f639fa9729133bad23f913c16f99539ef7bd0b72a1a8a7612"
+    },
+    "translatedBlockCount": 44,
+    "formulaCount": 0,
+    "codeCount": 10,
+    "imageCount": 4,
+    "diagramCount": 2
+  },
+  {
+    "id": "blog10",
+    "slug": "automated-hvac-hydraulic-calculation",
+    "title": "集中式空气分配系统自动水力计算概述",
+    "summary": {
+      "zh": "利用抽象风管路由与 NetworkX 开展尺寸设计和水力平衡校核。",
+      "en": "Abstract duct routing, NetworkX, component sizing, and hydraulic balance checks."
+    },
+    "originalTitle": "A General Outline of the Automated Hydraulic Calculation for Centralized Air Distribution Systems",
+    "date": "2023-03-04",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog10/",
+    "sourceFile": "source/blog10.html",
+    "originalBodySha256": "b835ab50f3dce0c0f52705f91920bf1926b3154e7a504fa856d7acc20bb442af",
+    "bodyHashes": {
+      "en": "e4a46405478cc9174a211f8e843b822f9fd317c9f5208a3298f3d0b3f540799f",
+      "zh": "f908d7e833a981b2ab0441f92a8f25709b536ac2cca51728fdff78b5cb40be0a"
+    },
+    "translatedBlockCount": 34,
+    "formulaCount": 0,
+    "codeCount": 27,
+    "imageCount": 3,
+    "diagramCount": 2
+  },
+  {
+    "id": "blog11",
+    "slug": "first-hvac-data-preprocessing",
+    "title": "第一次处理工程数据，我学到了什么",
+    "summary": {
+      "zh": "真实 HVAC 数据中的缺失、异常、标签错配，以及探索性分析工具。",
+      "en": "Missing values, anomalies, label mismatches, and exploratory tools for real HVAC data."
+    },
+    "originalTitle": "What did I Learn from the first time of Engineering Data Preprocessing",
+    "date": "2023-03-10",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog11/",
+    "sourceFile": "source/blog11.html",
+    "originalBodySha256": "07cdb7e434879884848029c31ecf9fd3b612b0ae0b9a6dcfabee8273853f031a",
+    "bodyHashes": {
+      "en": "065451927f195656929ab8a43509818c19511bd8ee4f4cc4b93c87bbe2384124",
+      "zh": "fdf99dbbda975da5f13edafebfa8632f855130f59d17eedd9c867df8eb23fb35"
+    },
+    "translatedBlockCount": 21,
+    "formulaCount": 0,
+    "codeCount": 9,
+    "imageCount": 4,
+    "diagramCount": 1
+  },
+  {
+    "id": "blog12",
+    "slug": "reinforcement-learning-virtual-environments",
+    "title": "如何在虚拟环境中建立建筑节能智能体训练循环",
+    "summary": {
+      "zh": "物理系统、控制模块及其连接：在虚拟环境中训练强化学习智能体。",
+      "en": "Physical systems, control modules, and their connections for training reinforcement-learning agents."
+    },
+    "originalTitle": "How to Build a Loop to Train Agents in Virtual Environments for Building Energy-Efficiency Improvement",
+    "date": "2023-03-19",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog12/",
+    "sourceFile": "source/blog12.html",
+    "originalBodySha256": "9bea7c19c5ab613315f1c84f8294c5dc13a70da6de8a2d0e6a1a5b92a087a24a",
+    "bodyHashes": {
+      "en": "b7f096d549782cad9cfd001196868d070233fdcef9c85223334ad414de022d18",
+      "zh": "e1a2fc2c7cd0f963617a2ce13fd9c96be217e4ddd86beee2934376c177195dd1"
+    },
+    "translatedBlockCount": 39,
+    "formulaCount": 3,
+    "codeCount": 2,
+    "imageCount": 5,
+    "diagramCount": 2
+  },
+  {
+    "id": "blog13",
+    "slug": "hierarchical-building-energy-model",
+    "title": "面向工程数据差异的建筑节能层次模型",
+    "summary": {
+      "zh": "结合关键参数、拉丁超立方抽样与仿真数据，分析不同尺度建筑能耗。",
+      "en": "Key parameters, Latin hypercube sampling, and simulation data for energy analysis at different scales."
+    },
+    "originalTitle": "Build a Hierarchy Model for Building Energy Saving Facing Engineering Data Differentiation",
+    "date": "2023-03-24",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog13/",
+    "sourceFile": "source/blog13.html",
+    "originalBodySha256": "6a225684cc6004e8b804e45d0ad9f53fdbf286c9f7999050febba4cd66a2c1ae",
+    "bodyHashes": {
+      "en": "380a660b24ec6cbe9faea8e72e1c021fc80ef5f92238d9e69ff70746300de278",
+      "zh": "0a99574523d7066f4e0bc5a5d12732fdf8ab274937beadaa3f7828171fec18cc"
+    },
+    "translatedBlockCount": 63,
+    "formulaCount": 6,
+    "codeCount": 8,
+    "imageCount": 1,
+    "diagramCount": 3
+  },
+  {
+    "id": "blog14",
+    "slug": "inspection-robot-fault-detection",
+    "title": "初次探索冷站巡检机器人辅助故障检测",
+    "summary": {
+      "zh": "利用 RGB 图像、红外图像与音频进行设备识别和故障检测。",
+      "en": "Equipment recognition and fault detection using RGB images, infrared images, and audio."
+    },
+    "originalTitle": "My First Engagement in Fault Detection with the Help of the Inspection Robot in the Chiller Plant",
+    "date": "2023-04-08",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog14/",
+    "sourceFile": "source/blog14.html",
+    "originalBodySha256": "6124ef8a51e514bbb210333bc3e994a2d4d2cb4636ddb980598197ec05b8dfaa",
+    "bodyHashes": {
+      "en": "4de6d3938827cf5176b8aee0014579147bc2b405e3f94082af765e194ae39f68",
+      "zh": "395c7e079ddd04899eb9510cd775258a0d7c5d286929c57693677eec169fe4a7"
+    },
+    "translatedBlockCount": 38,
+    "formulaCount": 0,
+    "codeCount": 0,
+    "imageCount": 8,
+    "diagramCount": 3
+  },
+  {
+    "id": "blog15",
+    "slug": "hvac-data-preprocessing-framework",
+    "title": "尝试构建基于规则、相对便捷的 HVAC 工程数据预处理框架",
+    "summary": {
+      "zh": "从数据质量分析与聚类出发，利用物理规律逐层修正 HVAC 工程数据。",
+      "en": "Data-quality analysis, clustering, and physics-based correction of HVAC engineering data."
+    },
+    "originalTitle": "My Attempts to Build a Rule-Based, Relatively Convenient Data-Preprocessing Framework for HVAC Engineering Data",
+    "date": "2023-04-13",
+    "sourceUrl": "https://carrybio.netlify.app/posts/blog15/",
+    "sourceFile": "source/blog15.html",
+    "originalBodySha256": "6849c66baa3730bfcffb7ba0e83a4725dab7f9fb3ace43728ea1b286d98bd4ca",
+    "bodyHashes": {
+      "en": "f6abf96a3ced14771ce618c416b84faeceb505d594dab5dc92a7ba1f3499d8ac",
+      "zh": "20242de54bde5acb61c1cdb84ceffa655fb04c6d023575ea40a60e277d4d408b"
+    },
+    "translatedBlockCount": 58,
+    "formulaCount": 18,
+    "codeCount": 16,
+    "imageCount": 11,
+    "diagramCount": 1
+  }
+]

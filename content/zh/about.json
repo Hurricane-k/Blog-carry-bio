@@ -1,0 +1,19 @@
+{
+  "title": "关于我",
+  "intro": "我的研究经历还挺离奇的。\n一开始，我做的是暖通设计，\n后来转向建筑能耗模拟、HVAC 系统自动设计，以及故障检测与诊断。\n现在，我主要研究相机图像信号处理（ISP），重点关注色彩科学。",
+  "outlook": "I’m open to researching unknown!",
+  "outlookLanguage": "en",
+  "updates": {
+    "title": "Update",
+    "entries": [
+      {
+        "date": "2026-11-30",
+        "text": "第一版框架先固定下来，把之前废弃的blog一点点搬运过来"
+      },
+      {
+        "date": "2026-11-29",
+        "text": "疯狂和ChatGPT讨论我这个webpage要怎么写，不喜欢某些平台上写文章的条条框框"
+      }
+    ]
+  }
+}

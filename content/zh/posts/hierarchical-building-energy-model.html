@@ -1,0 +1,156 @@
+<div align="center"><img src="/images/legacy-blog/blog13/blog13-cover.jpg" alt="面向工程数据差异的建筑节能层次模型 — 图 1" loading="lazy"></div>
+<h1 id="background">背景</h1>
+<p>不断积累的工程数据，正在吸引研究者用真实数据训练描述物理系统的数学模型，替代此前使用仿真数据训练模型的常见做法。</p>
+<p>然而，工程大数据的不可控性也带来新的麻烦。数据多样性使建筑建模变得困难。当然，逐栋建模能够避免输入差异的问题，但这会让行业更加劳动密集，而不是知识密集。另一种选择是为世界上大多数建筑建立相对通用的数学模型，这让数据预处理变得前所未有地重要。（<em>不要失去希望，虽然理论上 GPT 可以分析每栋建筑的能耗现状，我仍相信有些地方还有施展空间。</em>）</p>
+<h1 id="prototype">原型</h1>
+<p>传统上，要了解如何降低某栋建筑能耗或提高能效，往往离不开大量现场调研，因为能耗数据比水温等<font color="red">其他数据</font>（例如低温差问题）更容易获得。但这些其他数据才可能是能效低下的深层原因。如果有一个把<font color="red">其他数据</font>作为输入、能耗作为输出的模型，就能用一些方法反算<font color="red">其他数据</font>。<font color="red">其他数据</font>包含在后文所说的关键参数中，有助于了解能效高低的原因，因此建立能耗估计模型很重要。考虑到工程大数据的多样性，可以建立层次模型，输出<em><strong>不同尺度的能耗</strong></em>。</p>
+<div class="mermaid">
+flowchart LR
+A[工程大数据] --> B(分类)
+B --> C["粗尺度能耗"]
+B --> D["中尺度能耗"]
+B --> E["细尺度其他数据"]
+C --> F["HVAC 总耗电量"]
+C --> FF["冷站总耗电量"]
+D --> G["冷水机组群总耗电量"]
+D --> GG["其他设备总耗电量"]
+D --> GGG["其他设备组总耗电量"]
+E --> H[运行相关数据]
+E --> HH[运行以外的数据]
+H --> I[水温]
+H --> II[水流量]
+H --> III[...]
+HH --> J[关键参数]
+HH --> JJ[非关键参数]
+</div>
+<p>据我们所知，如果手头只有粗尺度数据，对应输出就是粗尺度能耗。例如，可把粗尺度输出定义为 <code>total electricity consumption of HVAC</code>，中尺度输出定义为 <code>total electricity consumption of the chiller group</code>。至于 <code>water flow</code>、<code>water temperature leaving chiller #1</code> 等<font color="red">其他数据</font>，范围非常广，如果已经拥有，就尽可能充分利用。</p>
+<p><div class="mermaid">
+flowchart TD
+A[层次模型] --> B[粗尺度能耗]
+A --> C[中尺度能耗]
+A --> D[运行相关数据]
+B & C --> E[分别建立能耗估计模型]
+E --> F[反算关键参数]
+F --> G[与推荐阈值比较]
+D --> H[数据预处理]
+H --> J[检查 HVAC 系统运行]
+</div>
+ </p>
+<h1 id="energy-saving-analysis-based-on-key-parameters">基于关键参数的节能分析</h1>
+<p>已有论文指出，不需要大量参数，只用少量“关键参数”也能预测 <code>total electricity consumption of HVAC</code>。我把一些结果列在思维导图中。但随着建筑采用更先进的控制，许多关键参数不再是固定数值，或者不能用数值表示，相关研究也应跟随行业发展。类似方法还可用于寻找预测 <code>total electricity consumption of HVAC</code> 以外中尺度输出的关键参数。</p>
+<p><div class="mermaid">
+mindmap
+  root((预测准确度))
+    相对较高
+      冷站类型
+      末端类型
+      水系统类型
+      建筑体形系数
+      建筑面积
+      夏季平均温度
+      建筑运行时间
+      设备密度
+      窗墙比
+      夏季室内设计温度
+      人员密度
+      照明密度
+    中等
+      冷站类型
+      建筑面积
+      夏季平均温度
+      建筑运行时间
+      设备密度
+      窗墙比
+      夏季室内设计温度
+      人员密度
+    相对较低
+      冷站类型
+      建筑面积
+      夏季平均温度
+      建筑运行时间
+      设备密度
+      窗墙比
+</div>
+ </p>
+<p>关键参数（模型输入）及其对应输出，决定了数学模型的结构。可以尝试多种模型，再按表现选取。为了完成整个流程，可以先用仿真数据代替真实工程数据训练模型。如何获得足够多、又符合要求的仿真数据？这是下一节要讨论的内容。</p>
+<h1 id="generation-of-simulation-data-based-on-latin-hypercube-sampling">基于拉丁超立方抽样生成仿真数据</h1>
+<p>可以<a href="https://en.wikipedia.org/wiki/Latin_hypercube_sampling">在线</a>了解拉丁超立方抽样的基本知识，这里主要关注实践。先介绍所用工具。</p>
+<ol>
+<li>
+<p>编程语言是 Python，核心第三方程序包是 <a href="https://pythonhosted.org/pyDOE/randomized.html">pyDOE</a>。当然还有替代方案，例如 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html">scipy</a> 提供类似功能 <code>scipy.stats.qmc.LatinHypercube</code>。根据选定的关键参数及其范围，就能获得多组样本。</p>
+</li>
+<li>
+<p><a href="https://en.wikipedia.org/wiki/Grasshopper_3D#:~:text=Grasshopper%20is%20a%20visual%20programming,dragging%20components%20onto%20a%20canvas.">Grasshopper</a> 能在较短时间内根据抽样结果生成模型。你可能听过“<a href=""><strong>参数化设计</strong></a>”这个热门词。这个环节可以请实验室同学协助。如果你很感兴趣，想亲自尝试，也有视频教程可供探索（这里给一个<a href="https://www.youtube.com/watch?v=cPUJ99mJAoE">演示性的例子</a>）。更重要的是，需要其他插件，把参数化设计转换为特定仿真软件支持的文件格式。可以到<a href="https://www.food4rhino.com/en/app/ladybug-tools">这个网站</a>寻找工具。我不太熟悉这部分，只能介绍到这里。有时合作确实很有价值。</p>
+</li>
+<li>
+<p>我选择把参数化设计结果导出为 EnergyPlus 支持的 <code>.idf</code> 文件。为了节省 EnergyPlus 仿真时间，<a href="https://eppy.readthedocs.io/en/latest/runningeplus.html#Running-in-parallel-processes"><em>Eppy 并行运行</em></a>会带来惊喜。按我当时的亲身经验，并行处理在 Windows 上跑不起来，但在 Linux 上可以，因此最终选择了 Linux。</p>
+</li>
+<li>
+<p>完成并行仿真后，就能用这些数据建立模型，预测不同尺度的能耗。从线性回归到其他高级算法，都能找到相应 Python 程序包来实现。</p>
+</li>
+</ol>
+<h1 id="how-to-use-key-parameters-to-analyze-building-energy-efficiency">如何利用关键参数分析建筑能效</h1>
+<p>以中国国家建筑规范为例，其中给出了一些参数的推荐阈值。下表整理了部分数值。</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>建筑类型</th>
+<th>照明密度</th>
+<th>设备密度</th>
+<th>&hellip;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>办公建筑</td>
+<td>$\leq 8 Watt/m^2$</td>
+<td>$\leq 15 Watt/m^2$</td>
+<td>&hellip;</td>
+</tr>
+<tr>
+<td>2</td>
+<td>酒店</td>
+<td>$\leq 6 Watt/m^2$</td>
+<td>$\leq 15 Watt/m^2$</td>
+<td>&hellip;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>商场</td>
+<td>$\leq 9 Watt/m^2$</td>
+<td>$\leq 13 Watt/m^2$</td>
+<td>&hellip;</td>
+</tr>
+<tr>
+<td>&hellip;</td>
+<td>&hellip;</td>
+<td>&hellip;</td>
+<td>&hellip;</td>
+<td>&hellip;</td>
+</tr>
+</tbody>
+</table>
+<p>比较参数实际值与推荐阈值，有助于判断它是否是建筑能耗偏高或能效偏低的原因。</p>
+<p>至于如何反算作为模型输入的关键参数，粒子群优化（PSO）、遗传算法（GA）等优化方法很有帮助。</p>
+<h1 id="conclusion">总结</h1>
+<p>本文关注<em><strong>基于模型分析建筑能耗的方法</strong></em>，因此重点是粗尺度和中尺度能耗。之后的文章将介绍如何利用细尺度运行数据，找出建筑 HVAC 系统的运行问题。</p>
+<h1 id="acknowledge">致谢</h1>
+<ol>
+<li>感谢实验室同学帮助完成参数化设计部分。</li>
+<li>开头第一张图片来自 <a href="https://unsplash.com/">Unsplash.com</a>，摄影师为 <a href="https://unsplash.com/@goumbik"><em>Lukas Blazek</em></a>。</li>
+</ol>
+<h1 id="reference">参考资料</h1>
+<ol>
+<li>Zhu, M. The construction of minimum variable set for energy prediction models of office building. Tongji University,2018.</li>
+<li>Sha, H., Xu, P., Yan, C. et al. Development of a key-variable-based parallel HVAC energy predictive model. Build. Simul. 15, 1193–1208 (2022).</li>
+<li><a href="https://en.wikipedia.org/wiki/Latin_hypercube_sampling">拉丁超立方抽样 — 维基百科</a></li>
+<li><a href="https://pythonhosted.org/pyDOE/randomized.html">随机化设计 — pyDOE 0.3.6 文档</a></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html">scipy.stats.qmc.LatinHypercube — SciPy v1.10.1 手册</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Grasshopper_3D#:~:text=Grasshopper%20is%20a%20visual%20programming,dragging%20components%20onto%20a%20canvas.">Grasshopper 3D — 维基百科</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Parametric_design#:~:text=Parametric%20design%20is%20a%20design,design%20intent%20and%20design%20response.">参数化设计 — 维基百科</a></li>
+<li><a href="https://www.youtube.com/watch?v=cPUJ99mJAoE">参数化设计 | Grasshopper 教程 | Rhino 3D — YouTube</a></li>
+<li><a href="https://www.food4rhino.com/en/app/ladybug-tools">Ladybug Tools | Food4Rhino</a></li>
+<li><a href="https://eppy.readthedocs.io/en/latest/runningeplus.html#Running-in-parallel-processes">使用 Eppy 运行 EnergyPlus — eppy 0.5.62 文档</a></li>
+</ol>

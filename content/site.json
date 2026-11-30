@@ -1,0 +1,11 @@
+{
+  "name": "Ruikai He",
+  "footerName": "Carry",
+  "shortName": "Ruikai",
+  "defaultLanguage": "zh",
+  "languages": ["zh", "en"],
+  "socialLinks": [
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/Hurricane-k" },
+    { "label": "Email: hurricane9737@gmail.com", "icon": "email", "url": "mailto:hurricane9737@gmail.com" }
+  ]
+}

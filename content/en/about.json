@@ -1,0 +1,18 @@
+{
+  "title": "About me",
+  "intro": "My research journey has taken some unexpected turns.\nI started with HVAC design,\nthen moved into building energy simulation, automated HVAC system design, and fault detection and diagnosis.\nThese days, I work on camera image signal processing (ISP), with a focus on color science.",
+  "outlook": "I’m open to researching anything!",
+  "updates": {
+    "title": "Update",
+    "entries": [
+      {
+        "date": "2026-11-30",
+        "text": "Settling on the first version of the site’s structure and gradually bringing over posts from my old, abandoned blog."
+      },
+      {
+        "date": "2026-11-29",
+        "text": "Going back and forth with ChatGPT about how to build this webpage. I don’t like all the rules and restrictions that come with writing on certain platforms."
+      }
+    ]
+  }
+}
