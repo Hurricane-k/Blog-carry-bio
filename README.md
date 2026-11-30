@@ -1,4 +1,4 @@
-# Ruikai 的个人网站
+# Carry 的个人网站
 
 本地网站骨架：Home / Writing / Publications / About，中英双语。Publications 在两个语言版本中统一显示英文 APA 引用。暖灰米色背景、绿色辅助色，顶部右对齐导航。没有前端框架和第三方运行依赖，构建后是普通 HTML / CSS，可以放在 GitHub Pages 或 Netlify。
 
@@ -18,7 +18,7 @@ Windows 上可以双击根目录的 `preview.cmd`。它会检查本地服务是�
 node scripts/dev.mjs
 ```
 
-打开 http://127.0.0.1:4321 。修改 `content/`、`src/`、`public/` 后会自动重新生成；刷新浏览器即可看到变化。按 Ctrl+C 停止。
+打开 https://carrybio.netlify.app/en/ 。修改 `content/`、`src/`、`public/` 后会自动重新生成；刷新浏览器即可看到变化。按 Ctrl+C 停止。
 
 预览在 `.preview/` 的独立临时目录构建，整站和内部链接检查通过后才切换到新版本。生成失败时继续显示上一版，手动构建或测试重写 `dist/` 也不会中断已打开的预览。
 
