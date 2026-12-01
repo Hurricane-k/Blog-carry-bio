@@ -1,7 +1,7 @@
 // Imported articles use a deliberately small, non-executable HTML vocabulary.
 // Ordinary JSON articles continue to be escaped as plain text.
 export function validateArticleHtml(html) {
-  const tags = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'ol', 'ul', 'li', 'strong', 'em', 'sup', 'sub', 'del', 'div', 'span', 'a', 'br', 'u', 'font', 'img', 'code', 'pre', 'table', 'thead', 'tbody', 'tr', 'th', 'td']);
+  const tags = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'blockquote', 'ol', 'ul', 'li', 'strong', 'em', 'sup', 'sub', 'del', 'div', 'span', 'a', 'br', 'u', 'font', 'img', 'code', 'pre', 'table', 'thead', 'tbody', 'tr', 'th', 'td']);
   if (typeof html !== 'string' || !html.trim()) throw new Error('Empty imported article');
   for (const token of html.matchAll(/<[^>]*>/g)) {
     const match = token[0].match(/^<(\/?)([a-z][a-z0-9]*)([\s\S]*?)>$/);

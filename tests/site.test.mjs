@@ -60,7 +60,8 @@ test('generated pages, local assets and same-article language links resolve', as
       ['heat-transfer-8', 'heat-transfer-7', 'smoke-control-auto-zoning'],
       ['hvac-data-preprocessing-framework', 'inspection-robot-fault-detection', 'multi-camera-white-point-alignment'],
       ['multi-camera-white-point-alignment', 'hvac-data-preprocessing-framework', 'rgb-spectral-reconstruction'],
-      ['rgb-spectral-reconstruction', 'multi-camera-white-point-alignment', null]
+      ['rgb-spectral-reconstruction', 'multi-camera-white-point-alignment', 'reading-notes-year-end-review'],
+      ['reading-notes-year-end-review', 'rgb-spectral-reconstruction', null]
     ]) {
       const html = await fs.readFile(path.join(dist, lang, 'writing', slug, 'index.html'), 'utf8');
       const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0];

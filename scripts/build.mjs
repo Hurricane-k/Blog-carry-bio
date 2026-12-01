@@ -10,6 +10,7 @@ import { postPage } from '../src/pages/post.mjs';
 import { escape } from '../src/lib/html.mjs';
 import { messages, route } from '../src/i18n.mjs';
 import { validateArticleHtml } from '../src/lib/article-html.mjs';
+import { renderMarkdown } from '../src/lib/markdown.mjs';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const dist = path.join(root, 'dist');
@@ -46,6 +47,9 @@ export async function loadContent() {
       if (post.bodyFile) {
         if (post.bodyFile !== `${post.slug}.html`) throw new Error(`Invalid article body path: ${file}`);
         post.bodyHtml = validateArticleHtml(await fs.readFile(path.join(root, 'content', lang, 'posts', post.bodyFile), 'utf8'));
+      } else if (post.markdownSource) {
+        if (post.markdownSource !== `${post.slug}.md`) throw new Error(`Invalid Markdown path: ${file}`);
+        post.bodyHtml = validateArticleHtml(renderMarkdown(await fs.readFile(path.join(root, 'content', lang, 'posts', post.markdownSource), 'utf8')));
       }
       posts.push(post);
     }
