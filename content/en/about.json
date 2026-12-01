@@ -6,6 +6,10 @@
     "title": "Update",
     "entries": [
       {
+        "date": "2026-12-01",
+        "text": "Refine blog typography"
+      },
+      {
         "date": "2026-11-30",
         "text": "Settling on the first version of the site’s structure and gradually bringing over posts from my old, abandoned blog."
       },

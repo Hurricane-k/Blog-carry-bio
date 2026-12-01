@@ -24,6 +24,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${escape(`https://fonts.googleapis.com/css2?${fontFamilies}&display=swap`)}">
   <link rel="stylesheet" href="/assets/styles/main.css">
+  ${lang === 'en' && article ? '<link rel="stylesheet" href="/assets/styles/english-article.css">' : ''}
   <script src="/scripts/language-menu.js" defer></script>
   ${article?.hasMath || article?.hasDiagrams ? `<script src="/scripts/handout-renderers.js" defer></script>` : ''}
   ${article?.hasMath ? `<script src="/vendor/mathjax/tex-svg-full.js" defer></script>` : ''}

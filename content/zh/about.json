@@ -7,6 +7,10 @@
     "title": "Update",
     "entries": [
       {
+        "date": "2026-12-01",
+        "text": "optimize blog字体"
+      },
+      {
         "date": "2026-11-30",
         "text": "第一版框架先固定下来，把之前废弃的blog一点点搬运过来"
       },
