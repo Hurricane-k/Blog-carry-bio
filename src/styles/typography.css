@@ -1,7 +1,7 @@
 /* English: measured from the Figma reference. All sizes use rem so browser
    font preferences still work. Long-form text has a more generous line height. */
 :root {
-  --font: 'Rethink Sans', sans-serif;
+  --font: 'Rethink Sans', 'Noto Sans SC', sans-serif;
   --body-size: 1.125rem;
   --body-weight: 600;
   --heading-weight: 600;

@@ -8,9 +8,6 @@ export function layout({ lang, page, title, description, content, site, postSlug
   const langHref = target => postSlugs ? route(target, `writing/${postSlugs[target]}`) : route(target, page || 'home');
   const pageUrl = page ? new URL(langHref(lang), site.url).href : null;
   const nav = Object.entries(t.nav).map(([key, label]) => `<a href="${route(lang, key)}"${page === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  const fontFamilies = lang === 'zh'
-    ? `family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600${page === 'publications' ? '&family=Rethink+Sans:wght@400;500;600' : ''}`
-    : 'family=Rethink+Sans:wght@400;500;600';
   return `<!doctype html>
 <html lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
 <head>
@@ -30,9 +27,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
     @keyframes loading-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-.35em); } }
     @media print { #page-loader { display: none; } }
   </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="${escape(`https://fonts.googleapis.com/css2?${fontFamilies}&display=swap`)}">
+  <link rel="stylesheet" href="/fonts/site-fonts.css">
   <link rel="stylesheet" href="/assets/styles/main.css">
   ${article?.whitePointExplorer ? '<link rel="stylesheet" href="/interactive/white-balance/explorer.css"><script type="module" src="/interactive/white-balance/explorer.js"></script>' : ''}
   ${article?.lensComparison ? '<script type="module" src="/interactive/lens-comparison.js"></script>' : ''}
