@@ -11,6 +11,6 @@ export function aboutPage({ lang, data }) {
   </section>${data.updates?.entries?.length ? `
   <section class="about-updates split" aria-labelledby="about-updates-title">
     <h2 id="about-updates-title">${escape(data.updates.title)}</h2>
-    <ol class="update-list">${data.updates.entries.map(entry => `<li><time datetime="${escape(entry.date)}">${updateDate.format(new Date(`${entry.date}T00:00:00Z`))}</time><p>${escape(entry.text)}</p></li>`).join('')}</ol>
+    <ol class="update-list" tabindex="0" aria-label="${lang === 'zh' ? '更新记录，可上下滚动查看' : 'Updates; scroll to see more'}">${data.updates.entries.map(entry => `<li><time datetime="${escape(entry.date)}">${updateDate.format(new Date(`${entry.date}T00:00:00Z`))}</time><p>${escape(entry.text)}${entry.title ? ` “<strong>${escape(entry.title)}</strong>”` : ''}</p></li>`).join('')}</ol>
   </section>` : ''}`;
 }
