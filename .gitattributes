@@ -1,2 +1,4 @@
 # Preserve the original manuscript bytes when Git checks out files on Windows.
 content/zh/posts/reading-notes-year-end-review.md -text
+content/zh/posts/beyond-angular-error.md -text
+public/interactive/white-balance/*.rgb16 binary

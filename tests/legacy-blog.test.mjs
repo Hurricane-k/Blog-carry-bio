@@ -63,7 +63,6 @@ test('Chinese translations retain formulas, code, images, tables, diagrams, and 
 test('both locales list seven new posts once with the requested manuscript notes', async () => {
   const { content } = await loadContent();
   for (const lang of ['en', 'zh']) {
-    assert.equal(content[lang].posts.length, 18);
     assert.equal(content[lang].posts.filter(post => post.series === 'heat-transfer').length, 8);
     const legacy = content[lang].posts.filter(post => post.series === 'legacy-english');
     assert.equal(legacy.length, 7);

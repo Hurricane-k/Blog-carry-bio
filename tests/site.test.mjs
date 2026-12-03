@@ -61,7 +61,8 @@ test('generated pages, local assets and same-article language links resolve', as
       ['hvac-data-preprocessing-framework', 'inspection-robot-fault-detection', 'multi-camera-white-point-alignment'],
       ['multi-camera-white-point-alignment', 'hvac-data-preprocessing-framework', 'rgb-spectral-reconstruction'],
       ['rgb-spectral-reconstruction', 'multi-camera-white-point-alignment', 'reading-notes-year-end-review'],
-      ['reading-notes-year-end-review', 'rgb-spectral-reconstruction', null]
+      ['reading-notes-year-end-review', 'rgb-spectral-reconstruction', 'beyond-angular-error'],
+      ['beyond-angular-error', 'reading-notes-year-end-review', null]
     ]) {
       const html = await fs.readFile(path.join(dist, lang, 'writing', slug, 'index.html'), 'utf8');
       const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0];
@@ -72,6 +73,14 @@ test('generated pages, local assets and same-article language links resolve', as
       }
       assert.match(navigation, lang === 'zh' ? /上一篇|下一篇/ : /Previous post|Next post/);
     }
+  }
+  for (const lang of site.languages) {
+    const page = await fs.readFile(path.join(dist, lang, 'writing', 'beyond-angular-error', 'index.html'), 'utf8');
+    const payload = JSON.parse(page.match(/<script type="application\/json" id="chromaticity-data">([^<]+)<\/script>/)[1]);
+    const pixels = await fs.stat(path.join(dist, 'interactive/white-balance', payload.photo.asset));
+    assert.equal(payload.image, 'NikonD40_0006');
+    assert.equal(pixels.size, payload.photo.width * payload.photo.height * 6);
+    assert.match(page, /<code>NEF<\/code>[\s\S]*<section id="white-point-explorer"/);
   }
 });
 

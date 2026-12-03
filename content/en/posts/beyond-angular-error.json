@@ -1,0 +1,15 @@
+{
+  "slug": "beyond-angular-error",
+  "translationKey": "beyond-angular-error",
+  "title": "Does a smaller angular error mean more accurate colors?",
+  "summary": "Choose a white point in Nikon D40 camera chromaticity space and see how it changes the angular error and the rendered photo.",
+  "date": "2026-12-03",
+  "author": "Carry",
+  "topic": "Color science · White balance",
+  "originalLanguage": "zh",
+  "bodyFile": "beyond-angular-error.html",
+  "markdownSource": "beyond-angular-error.md",
+  "hasMath": true,
+  "whitePointExplorer": true,
+  "sections": []
+}

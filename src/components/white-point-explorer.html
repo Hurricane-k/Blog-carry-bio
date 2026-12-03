@@ -1,0 +1,47 @@
+<section id="white-point-explorer" aria-labelledby="explorer-heading">
+  <p class="explorer-kicker" id="explorer-image">NIKON D40</p>
+  <h2 id="explorer-heading">{{heading}}</h2>
+  <p class="explorer-intro" id="explorer-help">{{instruction}}</p>
+  <div class="explorer-grid">
+    <section class="explorer-panel explorer-plot" aria-labelledby="chart-heading">
+      <h3 id="chart-heading">{{chart}}</h3>
+      <svg id="chromaticity-plot" viewBox="0 0 800 800" role="group" tabindex="0" aria-label="{{chart}}" aria-describedby="explorer-help keyboard-help"></svg>
+      <div class="explorer-panel-note">
+        <div class="explorer-legend"><span><i class="legend-locus"></i>{{locus}}</span><span><i class="legend-reference"></i>{{reference}}</span><span><i class="legend-selection"></i>{{selected}}</span></div>
+        <p class="explorer-keyboard" id="keyboard-help">{{keyboard}}</p>
+      </div>
+    </section>
+    <section class="explorer-panel photo-comparison" aria-labelledby="photo-heading">
+      <h3 id="photo-heading">{{photos}}</h3>
+      <div class="photo-pair">
+        <figure><canvas id="reference-photo" width="{{photoWidth}}" height="{{photoHeight}}" role="img" aria-label="{{referencePhoto}}"></canvas><figcaption>{{reference}}</figcaption></figure>
+        <figure><canvas id="selected-photo" width="{{photoWidth}}" height="{{photoHeight}}" role="img" aria-label="{{selectedPhoto}}"></canvas><figcaption>{{selected}}</figcaption></figure>
+      </div>
+      <div class="explorer-panel-note">
+        <div class="photo-color-difference"><label for="mean-color-difference">{{delta}}</label><output id="mean-color-difference" aria-live="off">—</output></div>
+        <p id="photo-status" role="status">{{loading}}</p>
+      </div>
+    </section>
+  </div>
+  <div class="explorer-readout" role="group" aria-label="{{readings}}">
+    <dl class="coordinate-values">
+      <div><dt>R / G</dt><dd><output id="selected-rg">—</output></dd></div>
+      <div><dt>B / G</dt><dd><output id="selected-bg">—</output></dd></div>
+      <div><dt>{{error}}</dt><dd><output id="selected-error">—</output></dd></div>
+    </dl>
+    <div class="explorer-actions">
+      <div class="explorer-presets" role="group" aria-label="{{presets}}"><p class="readout-label">{{presets}}</p><div><button type="button" data-direction="a">a</button><button type="button" data-direction="b">b</button><button type="button" data-direction="c">c</button><button type="button" data-direction="d">d</button></div></div>
+      <button type="button" id="reset-white-point">{{reset}}</button>
+    </div>
+    <p id="selection-hint" class="selection-hint">{{atReference}}</p>
+  </div>
+  <div class="explorer-caption">
+    <p>{{axisNote}} <span id="reference-coordinates"></span></p>
+    <p id="reference-locus"></p>
+    <p>{{pipelineNote}}</p>
+    <p>{{differenceNote}}</p>
+    <p>{{dataSource}} <a href="https://yorkucvil.github.io/projects/public_html/illuminant/illuminant.html">{{datasetName}}</a></p>
+  </div>
+  <p id="selection-announcement" class="explorer-sr-only" aria-live="polite" aria-atomic="true"></p>
+  <noscript>{{noScript}}</noscript>
+</section>

@@ -1,0 +1,15 @@
+{
+  "slug": "beyond-angular-error",
+  "translationKey": "beyond-angular-error",
+  "title": "角误差越小，照片颜色就越准吗？",
+  "summary": "在 Nikon D40 的相机原生色度图上选择白点，观察角误差和照片的白平衡变化。",
+  "date": "2026-12-03",
+  "author": "Carry",
+  "topic": "色彩科学 · 白平衡",
+  "originalLanguage": "zh",
+  "bodyFile": "beyond-angular-error.html",
+  "markdownSource": "beyond-angular-error.md",
+  "hasMath": true,
+  "whitePointExplorer": true,
+  "sections": []
+}
