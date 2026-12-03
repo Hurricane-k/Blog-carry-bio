@@ -1,7 +1,7 @@
 {
   "slug": "rgb-spectral-reconstruction",
   "translationKey": "rgb-spectral-reconstruction",
-  "title": "Paper revisited | Recovering SPD and SRD from RGB images",
+  "title": "Recovering SPD and SRD from RGB images",
   "originalTitle": "论文回顾 | 如何从 RGB 图像中还原 SPD 和 SRD",
   "summary": "Revisiting a CVPR 2016 paper and my MATLAB implementation: metamerism, multiple camera responses, and the recovery of illumination and reflectance spectra.",
   "date": "2026-11-22",

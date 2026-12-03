@@ -1,4 +1,4 @@
-# Paper digest | Do photo colors change when you switch lenses? Is white balance to blame?
+# Do photo colors change when you switch lenses? Is white balance to blame?
 
 Carry · 2026-11-21
 
@@ -10,9 +10,10 @@ Reference code: [Hurricane-k/Demo-AlignWhitePoints](https://github.com/Hurricane
 
 When we switch from the main camera to the telephoto camera on a phone or drone, the colors of the same scene may suddenly change. White-point inconsistency is one reason, but differences in the cameras’ spectral responses (QE/camera spectral sensitivity curves) we hope that the image colors will be more consistent when switching lenses.
 
-![Color comparison of the uncropped main-camera image, its crop, and the 3× telephoto image](/images/white-point-alignment/camera-comparison.jpg)
+![Beach scene from the main camera](/images/white-point-alignment/main-camera.webp)
+![The same beach scene from the 3× telephoto camera](/images/white-point-alignment/telephoto-camera.webp)
 
-The left image is the uncropped main-camera image, the middle image is cropped from it, and the right image was taken with the 3× telephoto camera. These images were taken one after another at approximately the same time, so the sea surface may differ slightly.
+The left image starts with the full main-camera view. Drag the slider to the right to zoom in until its framing closely matches the 3× telephoto image on the right. The photos were taken one after the other, so the waves may look slightly different.
 
 ## Why do the color tones differ? An easily overlooked cause
 
@@ -47,9 +48,14 @@ You may ask: can these 19 illuminants be used to calibrate any two cameras? They
 
 We use angular error to measure the difference between the mapped telephoto-camera white point and the reference white point (ground truth). A smaller angular error means that the mapped white point is closer to the reference. Rather than discussing the data in Figure 8 here, let us look directly at the photo comparisons.
 
-![Main-camera and 3× telephoto color comparisons before and after cross-camera white-point mapping](/images/white-point-alignment/white-point-alignment-results.jpg)
+![Beach scene from the cropped main camera](/images/white-point-alignment/beach-main-cropped.webp)
+![Beach scene from the 3× telephoto before white-point alignment](/images/white-point-alignment/telephoto-camera.webp)
+![Beach scene from the 3× telephoto after white-point alignment](/images/white-point-alignment/beach-telephoto-aligned.webp)
+![Overhead view of waves from the cropped main camera](/images/white-point-alignment/waves-main-cropped.webp)
+![Overhead view of waves from the 3× telephoto before white-point alignment](/images/white-point-alignment/waves-telephoto.webp)
+![Overhead view of waves from the 3× telephoto after white-point alignment](/images/white-point-alignment/waves-telephoto-aligned.webp)
 
-The comparison on the left does not use cross-camera white-point mapping. In the comparison on the right, the 3× telephoto image uses the mapped white point. The colors of the 3× telephoto image on the right are clearly closer to those of the main-camera image.
+Toggle white-point alignment to compare the 3× telephoto images on the right before and after mapping. The cropped main-camera images on the left stay fixed as the reference. See how the colors of the water and sand change.
 
 ## What are the limitations?
 

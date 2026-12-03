@@ -1,7 +1,7 @@
 {
   "slug": "multi-camera-white-point-alignment",
   "translationKey": "multi-camera-white-point-alignment",
-  "title": "论文速读 | 一切换镜头，照片颜色就变了？是白平衡的锅吗？",
+  "title": "一切换镜头，照片颜色就变了？是白平衡的锅吗？",
   "originalTitle": "论文速读 | 一切换镜头，照片颜色就变了？是白平衡的锅吗？",
   "summary": "从主摄切换到长焦时，如何通过跨相机白点映射改善颜色一致性。",
   "date": "2026-11-21",
@@ -14,6 +14,7 @@
   "markdownSource": "multi-camera-white-point-alignment.md",
   "hasMath": true,
   "hasDiagrams": false,
+  "lensComparison": true,
   "hideSummary": true,
   "sections": []
 }

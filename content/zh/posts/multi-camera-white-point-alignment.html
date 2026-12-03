@@ -2,8 +2,11 @@
 <p>参考文章：<a href="https://doi.org/10.1364/JOSAA.550307">Color correction for multi-camera systems: aligning white points</a></p>
 <p>参考代码：<a href="https://github.com/Hurricane-k/Demo-AlignWhitePoints">Hurricane-k/Demo-AlignWhitePoints</a></p>
 <p>当我们用手机或无人机从主摄切换到长焦时，同一场景的颜色可能会突然变化。白点不一致是原因之一，但相机的光谱响应（QE/camera spectral sensitivity curves）差异我们希望在切换镜头的时候，画面颜色更连贯。</p>
-<p><img src="/images/white-point-alignment/camera-comparison.jpg" alt="主摄未裁切、主摄裁切和三倍长焦画面的颜色对比" loading="lazy"></p>
-<p>左图是未经裁切的主摄画面，中图由左图裁切得到，右图由3倍长焦拍摄。这些画面是先后拍摄的，时间相近，因此海面可能略有变化。</p>
+<div id="lens-comparison">
+<img src="/images/white-point-alignment/main-camera.webp" alt="主摄拍摄的海滩" loading="lazy">
+<img src="/images/white-point-alignment/telephoto-camera.webp" alt="3× 长焦拍摄的同一片海滩" loading="lazy">
+</div>
+<p>左边是主摄的完整画面。把滑块向右拖，左图会逐步放大，直到视野与右边的 3× 长焦图基本对齐。两张照片是先后拍摄的，海浪的位置可能略有不同。</p>
 <h2>为什么会色调不一致：找到容易被忽略的原因</h2>
 <p>不同镜头下得到的画面在做白平衡（AWB）的时候采用的是不同的白点。不同镜头拍到的画面范围不同，可能据此估计出不同白点。我们发现，如果通过转换对齐两颗相机的白点，很多场景下的颜色一致性都会明显改善。</p>
 <h2>我们怎么做：给两颗镜头/相机建立一套“白点对照关系”</h2>
@@ -25,8 +28,15 @@ $$</p>
 <p>你可能会问：这19种光源可以用于任意两颗相机的校准吗？这组光源并非针对某一对相机单独挑选，而是基于28台相机组成的756组相机配对和544种光源选出的。不过，具体效果仍取决于两颗相机的光谱响应有多接近。</p>
 <h2>怎样判断方法有没有效果？</h2>
 <p>我们用角误差（Angular Error）衡量转换后的长焦白点与参考白点（Ground Truth）之间的差异。角误差越小，说明转换后的白点越接近参考白点。这里先不展开图8的数据，我们直接看照片对比。</p>
-<p><img src="/images/white-point-alignment/white-point-alignment-results.jpg" alt="跨镜头白点转换前后的主摄与三倍长焦颜色对比" loading="lazy"></p>
-<p>左边的对比图未进行跨镜头白点转换，右边的对比图中三倍长焦的图片采用转换过后的白点（很明显右边三倍长焦的图的颜色和主摄拍出来的图颜色更加接近）</p>
+<div id="white-point-results">
+<img src="/images/white-point-alignment/beach-main-cropped.webp" alt="主摄裁切后的海滩画面" loading="lazy">
+<img src="/images/white-point-alignment/telephoto-camera.webp" alt="白点对齐前的 3× 长焦海滩画面" loading="lazy">
+<img src="/images/white-point-alignment/beach-telephoto-aligned.webp" alt="白点对齐后的 3× 长焦海滩画面" loading="lazy">
+<img src="/images/white-point-alignment/waves-main-cropped.webp" alt="主摄裁切后俯拍的海浪" loading="lazy">
+<img src="/images/white-point-alignment/waves-telephoto.webp" alt="白点对齐前的 3× 长焦海浪画面" loading="lazy">
+<img src="/images/white-point-alignment/waves-telephoto-aligned.webp" alt="白点对齐后的 3× 长焦海浪画面" loading="lazy">
+</div>
+<p>点击按钮，切换右侧两张 3× 长焦图的白点对齐前后版本。左侧裁切后的主摄图作为固定参照，可以对比海水和沙滩的颜色变化。</p>
 <h2>局限性是什么：</h2>
 <p>如果两颗相机的光谱灵敏度差异较大（Vora值较低），转换后的白点偏离参考白点（Ground Truth）的可能性就越大。</p>
 <p>如果读者有兴趣可以到GitHub查看并试用演示代码，但是数据源是用公开数据集替换过了，所以得出的结果会和原文不太一样。</p>

@@ -1,7 +1,7 @@
 {
   "slug": "rgb-spectral-reconstruction",
   "translationKey": "rgb-spectral-reconstruction",
-  "title": "论文回顾 | 如何从 RGB 图像中还原 SPD 和 SRD",
+  "title": "如何从 RGB 图像中还原 SPD 和 SRD",
   "originalTitle": "论文回顾 | 如何从 RGB 图像中还原 SPD 和 SRD",
   "summary": "重看一篇 CVPR 2016 论文和自己的 MATLAB 复现：从同色异谱、多相机观测到光源与反射率重建。",
   "date": "2026-11-22",

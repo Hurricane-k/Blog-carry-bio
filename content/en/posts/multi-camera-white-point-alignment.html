@@ -2,8 +2,11 @@
 <p>Reference paper: <a href="https://doi.org/10.1364/JOSAA.550307">Color correction for multi-camera systems: aligning white points</a></p>
 <p>Reference code: <a href="https://github.com/Hurricane-k/Demo-AlignWhitePoints">Hurricane-k/Demo-AlignWhitePoints</a></p>
 <p>When we switch from the main camera to the telephoto camera on a phone or drone, the colors of the same scene may suddenly change. White-point inconsistency is one reason, but differences in the cameras’ spectral responses (QE/camera spectral sensitivity curves) we hope that the image colors will be more consistent when switching lenses.</p>
-<p><img src="/images/white-point-alignment/camera-comparison.jpg" alt="Color comparison of the uncropped main-camera image, its crop, and the 3× telephoto image" loading="lazy"></p>
-<p>The left image is the uncropped main-camera image, the middle image is cropped from it, and the right image was taken with the 3× telephoto camera. These images were taken one after another at approximately the same time, so the sea surface may differ slightly.</p>
+<div id="lens-comparison">
+<img src="/images/white-point-alignment/main-camera.webp" alt="Beach scene from the main camera" loading="lazy">
+<img src="/images/white-point-alignment/telephoto-camera.webp" alt="The same beach scene from the 3× telephoto camera" loading="lazy">
+</div>
+<p>The left image starts with the full main-camera view. Drag the slider to the right to zoom in until its framing closely matches the 3× telephoto image on the right. The photos were taken one after the other, so the waves may look slightly different.</p>
 <h2>Why do the color tones differ? An easily overlooked cause</h2>
 <p>Images from different lenses use different white points during automatic white balance (AWB). Different lenses capture different fields of view and may therefore produce different white-point estimates. We found that mapping and aligning the white points of two cameras noticeably improves color consistency in many scenes.</p>
 <h2>Our approach: establish a “white-point correspondence” between two lenses/cameras</h2>
@@ -25,8 +28,15 @@ $$</p>
 <p>You may ask: can these 19 illuminants be used to calibrate any two cameras? They were not selected for a single camera pair. Instead, they were selected using 756 camera pairings formed from 28 cameras and 544 illuminants. However, the actual performance still depends on how similar the spectral responses of the two cameras are.</p>
 <h2>How do we evaluate whether the method works?</h2>
 <p>We use angular error to measure the difference between the mapped telephoto-camera white point and the reference white point (ground truth). A smaller angular error means that the mapped white point is closer to the reference. Rather than discussing the data in Figure 8 here, let us look directly at the photo comparisons.</p>
-<p><img src="/images/white-point-alignment/white-point-alignment-results.jpg" alt="Main-camera and 3× telephoto color comparisons before and after cross-camera white-point mapping" loading="lazy"></p>
-<p>The comparison on the left does not use cross-camera white-point mapping. In the comparison on the right, the 3× telephoto image uses the mapped white point. The colors of the 3× telephoto image on the right are clearly closer to those of the main-camera image.</p>
+<div id="white-point-results">
+<img src="/images/white-point-alignment/beach-main-cropped.webp" alt="Beach scene from the cropped main camera" loading="lazy">
+<img src="/images/white-point-alignment/telephoto-camera.webp" alt="Beach scene from the 3× telephoto before white-point alignment" loading="lazy">
+<img src="/images/white-point-alignment/beach-telephoto-aligned.webp" alt="Beach scene from the 3× telephoto after white-point alignment" loading="lazy">
+<img src="/images/white-point-alignment/waves-main-cropped.webp" alt="Overhead view of waves from the cropped main camera" loading="lazy">
+<img src="/images/white-point-alignment/waves-telephoto.webp" alt="Overhead view of waves from the 3× telephoto before white-point alignment" loading="lazy">
+<img src="/images/white-point-alignment/waves-telephoto-aligned.webp" alt="Overhead view of waves from the 3× telephoto after white-point alignment" loading="lazy">
+</div>
+<p>Toggle white-point alignment to compare the 3× telephoto images on the right before and after mapping. The cropped main-camera images on the left stay fixed as the reference. See how the colors of the water and sand change.</p>
 <h2>What are the limitations?</h2>
 <p>If the spectral sensitivities of the two cameras differ substantially (a lower Vora value), the mapped white point is more likely to deviate from the reference white point (ground truth).</p>
 <p>Interested readers can view and try the demonstration code on GitHub. However, the source data have been replaced with a public dataset, so the results will differ somewhat from those in the paper.</p>

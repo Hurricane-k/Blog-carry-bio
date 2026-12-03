@@ -1,7 +1,7 @@
 {
   "slug": "multi-camera-white-point-alignment",
   "translationKey": "multi-camera-white-point-alignment",
-  "title": "Paper digest | Do photo colors change when you switch lenses? Is white balance to blame?",
+  "title": "Do photo colors change when you switch lenses? Is white balance to blame?",
   "originalTitle": "论文速读 | 一切换镜头，照片颜色就变了？是白平衡的锅吗？",
   "summary": "Improving color consistency between main and telephoto cameras by mapping their white points.",
   "date": "2026-11-21",
@@ -14,6 +14,7 @@
   "markdownSource": "multi-camera-white-point-alignment.md",
   "hasMath": true,
   "hasDiagrams": false,
+  "lensComparison": true,
   "hideSummary": true,
   "sections": []
 }

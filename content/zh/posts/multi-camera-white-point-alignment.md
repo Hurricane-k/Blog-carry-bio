@@ -1,4 +1,4 @@
-# 论文速读 | 一切换镜头，照片颜色就变了？是白平衡的锅吗？
+# 一切换镜头，照片颜色就变了？是白平衡的锅吗？
 
 Carry · 2026-11-21
 
@@ -10,9 +10,10 @@ Carry · 2026-11-21
 
 当我们用手机或无人机从主摄切换到长焦时，同一场景的颜色可能会突然变化。白点不一致是原因之一，但相机的光谱响应（QE/camera spectral sensitivity curves）差异我们希望在切换镜头的时候，画面颜色更连贯。
 
-![主摄未裁切、主摄裁切和三倍长焦画面的颜色对比](/images/white-point-alignment/camera-comparison.jpg)
+![主摄拍摄的海滩](/images/white-point-alignment/main-camera.webp)
+![3× 长焦拍摄的同一片海滩](/images/white-point-alignment/telephoto-camera.webp)
 
-左图是未经裁切的主摄画面，中图由左图裁切得到，右图由3倍长焦拍摄。这些画面是先后拍摄的，时间相近，因此海面可能略有变化。
+左边是主摄的完整画面。把滑块向右拖，左图会逐步放大，直到视野与右边的 3× 长焦图基本对齐。两张照片是先后拍摄的，海浪的位置可能略有不同。
 
 ## 为什么会色调不一致：找到容易被忽略的原因
 
@@ -47,9 +48,14 @@ $$
 
 我们用角误差（Angular Error）衡量转换后的长焦白点与参考白点（Ground Truth）之间的差异。角误差越小，说明转换后的白点越接近参考白点。这里先不展开图8的数据，我们直接看照片对比。
 
-![跨镜头白点转换前后的主摄与三倍长焦颜色对比](/images/white-point-alignment/white-point-alignment-results.jpg)
+![主摄裁切后的海滩画面](/images/white-point-alignment/beach-main-cropped.webp)
+![白点对齐前的 3× 长焦海滩画面](/images/white-point-alignment/telephoto-camera.webp)
+![白点对齐后的 3× 长焦海滩画面](/images/white-point-alignment/beach-telephoto-aligned.webp)
+![主摄裁切后俯拍的海浪](/images/white-point-alignment/waves-main-cropped.webp)
+![白点对齐前的 3× 长焦海浪画面](/images/white-point-alignment/waves-telephoto.webp)
+![白点对齐后的 3× 长焦海浪画面](/images/white-point-alignment/waves-telephoto-aligned.webp)
 
-左边的对比图未进行跨镜头白点转换，右边的对比图中三倍长焦的图片采用转换过后的白点（很明显右边三倍长焦的图的颜色和主摄拍出来的图颜色更加接近）
+点击按钮，切换右侧两张 3× 长焦图的白点对齐前后版本。左侧裁切后的主摄图作为固定参照，可以对比海水和沙滩的颜色变化。
 
 ## 局限性是什么：
 
