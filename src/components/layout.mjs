@@ -14,11 +14,11 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f3f1eb">
+  <meta name="theme-color" content="#faf8f3">
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #f3f1eb; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
+    #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #faf8f3; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
     #page-loader[hidden] { display: none; }
     #page-loader img { display: block; width: min(240px, 60vw, 50vh); height: auto; image-rendering: pixelated; }
     #page-loader .loading-dots span { display: inline-block; animation: loading-bounce .9s ease-in-out infinite; }

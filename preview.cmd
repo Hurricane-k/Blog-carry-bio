@@ -4,7 +4,7 @@ cd /d "%~dp0"
 set "WEBSITE_NODE="
 for /f "delims=" %%N in ('where node.exe 2^>nul') do if not defined WEBSITE_NODE set "WEBSITE_NODE=%%N"
 if defined WEBSITE_NODE goto ready
-for /d %%D in ("%ProgramFiles%\WindowsApps\OpenAI.CodexPrimaryRuntime.*") do if exist "%%~fD\dependencies\node\bin\node.exe" set "WEBSITE_NODE=%%~fD\dependencies\node\bin\node.exe"
+for /f "usebackq delims=" %%D in (`powershell.exe -NoProfile -Command "(Get-AppxPackage -Name 'OpenAI.CodexPrimaryRuntime*').InstallLocation"`) do if exist "%%D\dependencies\node\bin\node.exe" set "WEBSITE_NODE=%%D\dependencies\node\bin\node.exe"
 if defined WEBSITE_NODE goto ready
 echo Node.js was not found. Install Node.js 20 or newer, then try again.
 pause
