@@ -1,5 +1,7 @@
 .hdr-comparison .comparison { position: relative; width: min(100%, 550px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft-green); cursor: ew-resize; touch-action: pan-y; user-select: none; }
 .hdr-comparison .comparison img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; image-orientation: from-image; }
+.hdr-comparison .comparison [hidden] { display: none; }
+.hdr-comparison .comparison[data-mode="sdr"] { cursor: default; }
 /* Native images preserve the embedded HDR gain maps. */
 .hdr-comparison .original { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 .hdr-comparison .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; background: var(--paper); transform: translateX(-50%); pointer-events: none; }
@@ -11,6 +13,10 @@
 .hdr-comparison .comparison input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .hdr-comparison .comparison:focus-within { outline: 2px solid var(--green); outline-offset: 4px; }
 .hdr-comparison figcaption { text-align: center; }
+.hdr-mode-controls:not([hidden]) { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.hdr-mode-controls button { min-width: 72px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: .875rem; cursor: pointer; }
+.hdr-mode-controls button[aria-pressed="true"] { border-color: var(--green); background: var(--soft-green); color: var(--green); }
+.hdr-mode-controls button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .hdr-comparison .display-note { margin-top: 10px; color: var(--muted); font-size: .875rem; }
 @media (max-width: 480px) {
   .hdr-comparison .label { bottom: 8px; padding: 5px 8px; }
