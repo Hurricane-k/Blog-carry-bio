@@ -1,0 +1,12 @@
+{
+  "slug": "pizzaexpress-hdr",
+  "translationKey": "pizzaexpress-hdr",
+  "title": "HDR gain-map experiment (working title)",
+  "summary": "Compare the original HDR photo with a version that retains HDR gain only on the illuminated PizzaExpress lettering.",
+  "date": "2026-12-04",
+  "author": "Carry",
+  "topic": "Imaging experiments · HDR",
+  "draft": true,
+  "hdrComparison": true,
+  "sections": []
+}

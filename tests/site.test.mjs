@@ -43,6 +43,13 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(draft, /data-mode="sdr" aria-pressed="false">SDR<\/button>/);
   assert.match(draft, /data-mode="hdr" aria-pressed="true">HDR<\/button>/);
   assert.match(draft, /\/interactive\/hdr-comparison\/comparison.js/);
+  const englishDraft = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
+  assert.match(englishDraft, /<h1>HDR gain-map experiment \(working title\)<\/h1>/);
+  assert.match(englishDraft, /<span class="badge">Draft<\/span>/);
+  assert.match(englishDraft, /SDR mode: full photo, with dragging disabled\./);
+  assert.match(englishDraft, /Drag the divider to compare, or use arrow keys when focused\./);
+  assert.match(englishDraft, /href="\/zh\/writing\/pizzaexpress-hdr\/"/);
+  assert.doesNotMatch(englishDraft, /class="translation-notice"/);
   for (const lang of site.languages) {
     for (const page of ['', 'writing/']) {
       const index = await fs.readFile(path.join(dist, lang, page, 'index.html'), 'utf8');
