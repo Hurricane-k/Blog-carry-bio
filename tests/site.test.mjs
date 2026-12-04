@@ -37,6 +37,9 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(draft, /<span class="badge">草稿<\/span>/);
   assert.match(draft, /name="robots" content="noindex, nofollow"/);
   assert.match(draft, /class="hdr-comparison"/);
+  assert.match(draft, /SDR \+ initial gain map = HDR/);
+  assert.match(draft, /gainmap_original_upright\.png/);
+  assert.ok(draft.indexOf('class="hdr-assembly"') < draft.indexOf('class="hdr-comparison"'));
   assert.match(draft, /IMG_4383_SDR\.JPG/);
   assert.match(draft, />apple HDR<\/span>/);
   assert.match(draft, />experimental HDR<\/span>/);
@@ -46,6 +49,8 @@ test('generated pages, local assets and same-article language links resolve', as
   const englishDraft = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
   assert.match(englishDraft, /<h1>HDR gain-map experiment \(working title\)<\/h1>/);
   assert.match(englishDraft, /<span class="badge">Draft<\/span>/);
+  assert.match(englishDraft, /Reveal HDR/);
+  assert.match(englishDraft, /Play demo/);
   assert.match(englishDraft, /SDR mode: full photo, with dragging disabled\./);
   assert.match(englishDraft, /Drag the divider to compare, or use arrow keys when focused\./);
   assert.match(englishDraft, /href="\/zh\/writing\/pizzaexpress-hdr\/"/);

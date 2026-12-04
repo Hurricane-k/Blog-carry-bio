@@ -1,6 +1,8 @@
+import { hdrAssembly } from './hdr-assembly.mjs';
+
 export function hdrComparison(lang) {
   const zh = lang === 'zh';
-  return `<figure class="hdr-comparison">
+  return `${hdrAssembly(lang)}<figure class="hdr-comparison">
     <div class="comparison" style="--split: 50%">
       <img class="sdr" src="/interactive/hdr-comparison/IMG_4383_SDR.JPG" alt="${zh ? 'PizzaExpress 店面的 SDR 照片' : 'SDR photo of the PizzaExpress storefront'}" draggable="false" hidden>
       <img class="edited hdr-layer" src="/interactive/hdr-comparison/IMG_4383_pizzaexpress_hdr.JPG" alt="${zh ? '仅保留 PizzaExpress 发光字母 HDR 增益的店面照片' : 'PizzaExpress storefront with HDR gain limited to the illuminated lettering'}" draggable="false">

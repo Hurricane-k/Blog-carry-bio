@@ -1,3 +1,24 @@
+.hdr-assembly { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.assembly-equation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.article-body .assembly-equation figure { margin: 0; min-width: 0; }
+.assembly-equation img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; margin: 0; }
+.assembly-equation figcaption { text-align: center; font-family: var(--font); }
+.assembly-symbol { color: var(--green); font: 1.5rem/1 var(--font); }
+.assembly-result-images { position: relative; aspect-ratio: 3 / 4; }
+.assembly-result-images img { position: absolute; inset: 0; height: 100%; }
+.assembly-hdr { clip-path: inset(0 calc(100% - var(--reveal)) 0 0); }
+.assembly-controls:not([hidden]) { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font); font-size: .875rem; }
+.assembly-controls input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--green); }
+.assembly-controls button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--green); background: var(--soft-green); color: var(--green); font: inherit; cursor: pointer; }
+.assembly-controls :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.assembly-note { margin-top: 12px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 600px) {
+  .assembly-equation { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .assembly-equals, .assembly-equation .assembly-result { grid-column: 1 / -1; justify-self: center; }
+  .assembly-result { width: min(100%, 420px); }
+  .assembly-controls:not([hidden]) { flex-wrap: wrap; }
+  .assembly-controls label { flex-basis: 100%; }
+}
 .hdr-comparison .comparison { position: relative; width: min(100%, 550px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft-green); cursor: ew-resize; touch-action: pan-y; user-select: none; }
 .hdr-comparison .comparison img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; image-orientation: from-image; }
 .hdr-comparison .comparison [hidden] { display: none; }
