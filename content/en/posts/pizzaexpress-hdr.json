@@ -8,5 +8,11 @@
   "topic": "Imaging experiments · HDR",
   "draft": true,
   "hdrComparison": true,
-  "sections": []
+  "sections": [
+    {
+      "paragraphs": [
+        "This is still an experiment, and using semantic information to guide gain-map processing needs further refinement. In this sample, completely removing HDR gain from non-emissive areas, such as the floor tiles, makes their texture harder to see and leaves them looking somewhat hazy."
+      ]
+    }
+  ]
 }

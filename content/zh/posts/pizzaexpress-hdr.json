@@ -8,5 +8,11 @@
   "topic": "影像实验 · HDR",
   "draft": true,
   "hdrComparison": true,
-  "sections": []
+  "sections": [
+    {
+      "paragraphs": [
+        "不过，这目前还只是一个实验，结合语义信息处理 gain map 的方式还需要进一步完善。在这张样片中，如果完全去掉非自发光区域（比如地面地砖）的 HDR 增益，地砖上的纹理就会变得不太容易看清，有种蒙蒙的感觉。"
+      ]
+    }
+  ]
 }
