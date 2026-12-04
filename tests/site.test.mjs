@@ -39,7 +39,7 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(draft, /class="hdr-comparison"/);
   assert.match(draft, /IMG_4383_SDR\.JPG/);
   assert.match(draft, />apple HDR<\/span>/);
-  assert.match(draft, />Our HDR<\/span>/);
+  assert.match(draft, />experimental HDR<\/span>/);
   assert.match(draft, /data-mode="sdr" aria-pressed="false">SDR<\/button>/);
   assert.match(draft, /data-mode="hdr" aria-pressed="true">HDR<\/button>/);
   assert.match(draft, /\/interactive\/hdr-comparison\/comparison.js/);

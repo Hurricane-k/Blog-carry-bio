@@ -7,7 +7,7 @@ export function hdrComparison(lang) {
       <img class="original hdr-layer" src="/interactive/hdr-comparison/IMG_4383.JPG" alt="${zh ? '保留原始 HDR 增益图的同一张店面照片' : 'The same storefront with its original HDR gain map'}" draggable="false">
       <div class="divider hdr-layer" aria-hidden="true"><span class="handle"><svg viewBox="0 0 40 24"><path d="m13 5-7 7 7 7M27 5l7 7-7 7"/></svg></span></div>
       <span class="label label-original hdr-layer">apple HDR</span>
-      <span class="label label-edited hdr-layer">Our HDR</span>
+      <span class="label label-edited hdr-layer">experimental HDR</span>
       <input class="hdr-layer" type="range" min="0" max="100" value="50" step="1" aria-label="${zh ? '图像对比分界线' : 'Image comparison split'}" aria-describedby="hdr-instructions" disabled>
     </div>
     <div class="hdr-mode-controls" role="group" aria-label="${zh ? '图像显示模式' : 'Image display mode'}" hidden>

@@ -8,7 +8,7 @@ const hdrInstructions = instructions.textContent;
 function update() {
   const value = slider.valueAsNumber;
   comparison.style.setProperty('--split', `${value}%`);
-  slider.setAttribute('aria-valuetext', `${value}% apple HDR, ${100 - value}% Our HDR`);
+  slider.setAttribute('aria-valuetext', `${value}% apple HDR, ${100 - value}% experimental HDR`);
 }
 
 slider.disabled = false;
