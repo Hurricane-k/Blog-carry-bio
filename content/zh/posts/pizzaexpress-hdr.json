@@ -1,0 +1,12 @@
+{
+  "slug": "pizzaexpress-hdr",
+  "translationKey": "pizzaexpress-hdr",
+  "title": "HDR 增益图实验（标题待定）",
+  "summary": "对比原始 HDR 照片与仅保留 PizzaExpress 发光字母增益的版本。",
+  "date": "2026-12-04",
+  "author": "Carry",
+  "topic": "影像实验 · HDR",
+  "draft": true,
+  "hdrComparison": true,
+  "sections": []
+}

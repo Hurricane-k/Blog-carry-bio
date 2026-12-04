@@ -31,6 +31,19 @@ test('generated pages, local assets and same-article language links resolve', as
     }
   }
   const { site, content } = await loadContent();
+  const draftUrl = '/zh/writing/pizzaexpress-hdr/';
+  const draft = await fs.readFile(path.join(dist, draftUrl, 'index.html'), 'utf8');
+  assert.match(draft, /<article class="reading-layout">/);
+  assert.match(draft, /<span class="badge">草稿<\/span>/);
+  assert.match(draft, /name="robots" content="noindex, nofollow"/);
+  assert.match(draft, /class="hdr-comparison"/);
+  assert.match(draft, /\/interactive\/hdr-comparison\/comparison.js/);
+  for (const lang of site.languages) {
+    for (const page of ['', 'writing/']) {
+      const index = await fs.readFile(path.join(dist, lang, page, 'index.html'), 'utf8');
+      assert.ok(!index.includes('writing/pizzaexpress-hdr/'), 'Draft should not appear in public lists');
+    }
+  }
   for (const [lang, titles] of Object.entries({
     zh: { '': '首页', writing: '文字与记录', publications: 'Publications', about: '关于我' },
     en: { '': 'Home', writing: 'Writing & notes', publications: 'Publications', about: 'About me' }

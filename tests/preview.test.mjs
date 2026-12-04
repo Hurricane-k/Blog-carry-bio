@@ -18,6 +18,7 @@ test('preview keeps serving complete pages when files disappear or a rebuild is 
   await fs.writeFile(path.join(directory, 'index.html'), '<a href="/zh/about/">About</a>');
   await fs.writeFile(path.join(directory, '404.html'), 'Page not found');
   await fs.writeFile(path.join(directory, 'assets/styles/main.css'), 'body { color: black; }');
+  await fs.writeFile(path.join(directory, 'photo.JPG'), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
   const page = '<title>About</title><link rel="stylesheet" href="/assets/styles/main.css"><p>First complete version</p>';
   await fs.writeFile(path.join(directory, 'zh/about/index.html'), page);
   let snapshot = await loadPreviewFiles(directory);
@@ -42,6 +43,9 @@ test('preview keeps serving complete pages when files disappear or a rebuild is 
   const css = await fetch(`${base}/assets/styles/main.css`);
   assert.equal(css.status, 200);
   assert.match(css.headers.get('content-type'), /^text\/css/);
+  const photo = await fetch(`${base}/photo.JPG`);
+  assert.equal(photo.status, 200);
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   const redirect = await fetch(`${base}/zh/about?x=1`, { redirect: 'manual' });
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get('location'), '/zh/about/?x=1');

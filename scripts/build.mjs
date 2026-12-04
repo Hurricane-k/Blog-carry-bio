@@ -81,7 +81,7 @@ export async function build({ outputDir = dist } = {}) {
     for (const [page, render] of Object.entries(renderers)) {
       const pageData = data[page];
       const title = page === 'home' ? t.homeTitle : page === 'writing' ? t.writing : pageData.title;
-      await write(route(lang, page), layout({ lang, page, site, title, description: pageData?.intro || t.writingIntro, content: render({ lang, data: pageData, posts: data.posts, site }) }));
+      await write(route(lang, page), layout({ lang, page, site, title, description: pageData?.intro || t.writingIntro, content: render({ lang, data: pageData, posts: data.posts.filter(post => !post.draft), site }) }));
     }
     // Preserve bookmarks to the former Research section.
     await write(`/${lang}/research/`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/${lang}/publications/"><title>Publications</title></head><body><main id="main"><a href="/${lang}/publications/">Publications</a><a href="#main">${t.skip}</a></main></body></html>`);
@@ -96,7 +96,7 @@ export async function build({ outputDir = dist } = {}) {
     for (const lang of site.languages) {
       const post = versions[lang] || original;
       if (!versions[lang] && content[lang].posts.some(item => item.slug === post.slug)) throw new Error(`Fallback URL collision: ${lang}/${post.slug}`);
-      const navigationPosts = versions[lang] ? content[lang].posts : content[originalLang].posts.map(item => content[lang].posts.find(translated => translated.translationKey === item.translationKey) || item);
+      const navigationPosts = (versions[lang] ? content[lang].posts : content[originalLang].posts.map(item => content[lang].posts.find(translated => translated.translationKey === item.translationKey) || item)).filter(item => !item.draft);
       await write(route(lang, `writing/${post.slug}`), layout({ lang, page: 'writing', site, postSlugs, title: post.title, description: post.summary, article: post, content: postPage({ lang, post, posts: navigationPosts, originalLanguage: versions[lang] ? null : originalLang === 'zh' ? 'zh-CN' : 'en' }) }));
     }
   }

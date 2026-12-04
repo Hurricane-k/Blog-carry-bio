@@ -51,7 +51,7 @@ export function createPreviewServer(getFiles) {
     const found = files.has(key);
     const body = files.get(found ? key : '/404.html');
     res.writeHead(found ? 200 : 404, {
-      'Content-Type': found ? types[path.extname(key)] || 'application/octet-stream' : types['.html'],
+      'Content-Type': found ? types[path.extname(key).toLowerCase()] || 'application/octet-stream' : types['.html'],
       'Cache-Control': 'no-store'
     });
     res.end(req.method === 'HEAD' ? undefined : body);
