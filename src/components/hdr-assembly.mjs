@@ -1,26 +1,17 @@
 export function hdrAssembly(lang) {
   const zh = lang === 'zh';
   const assets = '/interactive/hdr-comparison/';
-  return `<section class="hdr-assembly" aria-labelledby="hdr-assembly-title">
-    <h2 id="hdr-assembly-title">SDR + initial gain map = HDR</h2>
-    <div class="assembly-equation">
-      <figure><img src="${assets}IMG_4383_SDR.JPG" alt="${zh ? 'SDR 底图' : 'SDR base image'}" loading="lazy"><figcaption>SDR</figcaption></figure>
-      <span class="assembly-symbol" aria-hidden="true">+</span>
-      <figure><img src="${assets}gainmap_original_upright.png" alt="${zh ? '与照片对齐的原始灰度增益图' : 'Original grayscale gain map aligned with the photo'}" loading="lazy"><figcaption>initial gain map</figcaption></figure>
-      <span class="assembly-symbol assembly-equals" aria-hidden="true">=</span>
-      <figure class="assembly-result">
-        <div class="assembly-result-images" style="--reveal: 100%">
-          <img src="${assets}IMG_4383_SDR.JPG" alt="${zh ? '合成演示中的 SDR 底图' : 'SDR base in the assembly demonstration'}" loading="lazy">
-          <img class="assembly-hdr" src="${assets}IMG_4383.JPG" alt="${zh ? '原始 apple HDR 照片' : 'Original apple HDR photo'}" loading="lazy">
-        </div>
-        <figcaption><output id="hdr-assembly-result">HDR</output></figcaption>
-      </figure>
+  return `<figure class="hdr-assembly" aria-label="${zh ? '结合语义信息处理增益图，得到实验性 HDR 效果' : 'Semantic information guides gain-map processing to produce an experimental HDR effect'}">
+    <div class="assembly-diagram">
+      <span class="assembly-semantic-label">Semantic information</span>
+      <img class="assembly-card assembly-semantic" src="${assets}gainmap_edited_upright.png" alt="${zh ? '结合语义信息处理后的增益图，仅保留发光字母的增益' : 'Gain map processed using semantic information, retaining gain on the illuminated lettering'}" tabindex="0" loading="lazy">
+      <img class="assembly-card assembly-gainmap" src="${assets}gainmap_original_upright.png" alt="${zh ? 'Apple 原始增益图' : 'Original gain map from Apple'}" tabindex="0" loading="lazy">
+      <img class="assembly-card assembly-sdr" src="${assets}IMG_4383_SDR.JPG" alt="${zh ? 'SDR 底图' : 'SDR base image'}" tabindex="0" loading="lazy">
+      <svg class="assembly-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M3 20H64V4L97 35 64 66V50H3Z"/></svg>
+      <img class="assembly-card assembly-result" src="${assets}IMG_4383_pizzaexpress_hdr.JPG" alt="${zh ? '应用语义处理后增益图的实验性 HDR 照片' : 'Experimental HDR photo using the semantically processed gain map'}" tabindex="0" loading="lazy">
+      <svg class="assembly-brace" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2Q2 17 28 17H172Q200 17 200 30Q200 17 228 17H372Q398 17 398 2"/></svg>
+      <span class="assembly-source-caption">SDR / Gain Map from Apple</span>
+      <span class="assembly-result-caption">Experimental HDR Effect</span>
     </div>
-    <div class="assembly-controls" hidden>
-      <label for="hdr-assembly-progress">${zh ? '揭示 HDR' : 'Reveal HDR'}</label>
-      <input id="hdr-assembly-progress" type="range" min="0" max="100" step="1" value="100" aria-describedby="hdr-assembly-note">
-      <button type="button">${zh ? '播放演示' : 'Play demo'}</button>
-    </div>
-    <p id="hdr-assembly-note" class="assembly-note">${zh ? '拖动滑块或播放动画，查看 SDR 与 HDR 的切换。“+”表示应用增益图，并非直接相加像素值；动画仅演示这一关系，HDR 结果直接显示原始 JPEG。' : 'Drag the slider or play the animation to reveal HDR. “+” means applying the gain map, rather than adding pixel values. This animation illustrates the relationship; the HDR result displays the original JPEG.'}</p>
-  </section>`;
+  </figure>`;
 }

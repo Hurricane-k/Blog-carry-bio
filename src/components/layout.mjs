@@ -32,7 +32,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <link rel="stylesheet" href="/assets/styles/main.css">
   ${article?.whitePointExplorer ? '<link rel="stylesheet" href="/interactive/white-balance/explorer.css"><script type="module" src="/interactive/white-balance/explorer.js"></script>' : ''}
   ${article?.lensComparison ? '<script type="module" src="/interactive/lens-comparison.js"></script>' : ''}
-  ${article?.hdrComparison ? '<link rel="stylesheet" href="/interactive/hdr-comparison/comparison.css"><script type="module" src="/interactive/hdr-comparison/assembly.js"></script><script src="/interactive/hdr-comparison/comparison.js" defer></script>' : ''}
+  ${article?.hdrComparison ? '<link rel="stylesheet" href="/interactive/hdr-comparison/comparison.css"><script src="/interactive/hdr-comparison/comparison.js" defer></script>' : ''}
   ${lang === 'en' && article ? '<link rel="stylesheet" href="/assets/styles/english-article.css">' : ''}
   <script src="/scripts/language-menu.js" defer></script>
   ${article?.hasMath || article?.hasDiagrams ? `<script src="/scripts/handout-renderers.js" defer></script>` : ''}
