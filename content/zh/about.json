@@ -5,9 +5,11 @@
   "outlookLanguage": "en",
   "updates": {
     "title": "Update",
+    "titleLanguage": "en",
     "entries": [
       {
         "date": "2026-12-03",
+        "language": "en",
         "text": "update a new blog",
         "title": "Does a smaller angular error mean more accurate colors?"
       },

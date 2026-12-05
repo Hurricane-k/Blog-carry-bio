@@ -40,15 +40,15 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(hdrPost, /data-stage="original"/);
   assert.match(hdrPost, /gainmap_original_upright\.png/);
   assert.match(hdrPost, /IMG_4383_pizzaexpress_mask\.png/);
-  assert.match(hdrPost, /class="assembly-frame assembly-front"/);
+  assert.match(hdrPost, /class="assembly-frame assembly-front" lang="en">/);
   assert.match(hdrPost, /class="assembly-frame assembly-back assembly-mask"/);
   assert.equal((hdrPost.match(/class="assembly-frame assembly-back /g) || []).length, 3);
   assert.ok(hdrPost.indexOf('class="hdr-assembly"') < hdrPost.indexOf('class="hdr-comparison"'));
   assert.match(hdrPost, /IMG_4383_SDR\.JPG/);
-  assert.match(hdrPost, />apple HDR<\/span>/);
-  assert.match(hdrPost, />experimental HDR<\/span>/);
-  assert.match(hdrPost, /data-mode="sdr" aria-pressed="false">SDR<\/button>/);
-  assert.match(hdrPost, /data-mode="hdr" aria-pressed="true">HDR<\/button>/);
+  assert.match(hdrPost, /lang="en">apple HDR<\/span>/);
+  assert.match(hdrPost, /lang="en">experimental HDR<\/span>/);
+  assert.match(hdrPost, /lang="en" data-mode="sdr" aria-pressed="false">SDR<\/button>/);
+  assert.match(hdrPost, /lang="en" data-mode="hdr" aria-pressed="true">HDR<\/button>/);
   assert.match(hdrPost, /\/interactive\/hdr-comparison\/comparison.js/);
   const englishHdrPost = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
   assert.match(englishHdrPost, /<h1>What if we used semantic information to tweak the gain map\?<\/h1>/);
@@ -69,6 +69,7 @@ test('generated pages, local assets and same-article language links resolve', as
   for (const lang of site.languages) {
     const index = await fs.readFile(path.join(dist, lang, 'writing', 'index.html'), 'utf8');
     assert.ok(index.includes(`href="/${lang}/writing/pizzaexpress-hdr/"`), 'HDR article should appear in Writing');
+    assert.ok(index.includes(`href="/${lang}/writing/" lang="en" aria-current="page">Writing</a>`));
   }
   for (const [lang, titles] of Object.entries({
     zh: { '': '首页', writing: '文字与记录', publications: 'Publications', about: '关于我' },

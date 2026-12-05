@@ -1,18 +1,13 @@
 import { escape } from '../lib/html.mjs';
-import { messages, route } from '../i18n.mjs';
+import { messages, navigation, route } from '../i18n.mjs';
 import { languageSwitcher } from './language-switcher.mjs';
 import { footerLinks } from './footer-links.mjs';
-
-const navFonts = {
-  zh: '/fonts/ibm-plex-sans/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2',
-  en: '/fonts/rethink-sans/AMOWz4SDuXOMCPfdoglY9JQEVFi3.woff2'
-};
 
 export function layout({ lang, page, title, description, content, site, postSlugs, article }) {
   const t = messages[lang];
   const langHref = target => postSlugs ? route(target, `writing/${postSlugs[target]}`) : route(target, page || 'home');
   const pageUrl = page ? new URL(langHref(lang), site.url).href : null;
-  const nav = Object.entries(t.nav).map(([key, label]) => `<a href="${route(lang, key)}"${page === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const nav = Object.entries(navigation).map(([key, label]) => `<a href="${route(lang, key)}" lang="en"${page === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
 <head>
@@ -23,7 +18,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <meta name="theme-color" content="#ffffff">
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${navFonts[lang]}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/rethink-sans/AMOWz4SDuXOMCPfdoglY9JQEVFi3.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #ffffff; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
     #page-loader[hidden] { display: none; }
@@ -42,7 +37,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   ${article?.whitePointExplorer ? '<link rel="stylesheet" href="/interactive/white-balance/explorer.css"><script type="module" src="/interactive/white-balance/explorer.js"></script>' : ''}
   ${article?.lensComparison ? '<script type="module" src="/interactive/lens-comparison.js"></script>' : ''}
   ${article?.hdrComparison ? '<link rel="stylesheet" href="/interactive/hdr-comparison/comparison.css"><script type="module" src="/interactive/hdr-comparison/assembly.js"></script><script src="/interactive/hdr-comparison/comparison.js" defer></script>' : ''}
-  ${lang === 'en' && article ? '<link rel="stylesheet" href="/assets/styles/english-article.css">' : ''}
+  ${article ? '<link rel="stylesheet" href="/assets/styles/english-article.css">' : ''}
   <script src="/scripts/language-menu.js" defer></script>
   ${article?.hasMath || article?.hasDiagrams ? `<script src="/scripts/handout-renderers.js" defer></script>` : ''}
   ${article?.hasMath ? `<script src="/vendor/mathjax/tex-svg-full.js" defer></script>` : ''}
@@ -83,7 +78,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
     ${languageSwitcher({ lang, langHref })}
   </div></header>
   <main id="main" tabindex="-1" class="page-shell">${content}</main>
-  <footer class="site-footer"><span>© ${new Date().getUTCFullYear()} ${escape(site.footerName || site.name)}</span><span>${t.footer}</span><div class="inline-links">${footerLinks(site.socialLinks, { pageUrl, lang })}</div></footer>
+  <footer class="site-footer"><span lang="en">© ${new Date().getUTCFullYear()} ${escape(site.footerName || site.name)}</span><span>${t.footer}</span><div class="inline-links">${footerLinks(site.socialLinks, { pageUrl, lang })}</div></footer>
 </body>
 </html>`;
 }

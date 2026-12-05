@@ -47,6 +47,7 @@ img { display: block; max-width: 100%; height: auto; }
 .header-inner { display: flex; align-items: center; justify-content: flex-end; gap: 38px; min-height: 100px; }
 nav { display: flex; align-items: center; gap: 30px; }
 nav a { display: inline-block; color: var(--muted); font-size: var(--nav-size); line-height: var(--nav-leading); text-decoration: none; padding-block: 6px; }
+.header-inner > nav a { font-family: var(--font); font-weight: var(--body-weight); }
 nav a:hover { color: var(--green); }
 nav a[aria-current='page'] { color: var(--ink); box-shadow: 0 2px 0 var(--green); }
 .language-switcher { position: relative; padding-left: 28px; border-left: 1px solid var(--line); flex-shrink: 0; }
@@ -56,7 +57,7 @@ nav a[aria-current='page'] { color: var(--ink); box-shadow: 0 2px 0 var(--green)
 .language-toggle:hover, .language-switcher[open] .language-toggle { color: var(--green); }
 .language-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .language-menu { position: absolute; top: calc(100% + 12px); right: 0; z-index: 20; display: grid; gap: 0; width: 200px; max-width: calc(100vw - 40px); padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgb(37 43 40 / 10%); }
-.language-menu a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 12px 16px; border-radius: 6px; color: var(--muted); font-size: var(--nav-size); line-height: var(--nav-leading); font-weight: var(--menu-weight); white-space: nowrap; }
+.language-menu a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 12px 16px; border-radius: 6px; color: var(--muted); font: var(--menu-weight) var(--nav-size)/var(--nav-leading) var(--font); white-space: nowrap; }
 .language-menu a:hover { color: var(--ink); background: var(--soft-green); }
 .language-menu a[aria-current='true'] { color: var(--ink); font-weight: 600; }
 .language-menu a[aria-current='true']::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
@@ -85,8 +86,11 @@ nav a[aria-current='page'] { color: var(--ink); box-shadow: 0 2px 0 var(--green)
 .page-intro { padding: 82px 0 72px; align-items: start; }
 .page-intro > p, .about-copy { padding-top: 0; }
 .about-copy p { white-space: pre-line; }
+.about-copy p[lang]:lang(en), .update-list li[lang]:lang(en) { font: var(--body-weight) var(--body-size)/var(--body-leading) var(--font); }
 .about-updates { padding: 40px 0 72px; border-top: 1px solid var(--line); align-items: start; }
 .about-updates h2 { font-size: 2rem; line-height: 1.25; }
+.about-updates h2[lang], .update-list time[lang], .site-footer > span[lang] { font-family: var(--font); }
+.update-list time[lang], .site-footer > span[lang] { font-weight: var(--body-weight); line-height: var(--body-leading); }
 .update-list { list-style: none; margin: 0; padding: 5px 6px 0 5px; max-height: min(20rem, 50svh); overflow-y: auto; scrollbar-width: none; }
 .update-list::-webkit-scrollbar { display: none; }
 .update-list:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
@@ -118,7 +122,7 @@ nav a[aria-current='page'] { color: var(--ink); box-shadow: 0 2px 0 var(--green)
 .content-section:last-child { padding-bottom: 90px; }
 .content-section .badge { margin-bottom: 14px; }
 .empty-state { color: var(--muted); }
-.publications-page { font-family: 'Rethink Sans', sans-serif; font-size: 1.125rem; line-height: 1.6; font-weight: var(--publication-weight); --title-tracking: -.006em; }
+.publications-page { font: var(--publication-weight) var(--body-size)/var(--body-leading) var(--font); }
 .publication-list { margin: 0; padding: 0; list-style: none; }
 .publication-list li { padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
 .publication-list li + li { margin-top: 28px; }
@@ -262,7 +266,8 @@ nav a[aria-current='page'] { color: var(--ink); box-shadow: 0 2px 0 var(--green)
 }
 @media (max-width: 600px) {
   .site-header, .page-shell, .site-footer { width: calc(100% - 40px); }
-  .header-inner { --nav-size: .875rem; min-height: 80px; gap: 6px 12px; flex-wrap: wrap; padding-block: 18px; }
+  .header-inner { min-height: 80px; gap: 6px 12px; flex-wrap: wrap; padding-block: 18px; }
+  .header-inner nav a { --nav-size: .875rem; }
   nav { gap: 12px; flex-shrink: 0; }
   .language-switcher { padding-left: 10px; }
   .split { grid-template-columns: 1fr; gap: 25px; }

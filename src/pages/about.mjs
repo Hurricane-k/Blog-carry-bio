@@ -10,7 +10,7 @@ export function aboutPage({ lang, data }) {
     </div>
   </section>${data.updates?.entries?.length ? `
   <section class="about-updates split" aria-labelledby="about-updates-title">
-    <h2 id="about-updates-title">${escape(data.updates.title)}</h2>
-    <ol class="update-list" tabindex="0" aria-label="${lang === 'zh' ? '更新记录，可上下滚动查看' : 'Updates; scroll to see more'}">${data.updates.entries.map(entry => `<li><time datetime="${escape(entry.date)}">${updateDate.format(new Date(`${entry.date}T00:00:00Z`))}</time><p>${escape(entry.text)}${entry.title ? ` “<strong>${escape(entry.title)}</strong>”` : ''}</p></li>`).join('')}</ol>
+    <h2 id="about-updates-title"${data.updates.titleLanguage ? ` lang="${escape(data.updates.titleLanguage)}"` : ''}>${escape(data.updates.title)}</h2>
+    <ol class="update-list" tabindex="0" aria-label="${lang === 'zh' ? '更新记录，可上下滚动查看' : 'Updates; scroll to see more'}">${data.updates.entries.map(entry => `<li${entry.language ? ` lang="${escape(entry.language)}"` : ''}><time datetime="${escape(entry.date)}" lang="en">${updateDate.format(new Date(`${entry.date}T00:00:00Z`))}</time><p>${escape(entry.text)}${entry.title ? ` “<strong>${escape(entry.title)}</strong>”` : ''}</p></li>`).join('')}</ol>
   </section>` : ''}`;
 }

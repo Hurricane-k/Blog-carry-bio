@@ -1,6 +1,6 @@
 /* English: measured from the Figma reference. All sizes use rem so browser
    font preferences still work. Long-form text has a more generous line height. */
-:root {
+:where(:root, [lang]:lang(en)) {
   --font: 'Rethink Sans', 'Noto Sans SC', sans-serif;
   --body-size: 1.125rem;
   --body-weight: 600;
@@ -26,7 +26,7 @@
 
 /* Chinese: 32/40 title, 28/35 section headings, 16/28 body.
    IBM Plex handles Latin text; Noto Sans SC supplies Chinese glyphs. */
-html:lang(zh) {
+:where([lang]:lang(zh)) {
   --font: 'IBM Plex Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --body-size: 1rem;
   --body-weight: 400;
