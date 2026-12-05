@@ -15,11 +15,11 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   ${article?.draft ? '<meta name="robots" content="noindex, nofollow">' : ''}
-  <meta name="theme-color" content="${article?.hdrComparison ? '#ffffff' : '#faf8f3'}">
+  <meta name="theme-color" content="#ffffff">
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: ${article?.hdrComparison ? '#ffffff' : '#faf8f3'}; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
+    #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #ffffff; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
     #page-loader[hidden] { display: none; }
     #page-loader img { display: block; width: min(240px, 60vw, 50vh); height: auto; image-rendering: pixelated; }
     #page-loader .loading-dots span { display: inline-block; animation: loading-bounce .9s ease-in-out infinite; }
@@ -40,7 +40,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   ${article?.hasDiagrams ? `<script src="/vendor/mermaid/mermaid.min.js" defer></script>` : ''}
   ${site.languages.map(target => `<link rel="alternate" hreflang="${target === 'zh' ? 'zh-CN' : 'en'}" href="${langHref(target)}">`).join('\n  ')}
 </head>
-<body${article?.hdrComparison ? ' class="hdr-article"' : ''}>
+<body>
   <div id="page-loader" hidden role="status" aria-live="polite">
     <img data-src="/images/avatar/coffee-loop.webp" width="256" height="256" alt="" fetchpriority="high">
     <span aria-label="loading...">loading<span class="loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>

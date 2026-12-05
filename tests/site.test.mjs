@@ -54,9 +54,12 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(englishDraft, /<h1>HDR gain-map experiment \(working title\)<\/h1>/);
   assert.match(englishDraft, /<span class="badge">Draft<\/span>/);
   assert.match(englishDraft, /Click to reveal SDR, gain map \(Apple\), and binary map behind the original HDR/);
-  assert.match(englishDraft, /<body class="hdr-article">/);
+  assert.match(englishDraft, /<body>/);
   assert.match(englishDraft, /name="theme-color" content="#ffffff"/);
-  assert.match(englishDraft, /<span>experimental HDR<\/span><span class="assembly-back-label">SDR<\/span>/);
+  assert.match(englishDraft, /class="assembly-caption">experimental HDR<\/span>/);
+  assert.doesNotMatch(englishDraft, /assembly-labels/);
+  const styles = await fs.readFile(path.join(dist, 'assets/styles/main.css'), 'utf8');
+  assert.match(styles, /--paper: #ffffff;/);
   assert.match(englishDraft, /type="module" src="\/interactive\/hdr-comparison\/assembly\.js"/);
   assert.doesNotMatch(englishDraft, /assembly-controls|Play demo|Reveal HDR/);
   assert.match(englishDraft, /SDR mode: full photo, with dragging disabled\./);
