@@ -42,6 +42,7 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(draft, /IMG_4383_pizzaexpress_mask\.png/);
   assert.match(draft, /class="assembly-frame assembly-front"/);
   assert.match(draft, /class="assembly-frame assembly-back assembly-mask"/);
+  assert.equal((draft.match(/class="assembly-frame assembly-back /g) || []).length, 3);
   assert.ok(draft.indexOf('class="hdr-assembly"') < draft.indexOf('class="hdr-comparison"'));
   assert.match(draft, /IMG_4383_SDR\.JPG/);
   assert.match(draft, />apple HDR<\/span>/);
@@ -52,7 +53,7 @@ test('generated pages, local assets and same-article language links resolve', as
   const englishDraft = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
   assert.match(englishDraft, /<h1>HDR gain-map experiment \(working title\)<\/h1>/);
   assert.match(englishDraft, /<span class="badge">Draft<\/span>/);
-  assert.match(englishDraft, /Click the image to split it into SDR, original gain map, and binary mask/);
+  assert.match(englishDraft, /Click to reveal SDR, initial gain map, and binary map behind the original HDR/);
   assert.match(englishDraft, /type="module" src="\/interactive\/hdr-comparison\/assembly\.js"/);
   assert.doesNotMatch(englishDraft, /assembly-controls|Play demo|Reveal HDR/);
   assert.match(englishDraft, /SDR mode: full photo, with dragging disabled\./);
