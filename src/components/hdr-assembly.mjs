@@ -1,17 +1,14 @@
 export function hdrAssembly(lang) {
   const zh = lang === 'zh';
   const assets = '/interactive/hdr-comparison/';
-  return `<figure class="hdr-assembly" aria-label="${zh ? '结合语义信息处理增益图，得到实验性 HDR 效果' : 'Semantic information guides gain-map processing to produce an experimental HDR effect'}">
-    <div class="assembly-diagram">
-      <span class="assembly-semantic-label">Semantic information</span>
-      <img class="assembly-card assembly-semantic" src="${assets}gainmap_edited_upright.png" alt="${zh ? '结合语义信息处理后的增益图，仅保留发光字母的增益' : 'Gain map processed using semantic information, retaining gain on the illuminated lettering'}" tabindex="0" loading="lazy">
-      <img class="assembly-card assembly-gainmap" src="${assets}gainmap_original_upright.png" alt="${zh ? 'Apple 原始增益图' : 'Original gain map from Apple'}" tabindex="0" loading="lazy">
-      <img class="assembly-card assembly-sdr" src="${assets}IMG_4383_SDR.JPG" alt="${zh ? 'SDR 底图' : 'SDR base image'}" tabindex="0" loading="lazy">
-      <svg class="assembly-arrow" viewBox="0 0 100 70" aria-hidden="true"><path d="M3 20H64V4L97 35 64 66V50H3Z"/></svg>
-      <img class="assembly-card assembly-result" src="${assets}IMG_4383_pizzaexpress_hdr.JPG" alt="${zh ? '应用语义处理后增益图的实验性 HDR 照片' : 'Experimental HDR photo using the semantically processed gain map'}" tabindex="0" loading="lazy">
-      <svg class="assembly-brace" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2Q2 17 28 17H172Q200 17 200 30Q200 17 228 17H372Q398 17 398 2"/></svg>
-      <span class="assembly-source-caption">SDR / Gain Map from Apple</span>
-      <span class="assembly-result-caption">Experimental HDR Effect</span>
-    </div>
+  return `<figure class="hdr-assembly">
+    <button class="assembly-scene" type="button" data-stage="original" aria-label="${zh ? '拆分原始 HDR' : 'Split original HDR'}" aria-describedby="assembly-status" disabled>
+      <span class="assembly-frame assembly-original"><img src="${assets}IMG_4383.JPG" alt="apple HDR" draggable="false"><span>apple HDR</span></span>
+      <span class="assembly-frame assembly-part assembly-sdr" aria-hidden="true"><img src="${assets}IMG_4383_SDR.JPG" alt="SDR" draggable="false"><span>SDR</span></span>
+      <span class="assembly-frame assembly-part assembly-gainmap" aria-hidden="true"><img src="${assets}gainmap_original_upright.png" alt="original gain map" draggable="false"><span>original gain map</span></span>
+      <span class="assembly-frame assembly-part assembly-mask" aria-hidden="true"><img src="${assets}IMG_4383_pizzaexpress_mask.png" alt="binary mask" draggable="false"><span>binary mask</span></span>
+      <span class="assembly-frame assembly-result" aria-hidden="true"><img src="${assets}IMG_4383_pizzaexpress_hdr.JPG" alt="experimental HDR" draggable="false"><span>experimental HDR</span></span>
+    </button>
+    <figcaption id="assembly-status" aria-live="polite">${zh ? '点击图片，拆分为 SDR、original gain map 和 binary mask。' : 'Click the image to split it into SDR, original gain map, and binary mask.'}</figcaption>
   </figure>`;
 }
