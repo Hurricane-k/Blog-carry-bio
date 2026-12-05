@@ -1,17 +1,17 @@
 {
   "slug": "pizzaexpress-hdr",
   "translationKey": "pizzaexpress-hdr",
-  "title": "HDR 增益图实验（标题待定）",
+  "title": "如果用语义信息对 Gain Map 动动手脚呢？",
   "summary": "对比原始 HDR 照片与仅保留 PizzaExpress 发光字母增益的版本。",
+  "hideSummary": true,
   "date": "2026-12-04",
   "author": "Carry",
   "topic": "影像实验 · HDR",
-  "draft": true,
   "hdrComparison": true,
+  "introduction": "**Gain map 记录的是从 SDR 底图到 HDR 版本时，画面各处需要调整多少亮度。** 支持 HDR 的设备会根据屏幕可用的亮度余量，决定应用多少增益。[Apple Adaptive HDR](https://developer.apple.com/videos/play/wwdc2024/10177/) · [Adobe Gain Map](https://helpx.adobe.com/camera-raw/desktop/hdr-and-advanced-output/gain-map.html)\n\n看这张样片时，我觉得原始 gain map 把一些本身不发光的区域也提得比较亮，和我对现场亮度的感受有些出入。于是我想试试看，如果只保留招牌字母的 HDR 增益，画面会是什么样？我先用分割网络提取发光字母的掩膜，再保留掩膜内的原始增益，把其余区域的增益设为 1×，让它们按 SDR 底图显示。最后，我把这个版本和原始 HDR 放在一起，看看招牌和周围环境的亮度关系发生了什么变化。",
   "sections": [
     {
       "paragraphs": [
-        "简单来说，我觉得这张样片中，部分非自发光区域经过 gain map 提亮后的观感，不太符合我对自然场景亮度的感知。因此，我做了一个实验：保留自发光部分的 gain map 增益，将非自发光部分设为无增益，再对比两种 HDR 效果。",
         "不过，这目前还只是一个实验，结合语义信息处理 gain map 的方式还需要进一步完善。在这张样片中，如果完全去掉非自发光区域（比如地面地砖）的 HDR 增益，地砖上的纹理就会变得不太容易看清，有种蒙蒙的感觉。"
       ]
     }

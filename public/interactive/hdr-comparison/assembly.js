@@ -3,11 +3,11 @@ const status = document.querySelector('#assembly-status');
 const zh = document.documentElement.lang.startsWith('zh') || scene.closest('[lang="zh-CN"]');
 const stages = ['original', 'split', 'edited'];
 const hints = zh ? [
-  '点击图片，在原始 HDR 背后展开 SDR、gain map (Apple) 和 binary map。',
+  status.textContent,
   '再次点击，将三张图片融合为修改后的 HDR。',
   'experimental HDR：点击返回原始 HDR，重新演示。'
 ] : [
-  'Click to reveal SDR, gain map (Apple), and binary map behind the original HDR.',
+  status.textContent,
   'Click again to merge the three images into the modified HDR.',
   'experimental HDR: click to return to the original HDR and replay.'
 ];

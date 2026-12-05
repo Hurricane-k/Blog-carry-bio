@@ -43,6 +43,9 @@ test('preview keeps serving complete pages when files disappear or a rebuild is 
   const css = await fetch(`${base}/assets/styles/main.css`);
   assert.equal(css.status, 200);
   assert.match(css.headers.get('content-type'), /^text\/css/);
+  const etag = css.headers.get('etag');
+  assert.ok(etag);
+  assert.equal((await fetch(`${base}/assets/styles/main.css`, { headers: { 'If-None-Match': etag } })).status, 304);
   const photo = await fetch(`${base}/photo.JPG`);
   assert.equal(photo.status, 200);
   assert.equal(photo.headers.get('content-type'), 'image/jpeg');
@@ -57,9 +60,13 @@ test('preview keeps serving complete pages when files disappear or a rebuild is 
   // Publish only after a fully valid replacement has been read.
   const replacement = page.replace('First complete version', 'Second complete version');
   await fs.writeFile(path.join(directory, 'zh/about/index.html'), replacement);
+  await fs.writeFile(path.join(directory, 'assets/styles/main.css'), 'body { color: green; }');
   snapshot = await loadPreviewFiles(directory);
   await fs.rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 80 });
   assert.equal(await (await fetch(`${base}/zh/about/`)).text(), replacement);
+  const updatedCss = await fetch(`${base}/assets/styles/main.css`, { headers: { 'If-None-Match': etag } });
+  assert.equal(updatedCss.status, 200);
+  assert.equal(await updatedCss.text(), 'body { color: green; }');
 });
 
 test('custom build output cannot delete source folders', async () => {

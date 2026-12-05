@@ -3,6 +3,11 @@ import { messages, route } from '../i18n.mjs';
 import { languageSwitcher } from './language-switcher.mjs';
 import { footerLinks } from './footer-links.mjs';
 
+const navFonts = {
+  zh: '/fonts/ibm-plex-sans/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2',
+  en: '/fonts/rethink-sans/AMOWz4SDuXOMCPfdoglY9JQEVFi3.woff2'
+};
+
 export function layout({ lang, page, title, description, content, site, postSlugs, article }) {
   const t = messages[lang];
   const langHref = target => postSlugs ? route(target, `writing/${postSlugs[target]}`) : route(target, page || 'home');
@@ -18,6 +23,7 @@ export function layout({ lang, page, title, description, content, site, postSlug
   <meta name="theme-color" content="#ffffff">
   <title>${escape(title)}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${navFonts[lang]}" as="font" type="font/woff2" crossorigin>
   <style>
     #page-loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #ffffff; color: #626962; font: 1rem/1.5 system-ui, sans-serif; }
     #page-loader[hidden] { display: none; }
@@ -30,6 +36,9 @@ export function layout({ lang, page, title, description, content, site, postSlug
   </style>
   <link rel="stylesheet" href="/fonts/site-fonts.css">
   <link rel="stylesheet" href="/assets/styles/main.css">
+  <script type="speculationrules">
+    { "prerender": [{ "where": { "selector_matches": ":is(.site-header nav, .post-list, .post-navigation) a[href^='/']:not([aria-current='page'])" }, "eagerness": "moderate" }] }
+  </script>
   ${article?.whitePointExplorer ? '<link rel="stylesheet" href="/interactive/white-balance/explorer.css"><script type="module" src="/interactive/white-balance/explorer.js"></script>' : ''}
   ${article?.lensComparison ? '<script type="module" src="/interactive/lens-comparison.js"></script>' : ''}
   ${article?.hdrComparison ? '<link rel="stylesheet" href="/interactive/hdr-comparison/comparison.css"><script type="module" src="/interactive/hdr-comparison/assembly.js"></script><script src="/interactive/hdr-comparison/comparison.js" defer></script>' : ''}

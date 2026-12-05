@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import http from 'node:http';
 import path from 'node:path';
 
@@ -29,6 +30,7 @@ export async function loadPreviewFiles(directory) {
 }
 
 export function createPreviewServer(getFiles) {
+  const validators = new WeakMap();
   return http.createServer((req, res) => {
     let url;
     let pathname;
@@ -50,10 +52,26 @@ export function createPreviewServer(getFiles) {
     const key = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
     const found = files.has(key);
     const body = files.get(found ? key : '/404.html');
-    res.writeHead(found ? 200 : 404, {
-      'Content-Type': found ? types[path.extname(key).toLowerCase()] || 'application/octet-stream' : types['.html'],
-      'Cache-Control': 'no-store'
-    });
+    const type = path.extname(key).toLowerCase();
+    const headers = {
+      'Content-Type': found ? types[type] || 'application/octet-stream' : types['.html'],
+      'Cache-Control': found ? (type === '.woff2' ? 'public, max-age=300' : 'no-cache') : 'no-store'
+    };
+    if (found) {
+      let etag = validators.get(body);
+      if (!etag) {
+        etag = `"${createHash('sha256').update(body).digest('base64url')}"`;
+        validators.set(body, etag);
+      }
+      headers.ETag = etag;
+      const requested = req.headers['if-none-match']?.split(',').map(tag => tag.trim().replace(/^W\//, ''));
+      if (requested?.includes(etag) || requested?.includes('*')) {
+        res.writeHead(304, headers);
+        res.end();
+        return;
+      }
+    }
+    res.writeHead(found ? 200 : 404, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
   });
 }

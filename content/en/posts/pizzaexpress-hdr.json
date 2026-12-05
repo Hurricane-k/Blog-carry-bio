@@ -1,17 +1,17 @@
 {
   "slug": "pizzaexpress-hdr",
   "translationKey": "pizzaexpress-hdr",
-  "title": "HDR gain-map experiment (working title)",
+  "title": "What if we used semantic information to tweak the gain map?",
   "summary": "Compare the original HDR photo with a version that retains HDR gain only on the illuminated PizzaExpress lettering.",
+  "hideSummary": true,
   "date": "2026-12-04",
   "author": "Carry",
   "topic": "Imaging experiments · HDR",
-  "draft": true,
   "hdrComparison": true,
+  "introduction": "**A gain map records how much the brightness needs to change at each location to go from the SDR base image to its HDR rendition.** An HDR device decides how much gain to apply based on the display’s available brightness headroom. [Apple Adaptive HDR](https://developer.apple.com/videos/play/wwdc2024/10177/) · [Adobe Gain Map](https://helpx.adobe.com/camera-raw/desktop/hdr-and-advanced-output/gain-map.html)\n\nIn this photo, the original gain map brightens some areas that do not emit light, and the result feels different from how I remember the scene. I wanted to see what would happen if I kept the HDR gain only on the illuminated lettering. I used a segmentation network to create a mask for the letters, kept the original gain inside the mask, and set the gain everywhere else to 1× so those areas would retain their SDR brightness. Then I compared the result with the original HDR image to see how the sign’s brightness changed relative to its surroundings.",
   "sections": [
     {
       "paragraphs": [
-        "In this sample, the way the gain map brightens some non-emissive areas does not quite match my perception of brightness in a natural scene. So I tried an experiment: retain the gain on light-emitting areas, set the non-emissive areas to unity gain, and compare the two HDR renditions.",
         "This is still an experiment, and using semantic information to guide gain-map processing needs further refinement. In this sample, completely removing HDR gain from non-emissive areas, such as the floor tiles, makes their texture harder to see and leaves them looking somewhat hazy."
       ]
     }

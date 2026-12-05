@@ -31,46 +31,44 @@ test('generated pages, local assets and same-article language links resolve', as
     }
   }
   const { site, content } = await loadContent();
-  const draftUrl = '/zh/writing/pizzaexpress-hdr/';
-  const draft = await fs.readFile(path.join(dist, draftUrl, 'index.html'), 'utf8');
-  assert.match(draft, /<article class="reading-layout">/);
-  assert.match(draft, /<span class="badge">草稿<\/span>/);
-  assert.match(draft, /name="robots" content="noindex, nofollow"/);
-  assert.match(draft, /class="hdr-comparison"/);
-  assert.match(draft, /data-stage="original"/);
-  assert.match(draft, /gainmap_original_upright\.png/);
-  assert.match(draft, /IMG_4383_pizzaexpress_mask\.png/);
-  assert.match(draft, /class="assembly-frame assembly-front"/);
-  assert.match(draft, /class="assembly-frame assembly-back assembly-mask"/);
-  assert.equal((draft.match(/class="assembly-frame assembly-back /g) || []).length, 3);
-  assert.ok(draft.indexOf('class="hdr-assembly"') < draft.indexOf('class="hdr-comparison"'));
-  assert.match(draft, /IMG_4383_SDR\.JPG/);
-  assert.match(draft, />apple HDR<\/span>/);
-  assert.match(draft, />experimental HDR<\/span>/);
-  assert.match(draft, /data-mode="sdr" aria-pressed="false">SDR<\/button>/);
-  assert.match(draft, /data-mode="hdr" aria-pressed="true">HDR<\/button>/);
-  assert.match(draft, /\/interactive\/hdr-comparison\/comparison.js/);
-  const englishDraft = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
-  assert.match(englishDraft, /<h1>HDR gain-map experiment \(working title\)<\/h1>/);
-  assert.match(englishDraft, /<span class="badge">Draft<\/span>/);
-  assert.match(englishDraft, /Click to reveal SDR, gain map \(Apple\), and binary map behind the original HDR/);
-  assert.match(englishDraft, /<body>/);
-  assert.match(englishDraft, /name="theme-color" content="#ffffff"/);
-  assert.match(englishDraft, /class="assembly-caption">experimental HDR<\/span>/);
-  assert.doesNotMatch(englishDraft, /assembly-labels/);
+  const hdrUrl = '/zh/writing/pizzaexpress-hdr/';
+  const hdrPost = await fs.readFile(path.join(dist, hdrUrl, 'index.html'), 'utf8');
+  assert.match(hdrPost, /<article class="reading-layout">/);
+  assert.doesNotMatch(hdrPost, /<span class="badge">草稿<\/span>|name="robots" content="noindex, nofollow"/);
+  assert.match(hdrPost, /点击图片，对 experimental HDR 进行拆解。/);
+  assert.match(hdrPost, /class="hdr-comparison"/);
+  assert.match(hdrPost, /data-stage="original"/);
+  assert.match(hdrPost, /gainmap_original_upright\.png/);
+  assert.match(hdrPost, /IMG_4383_pizzaexpress_mask\.png/);
+  assert.match(hdrPost, /class="assembly-frame assembly-front"/);
+  assert.match(hdrPost, /class="assembly-frame assembly-back assembly-mask"/);
+  assert.equal((hdrPost.match(/class="assembly-frame assembly-back /g) || []).length, 3);
+  assert.ok(hdrPost.indexOf('class="hdr-assembly"') < hdrPost.indexOf('class="hdr-comparison"'));
+  assert.match(hdrPost, /IMG_4383_SDR\.JPG/);
+  assert.match(hdrPost, />apple HDR<\/span>/);
+  assert.match(hdrPost, />experimental HDR<\/span>/);
+  assert.match(hdrPost, /data-mode="sdr" aria-pressed="false">SDR<\/button>/);
+  assert.match(hdrPost, /data-mode="hdr" aria-pressed="true">HDR<\/button>/);
+  assert.match(hdrPost, /\/interactive\/hdr-comparison\/comparison.js/);
+  const englishHdrPost = await fs.readFile(path.join(dist, 'en/writing/pizzaexpress-hdr/index.html'), 'utf8');
+  assert.match(englishHdrPost, /<h1>What if we used semantic information to tweak the gain map\?<\/h1>/);
+  assert.doesNotMatch(englishHdrPost, /<span class="badge">Draft<\/span>|name="robots" content="noindex, nofollow"/);
+  assert.match(englishHdrPost, /Click the image to break down the experimental HDR\./);
+  assert.match(englishHdrPost, /<body>/);
+  assert.match(englishHdrPost, /name="theme-color" content="#ffffff"/);
+  assert.match(englishHdrPost, /class="assembly-caption">experimental HDR<\/span>/);
+  assert.doesNotMatch(englishHdrPost, /assembly-labels/);
   const styles = await fs.readFile(path.join(dist, 'assets/styles/main.css'), 'utf8');
   assert.match(styles, /--paper: #ffffff;/);
-  assert.match(englishDraft, /type="module" src="\/interactive\/hdr-comparison\/assembly\.js"/);
-  assert.doesNotMatch(englishDraft, /assembly-controls|Play demo|Reveal HDR/);
-  assert.match(englishDraft, /SDR mode: full photo, with dragging disabled\./);
-  assert.match(englishDraft, /Drag the divider to compare, or use arrow keys when focused\./);
-  assert.match(englishDraft, /href="\/zh\/writing\/pizzaexpress-hdr\/"/);
-  assert.doesNotMatch(englishDraft, /class="translation-notice"/);
+  assert.match(englishHdrPost, /type="module" src="\/interactive\/hdr-comparison\/assembly\.js"/);
+  assert.doesNotMatch(englishHdrPost, /assembly-controls|Play demo|Reveal HDR/);
+  assert.match(englishHdrPost, /SDR mode: full photo, with dragging disabled\./);
+  assert.match(englishHdrPost, /Drag the divider to compare, or use arrow keys when focused\./);
+  assert.match(englishHdrPost, /href="\/zh\/writing\/pizzaexpress-hdr\/"/);
+  assert.doesNotMatch(englishHdrPost, /class="translation-notice"/);
   for (const lang of site.languages) {
-    for (const page of ['', 'writing/']) {
-      const index = await fs.readFile(path.join(dist, lang, page, 'index.html'), 'utf8');
-      assert.ok(!index.includes('writing/pizzaexpress-hdr/'), 'Draft should not appear in public lists');
-    }
+    const index = await fs.readFile(path.join(dist, lang, 'writing', 'index.html'), 'utf8');
+    assert.ok(index.includes(`href="/${lang}/writing/pizzaexpress-hdr/"`), 'HDR article should appear in Writing');
   }
   for (const [lang, titles] of Object.entries({
     zh: { '': '首页', writing: '文字与记录', publications: 'Publications', about: '关于我' },
@@ -103,7 +101,8 @@ test('generated pages, local assets and same-article language links resolve', as
       ['multi-camera-white-point-alignment', 'hvac-data-preprocessing-framework', 'rgb-spectral-reconstruction'],
       ['rgb-spectral-reconstruction', 'multi-camera-white-point-alignment', 'reading-notes-year-end-review'],
       ['reading-notes-year-end-review', 'rgb-spectral-reconstruction', 'beyond-angular-error'],
-      ['beyond-angular-error', 'reading-notes-year-end-review', null]
+      ['beyond-angular-error', 'reading-notes-year-end-review', 'pizzaexpress-hdr'],
+      ['pizzaexpress-hdr', 'beyond-angular-error', null]
     ]) {
       const html = await fs.readFile(path.join(dist, lang, 'writing', slug, 'index.html'), 'utf8');
       const navigation = html.match(/<nav class="post-navigation"[\s\S]*?<\/nav>/)?.[0];
