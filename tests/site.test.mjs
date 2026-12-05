@@ -40,7 +40,8 @@ test('generated pages, local assets and same-article language links resolve', as
   assert.match(draft, /data-stage="original"/);
   assert.match(draft, /gainmap_original_upright\.png/);
   assert.match(draft, /IMG_4383_pizzaexpress_mask\.png/);
-  assert.match(draft, /class="assembly-frame assembly-result"/);
+  assert.match(draft, /class="assembly-frame assembly-front"/);
+  assert.match(draft, /class="assembly-frame assembly-back assembly-mask"/);
   assert.ok(draft.indexOf('class="hdr-assembly"') < draft.indexOf('class="hdr-comparison"'));
   assert.match(draft, /IMG_4383_SDR\.JPG/);
   assert.match(draft, />apple HDR<\/span>/);

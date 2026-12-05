@@ -2,24 +2,25 @@
 .assembly-scene { position: relative; display: block; width: 100%; aspect-ratio: 1.5; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .assembly-scene:disabled { cursor: default; }
 .assembly-scene:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
-.assembly-frame { position: absolute; display: block; top: 44%; left: 50%; width: 40%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); transition: transform 800ms ease-in-out, width 800ms ease-in-out, opacity 600ms ease; pointer-events: none; }
-.article-body .assembly-frame img { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; transform: skewY(6deg); box-shadow: 3px 4px 6px rgb(37 43 40 / 22%); }
-.assembly-frame > span { position: absolute; top: calc(100% + 14px); left: -10%; width: 120%; font-family: var(--font); font-size: .875rem; line-height: 1.4; text-align: center; }
-.assembly-part, .assembly-result { opacity: 0; }
-.assembly-original { z-index: 2; }
-.assembly-result { z-index: 3; }
-.assembly-scene[data-stage="split"] .assembly-original,
-.assembly-scene[data-stage="edited"] .assembly-original { opacity: 0; }
-.assembly-scene[data-stage="split"] .assembly-part { opacity: 1; width: 28%; }
-.assembly-scene[data-stage="split"] .assembly-sdr { transform: translate(-50%, -50%) translateX(-118%); }
-.assembly-scene[data-stage="split"] .assembly-mask { transform: translate(-50%, -50%) translateX(118%); }
-.assembly-scene[data-stage="edited"] .assembly-result { opacity: 1; transition-delay: 200ms; }
+.assembly-frame { position: absolute; display: block; top: 50%; left: 30%; width: 36%; aspect-ratio: 3 / 4; transform: translate(-50%, -50%); transition: transform 1500ms cubic-bezier(.22, .61, .36, 1); pointer-events: none; }
+.article-body .assembly-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; transform: skewY(6deg); box-shadow: 3px 4px 6px rgb(37 43 40 / 22%); }
+.assembly-frame > span { position: absolute; top: calc(100% + 18px); left: 0; width: 100%; font-family: var(--font); font-size: .875rem; line-height: 1.4; text-align: left; }
+.assembly-front { z-index: 3; }
+.assembly-gainmap { z-index: 2; }
+.assembly-mask { z-index: 1; transition-delay: 160ms; }
+.assembly-gainmap > span { top: calc(107% + 18px); width: 55%; }
+.assembly-mask > span { top: calc(114% + 18px); width: 55%; }
+.assembly-sdr, .assembly-result { opacity: 0; transition: opacity 450ms ease; }
+.assembly-back > span { opacity: 0; transition: opacity 250ms ease; }
+.assembly-scene[data-stage="split"] .assembly-gainmap { transform: translate(-50%, -50%) translate(55%, -7%); }
+.assembly-scene[data-stage="split"] .assembly-mask { transform: translate(-50%, -50%) translate(110%, -14%); }
+.assembly-scene[data-stage="split"] .assembly-back > span { opacity: 1; transition-delay: 750ms; }
+.assembly-scene[data-stage="split"] .assembly-sdr,
+.assembly-scene[data-stage="edited"] .assembly-sdr { opacity: 1; }
+.assembly-scene[data-stage="edited"] .assembly-result { opacity: 1; transition-delay: 1500ms; }
 .hdr-assembly figcaption { text-align: center; }
-@media (max-width: 600px) {
-  .assembly-scene { aspect-ratio: 1; }
-  .assembly-frame { width: 60%; }
-}
-@media (prefers-reduced-motion: reduce) { .assembly-frame { transition: none !important; } }
+@media (max-width: 600px) { .assembly-scene { aspect-ratio: 1; } }
+@media (prefers-reduced-motion: reduce) { .assembly-frame, .assembly-frame img, .assembly-back > span { transition: none !important; } }
 .hdr-comparison .comparison { position: relative; width: min(100%, 550px); margin-inline: auto; aspect-ratio: 3 / 4; overflow: hidden; background: var(--soft-green); cursor: ew-resize; touch-action: pan-y; user-select: none; }
 .hdr-comparison .comparison img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; image-orientation: from-image; }
 .hdr-comparison .comparison [hidden] { display: none; }

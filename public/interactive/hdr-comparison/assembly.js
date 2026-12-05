@@ -21,8 +21,12 @@ scene.addEventListener('click', () => {
   scene.dataset.stage = stage;
   scene.setAttribute('aria-label', actions[index]);
   status.textContent = hints[index];
-  for (const frame of scene.querySelectorAll('.assembly-frame')) {
-    const visible = stage === 'split' ? frame.classList.contains('assembly-part') : frame.classList.contains(stage === 'original' ? 'assembly-original' : 'assembly-result');
-    frame.setAttribute('aria-hidden', String(!visible));
+  scene.querySelector('.assembly-front-label').textContent = ['apple HDR', 'SDR', 'experimental HDR'][index];
+  for (const frame of scene.querySelectorAll('.assembly-back')) {
+    frame.setAttribute('aria-hidden', String(stage !== 'split'));
+  }
+  for (const image of scene.querySelectorAll('.assembly-front img')) {
+    const visible = image.classList.contains(['assembly-original', 'assembly-sdr', 'assembly-result'][index]);
+    image.setAttribute('aria-hidden', String(!visible));
   }
 });
