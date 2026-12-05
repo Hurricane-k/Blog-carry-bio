@@ -29,19 +29,16 @@ img { display: block; max-width: 100%; height: auto; }
 .site-header, .page-shell, .site-footer { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); }
 
-@view-transition { navigation: auto; }
-
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
   :root { view-transition-name: none; }
   .page-shell { view-transition-name: page-content; }
-  ::view-transition-group(page-content) { animation: none; }
-  ::view-transition-old(page-content) { animation: none; mix-blend-mode: normal; }
-  ::view-transition-new(page-content) { animation: page-reveal 120ms ease-out both; mix-blend-mode: normal; }
-  @keyframes page-reveal { from { opacity: 0; } to { opacity: 1; } }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
+  ::view-transition-group(page-content) {
+    /* Crossfade the content while keeping the page geometry steady. */
+    animation-name: none;
+    animation-duration: 180ms;
+    animation-timing-function: ease-in-out;
+  }
 }
 
 .header-inner { display: flex; align-items: center; justify-content: flex-end; gap: 38px; min-height: 100px; }
